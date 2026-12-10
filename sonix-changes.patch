@@ -871,6 +871,219 @@ index 6c4c300..e229df7 100755
  	// The "new playlist" row comes first in both modes: it is the only way the
  	// first playlist can be made.
  	lv_obj_t *new_row = lv_btn_create(list);
+diff --git a/sonix-player/src/gui/settings/appearance.c b/sonix-player/src/gui/settings/appearance.c
+index c38dd38..708245d 100755
+--- a/sonix-player/src/gui/settings/appearance.c
++++ b/sonix-player/src/gui/settings/appearance.c
+@@ -20,7 +20,7 @@ lv_obj_t *appearance_screen;
+ static lv_obj_t *btn_dark;
+ static lv_obj_t *btn_light;
+ static lv_obj_t *btn_clock[4]; // left / centre / right / hidden
+-static lv_obj_t *btn_accent[THEME_ACCENT_COUNT]; // the coloured circles
++static lv_obj_t *accent_slider; // the hue slider
+ static lv_obj_t *tint_toggle;
+ static lv_obj_t *battery_percent_toggle;
+ static lv_obj_t *statusbar_always_toggle;
+@@ -92,39 +92,127 @@ static void refresh_buttons(void) {
+ 	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
+ }
+ 
+-// The active circle wears a ring in the text colour; the rest sit flat.
+-static void refresh_accent_buttons(void) {
+-	int active_accent = theme_get_accent();
+-	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
+-		if (!btn_accent[i]) {
+-			continue;
+-		}
+-		lv_obj_set_style_bg_color(btn_accent[i], theme_accent_preset(i), 0);
+-		if (i == active_accent) {
+-			lv_obj_set_style_border_width(btn_accent[i], 3, 0);
+-			lv_obj_set_style_border_color(btn_accent[i], theme()->text_primary, 0);
+-			lv_obj_set_style_border_opa(btn_accent[i], LV_OPA_COVER, 0);
+-		} else {
+-			lv_obj_set_style_border_width(btn_accent[i], 0, 0);
++// The hue slider. Its track is the whole colour wheel drawn in the very colours
++// the accent can take (theme_accent_from_hue), and its knob is filled with the
++// accent in force, so what the knob shows is what the interface becomes.
++#define HUE_TRACK_HEIGHT 28
++#define HUE_STRIP_WIDTH 3
++
++static void hue_track_draw_cb(lv_event_t *e) {
++	lv_obj_t *obj = lv_event_get_current_target(e);
++	lv_layer_t *layer = lv_event_get_layer(e);
++	if (!layer) {
++		return;
++	}
++
++	lv_area_t area;
++	lv_obj_get_coords(obj, &area);
++	int32_t h = lv_area_get_height(&area);
++	int32_t cap = h / 2;
++	int32_t x0 = area.x1 + cap;
++	int32_t x1 = area.x2 - cap;
++	int32_t span = x1 - x0;
++	if (span <= 0) {
++		return;
++	}
++
++	lv_draw_rect_dsc_t dsc;
++	lv_draw_rect_dsc_init(&dsc);
++
++	// The two ends are round, and both are the colour of hue 0 and 359, which
++	// is red either way round.
++	dsc.radius = LV_RADIUS_CIRCLE;
++	dsc.bg_color = theme_accent_from_hue(0);
++	lv_area_t left = {area.x1, area.y1, area.x1 + h - 1, area.y2};
++	lv_draw_rect(layer, &dsc, &left);
++	dsc.bg_color = theme_accent_from_hue(359);
++	lv_area_t right = {area.x2 - h + 1, area.y1, area.x2, area.y2};
++	lv_draw_rect(layer, &dsc, &right);
++
++	// Between them, one flat strip per few pixels, each in the colour of the
++	// hue the knob would give at its middle.
++	dsc.radius = 0;
++	for (int32_t x = x0; x < x1; x += HUE_STRIP_WIDTH) {
++		int32_t mid = x + HUE_STRIP_WIDTH / 2;
++		if (mid > x1) {
++			mid = x1;
+ 		}
++		int hue = (int)(((int64_t)(mid - x0) * 359) / span);
++		dsc.bg_color = theme_accent_from_hue(hue);
++		lv_area_t strip = {x, area.y1, x + HUE_STRIP_WIDTH - 1 < x1 ? x + HUE_STRIP_WIDTH - 1 : x1, area.y2};
++		lv_draw_rect(layer, &dsc, &strip);
+ 	}
+ }
+ 
+-static void accent_pick_cb(lv_event_t *e) {
+-	int index = (int)(intptr_t)lv_event_get_user_data(e);
+-	theme_set_accent(index);
+-	refresh_accent_buttons();
++// The knob takes the accent's colour; called again after every theme or accent
++// change, because these pages are built once at startup.
++static void refresh_accent_slider(void) {
++	if (!accent_slider) {
++		return;
++	}
++	lv_obj_set_style_bg_color(accent_slider, theme()->accent, LV_PART_KNOB);
+ }
+ 
+-static lv_obj_t *make_accent_circle(lv_obj_t *parent, int index) {
+-	lv_obj_t *btn = lv_btn_create(parent);
+-	lv_obj_set_size(btn, 48, 48);
+-	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0);
+-	lv_obj_set_style_shadow_width(btn, 0, 0);
+-	lv_obj_set_style_bg_color(btn, theme_accent_preset(index), 0);
+-	lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
+-	lv_obj_add_event_cb(btn, accent_pick_cb, LV_EVENT_CLICKED, (void *)(intptr_t)index);
+-	return btn;
++// How soon after one repaint the next may start while the knob is moving. A
++// change repaints the page in front, and a drag can deliver a value per pixel.
++#define HUE_DRAG_REPAINT_MS 50
++
++static void accent_hue_cb(lv_event_t *e) {
++	static uint32_t last_applied;
++	lv_event_code_t code = lv_event_get_code(e);
++	int hue = lv_slider_get_value(accent_slider);
++
++	if (code == LV_EVENT_VALUE_CHANGED) {
++		if (switcher_back_drag_active()) {
++			return;
++		}
++		uint32_t now = lv_tick_get();
++		if (now - last_applied < HUE_DRAG_REPAINT_MS) {
++			return;
++		}
++		last_applied = now;
++		theme_set_accent_hue(hue, false);
++		return;
++	}
++
++	// Let go: the value the knob stopped on is the choice, whether or not the
++	// last move was one that got repainted.
++	theme_set_accent_hue(hue, true);
++	last_applied = lv_tick_get();
++}
++
++static lv_obj_t *make_accent_slider(lv_obj_t *parent) {
++	lv_obj_t *slider = lv_slider_create(parent);
++	lv_obj_set_width(slider, lv_pct(100));
++	lv_obj_set_height(slider, HUE_TRACK_HEIGHT);
++	lv_slider_set_range(slider, 0, 359);
++	lv_slider_set_value(slider, theme_get_accent_hue(), LV_ANIM_OFF);
++
++	// The rainbow is drawn by hue_track_draw_cb, so the slider's own trough and
++	// fill are left out.
++	lv_obj_set_style_bg_opa(slider, LV_OPA_TRANSP, LV_PART_MAIN);
++	lv_obj_set_style_bg_opa(slider, LV_OPA_TRANSP, LV_PART_INDICATOR);
++	lv_obj_add_event_cb(slider, hue_track_draw_cb, LV_EVENT_DRAW_MAIN_BEGIN, NULL);
++
++	// A fat finger-sized target: the knob is wider than the track, and a press
++	// just beside it should still pick it up.
++	lv_obj_set_ext_click_area(slider, 14);
++
++	lv_obj_set_style_radius(slider, LV_RADIUS_CIRCLE, LV_PART_KNOB);
++	lv_obj_set_style_bg_opa(slider, LV_OPA_COVER, LV_PART_KNOB);
++	lv_obj_set_style_border_width(slider, 4, LV_PART_KNOB);
++	lv_obj_set_style_border_color(slider, lv_color_white(), LV_PART_KNOB);
++	lv_obj_set_style_border_opa(slider, LV_OPA_COVER, LV_PART_KNOB);
++	lv_obj_set_style_pad_all(slider, 4, LV_PART_KNOB);
++	lv_obj_set_style_shadow_width(slider, 8, LV_PART_KNOB);
++	lv_obj_set_style_shadow_opa(slider, LV_OPA_40, LV_PART_KNOB);
++	lv_obj_set_style_shadow_color(slider, lv_color_black(), LV_PART_KNOB);
++	lv_obj_set_style_shadow_offset_y(slider, 1, LV_PART_KNOB);
++
++	lv_obj_add_event_cb(slider, accent_hue_cb, LV_EVENT_VALUE_CHANGED, NULL);
++	lv_obj_add_event_cb(slider, accent_hue_cb, LV_EVENT_RELEASED, NULL);
++	lv_obj_add_event_cb(slider, accent_hue_cb, LV_EVENT_PRESS_LOST, NULL);
++	return slider;
+ }
+ 
+ // Paints the clock-position pills the same way: accent on the active one.
+@@ -265,7 +353,7 @@ void appearance_init(gui_config_t *cfg) {
+ 	btn_clock[TOPBAR_CLOCK_RIGHT] = make_clock_choice(clock_row, "right", TOPBAR_CLOCK_RIGHT);
+ 	btn_clock[TOPBAR_CLOCK_HIDDEN] = make_clock_choice(clock_row, "hide", TOPBAR_CLOCK_HIDDEN);
+ 
+-	// A third card: the accent colour, as a row of coloured circles.
++	// A third card: the accent colour, as a slider over every hue.
+ 	lv_obj_t *accent_card = lv_obj_create(container);
+ 	lv_obj_set_width(accent_card, lv_pct(100));
+ 	lv_obj_set_height(accent_card, LV_SIZE_CONTENT);
+@@ -285,19 +373,9 @@ void appearance_init(gui_config_t *cfg) {
+ 	lv_obj_add_style(accent_name, &theme_style_text, 0);
+ 	lv_obj_set_style_text_font(accent_name, &font_ui_24, 0);
+ 
+-	lv_obj_t *accent_row = lv_obj_create(accent_card);
+-	lv_obj_set_size(accent_row, lv_pct(100), LV_SIZE_CONTENT);
+-	lv_obj_set_style_bg_opa(accent_row, 0, 0);
+-	lv_obj_set_style_border_width(accent_row, 0, 0);
+-	lv_obj_set_style_pad_all(accent_row, 0, 0);
+-	lv_obj_set_style_pad_gap(accent_row, 14, 0);
+-	lv_obj_set_scrollable(accent_row, false);
+-	lv_obj_set_flex_flow(accent_row, LV_FLEX_FLOW_ROW);
+-	lv_obj_set_flex_align(accent_row, LV_FLEX_ALIGN_SPACE_BETWEEN, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+-
+-	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
+-		btn_accent[i] = make_accent_circle(accent_row, i);
+-	}
++	// The knob's end stops are a knob's width beyond the track, so the track
++	// sits inside the card's padding rather than against it.
++	accent_slider = make_accent_slider(accent_card);
+ 
+ 	// Straight under the accent, because it is what the tint is made from: the
+ 	// same hue carried across the backgrounds, the cards and the status bar.
+@@ -354,10 +432,10 @@ void appearance_init(gui_config_t *cfg) {
+ 
+ 	refresh_buttons();
+ 	refresh_clock_buttons();
+-	refresh_accent_buttons();
++	refresh_accent_slider();
+ 	refresh_text_size_pills();
+ 	theme_register_refresh(refresh_buttons);
+ 	theme_register_refresh(refresh_text_size_pills);
+ 	theme_register_refresh(refresh_clock_buttons);
+-	theme_register_refresh(refresh_accent_buttons);
++	theme_register_refresh(refresh_accent_slider);
+ }
 diff --git a/sonix-player/src/gui/settings/musicsettings.c b/sonix-player/src/gui/settings/musicsettings.c
 index 7289816..a551ec2 100755
 --- a/sonix-player/src/gui/settings/musicsettings.c
@@ -78653,6 +78866,223 @@ index 33ab2da..e0c0056 100755
 +void settingsrow_duration_set_seconds(settingsrow_duration_t *d, int seconds);
 +
  #endif /* SETTINGSROW_H */
+diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
+index 14d244e..a1bdd83 100755
+--- a/sonix-player/src/gui/shell/theme.c
++++ b/sonix-player/src/gui/shell/theme.c
+@@ -3,6 +3,7 @@
+ #include "src/system/device/bootlogo.h"
+ #include "src/system/core/config.h"
+ 
++#include <math.h>
+ #include <stdio.h>
+ #include <stdlib.h>
+ 
+@@ -76,8 +77,106 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+ 	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
+ 	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
+ };
++// The nearest preset to whatever accent is in force, which is what the boot
++// logos and the charge screen are picked by: they exist in six colours only.
+ static int accent_index;
+ 
++// The hue slider's choice (Appearance > Accent colour), 0-359 degrees, or -1
++// while one of the presets above is in use. A custom hue is saved in the config
++// next to the preset index and takes over from it.
++static int accent_hue = -1;
++
++// The slider's colours all share one saturation and one brightness, picked so
++// that hue 213 lands on the default blue (#3584e4); only the hue moves.
++#define ACCENT_SAT 0.77f
++#define ACCENT_VAL 0.89f
++// White text sits on the accent (the pill buttons, the active clock position),
++// so the hues that are bright to the eye -- yellows, greens, cyans -- are
++// brought down to this level of brightness, which the Adwaita yellow and green
++// presets already stay under.
++#define ACCENT_LUMA_MAX 0.70f
++
++// Hue of a colour in degrees, 0-359; 0 for a grey, which has none.
++static int color_hue(lv_color_t c) {
++	float r = (float)c.red, g = (float)c.green, b = (float)c.blue;
++	float mx = r > g ? (r > b ? r : b) : (g > b ? g : b);
++	float mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
++	float d = mx - mn;
++	if (d < 1.0f) {
++		return 0;
++	}
++	float h;
++	if (mx == r) {
++		h = fmodf((g - b) / d, 6.0f);
++	} else if (mx == g) {
++		h = (b - r) / d + 2.0f;
++	} else {
++		h = (r - g) / d + 4.0f;
++	}
++	int deg = (int)(h * 60.0f + 0.5f);
++	return ((deg % 360) + 360) % 360;
++}
++
++lv_color_t theme_accent_from_hue(int hue) {
++	hue = ((hue % 360) + 360) % 360;
++	float h = (float)hue / 60.0f;
++	int sector = (int)h;
++	float f = h - (float)sector;
++	float v = ACCENT_VAL;
++	float p = v * (1.0f - ACCENT_SAT);
++	float q = v * (1.0f - ACCENT_SAT * f);
++	float t = v * (1.0f - ACCENT_SAT * (1.0f - f));
++	float r, g, b;
++	switch (sector) {
++	case 0:
++		r = v, g = t, b = p;
++		break;
++	case 1:
++		r = q, g = v, b = p;
++		break;
++	case 2:
++		r = p, g = v, b = t;
++		break;
++	case 3:
++		r = p, g = q, b = v;
++		break;
++	case 4:
++		r = t, g = p, b = v;
++		break;
++	default:
++		r = v, g = p, b = q;
++		break;
++	}
++	float luma = 0.2126f * r + 0.7152f * g + 0.0722f * b;
++	if (luma > ACCENT_LUMA_MAX) {
++		float k = ACCENT_LUMA_MAX / luma;
++		r *= k;
++		g *= k;
++		b *= k;
++	}
++	return lv_color_make((uint8_t)(r * 255.0f + 0.5f), (uint8_t)(g * 255.0f + 0.5f),
++						 (uint8_t)(b * 255.0f + 0.5f));
++}
++
++// The preset whose hue is closest to `c`'s, going the short way round the
++// colour wheel.
++static int nearest_preset(lv_color_t c) {
++	int hue = color_hue(c);
++	int best = 0;
++	int best_dist = 360;
++	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
++		int dist = abs(color_hue(ACCENT_COLORS[i]) - hue);
++		if (dist > 180) {
++			dist = 360 - dist;
++		}
++		if (dist < best_dist) {
++			best_dist = dist;
++			best = i;
++		}
++	}
++	return best;
++}
++
+ lv_color_t theme_accent_preset(int index) {
+ 	if (index < 0 || index >= THEME_ACCENT_COUNT) {
+ 		index = 0;
+@@ -230,8 +329,16 @@ void theme_init(void) {
+ 	if (accent_index < 0 || accent_index >= THEME_ACCENT_COUNT) {
+ 		accent_index = 0;
+ 	}
+-	palette_dark.accent = ACCENT_COLORS[accent_index];
+-	palette_light.accent = ACCENT_COLORS[accent_index];
++	accent_hue = (int)config_get_int("ui", "accent_hue", -1);
++	if (accent_hue < 0 || accent_hue >= 360) {
++		accent_hue = -1;
++	}
++	lv_color_t accent = accent_hue >= 0 ? theme_accent_from_hue(accent_hue) : ACCENT_COLORS[accent_index];
++	if (accent_hue >= 0) {
++		accent_index = nearest_preset(accent);
++	}
++	palette_dark.accent = accent;
++	palette_light.accent = accent;
+ 
+ 	dynamic_tint = config_get_bool("ui", "dynamic_tint", false);
+ 
+@@ -393,12 +500,14 @@ void theme_set_accent(int index) {
+ 		index = 0;
+ 	}
+ 	accent_index = index;
++	accent_hue = -1;
+ 	palette_dark.accent = ACCENT_COLORS[index];
+ 	palette_light.accent = ACCENT_COLORS[index];
+ 	rebuild_active(); // the tint is drawn from the accent, so it moves with it
+ 	apply_palette();
+ 
+ 	config_set_int("ui", "accent", index);
++	config_set_int("ui", "accent_hue", -1);
+ 	config_save();
+ 
+ 	bootlogo_follow(active->dark, accent_index);
+@@ -406,6 +515,38 @@ void theme_set_accent(int index) {
+ 	refresh_all();
+ }
+ 
++int theme_get_accent_hue(void) {
++	return accent_hue >= 0 ? accent_hue : color_hue(active->accent);
++}
++
++// The same path as a preset change, so the tint is rebuilt from the new accent
++// and every page is repainted. While the finger is still moving on the slider
++// `commit` is false: nothing is written, because the config file and the boot
++// logo marker in NAND are both flash, and a drag passes through hundreds of
++// values. The release commits the one that was settled on.
++void theme_set_accent_hue(int hue, bool commit) {
++	hue = ((hue % 360) + 360) % 360;
++	lv_color_t accent = theme_accent_from_hue(hue);
++
++	accent_hue = hue;
++	accent_index = nearest_preset(accent);
++	palette_dark.accent = accent;
++	palette_light.accent = accent;
++	rebuild_active();
++	apply_palette();
++
++	if (commit) {
++		config_set_int("ui", "accent_hue", hue);
++		config_set_int("ui", "accent", accent_index);
++		config_save();
++
++		// The boot logos come in the six preset colours; the nearest one is used.
++		bootlogo_follow(active->dark, accent_index);
++	}
++
++	refresh_all();
++}
++
+ bool theme_dynamic_tint(void) { return dynamic_tint; }
+ 
+ void theme_set_dynamic_tint(bool on) {
+diff --git a/sonix-player/src/gui/shell/theme.h b/sonix-player/src/gui/shell/theme.h
+index 1beaa2d..5eeec71 100755
+--- a/sonix-player/src/gui/shell/theme.h
++++ b/sonix-player/src/gui/shell/theme.h
+@@ -78,6 +78,20 @@ lv_color_t theme_accent_preset(int index);
+ int theme_get_accent(void);
+ void theme_set_accent(int index);
+ 
++// The accent as a hue instead (Appearance > Accent colour is a slider over the
++// whole colour wheel): 0-359 degrees, at the one saturation and brightness that
++// make hue 213 the default blue. theme_accent_from_hue() is the colour a hue
++// gives, for drawing the slider's track. theme_set_accent_hue() applies it the
++// way theme_set_accent() applies a preset -- the dynamic tint is rebuilt from
++// it too -- and with `commit` false only changes what is on screen, for use
++// while the slider is still being dragged; the release calls it again with
++// `commit` true to save it. theme_get_accent_hue() is the hue in force, which
++// for a preset is that preset's own. theme_get_accent() keeps returning the
++// nearest preset, because the boot logos exist in those six colours only.
++lv_color_t theme_accent_from_hue(int hue);
++int theme_get_accent_hue(void);
++void theme_set_accent_hue(int hue, bool commit);
++
+ // Picks a specific theme rather than flipping; no-op when already active.
+ void theme_set_dark(bool dark);
+ 
 diff --git a/sonix-player/src/main.c b/sonix-player/src/main.c
 index 42bff82..65ac44e 100755
 --- a/sonix-player/src/main.c
