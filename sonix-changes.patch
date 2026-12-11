@@ -37,10 +37,10 @@ index cfd8f8e..0cca94f 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..dd580c4 100644
+index 82395c2..320549c 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-@@ -27,6 +27,13 @@ appearance_light = 浅色
+@@ -27,6 +27,14 @@ appearance_light = 浅色
  appearance = 外观
  appearance_dynamic_tint = 动态着色
  appearance_dynamic_tint_note = 用强调色为界面着色。
@@ -51,10 +51,11 @@ index 82395c2..dd580c4 100644
 +appearance_tint_opposite = 互补
 +appearance_tint_triad = 三角
 +appearance_tint_glow = 光晕
++appearance_tile_glass = 磁贴透明度
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -68,7 +69,7 @@ index 82395c2..dd580c4 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +986,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +987,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -76,16 +77,16 @@ index 82395c2..dd580c4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1376,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..af3ddd6 100644
+index a2548bd..26c083e 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-@@ -27,6 +27,13 @@ appearance_light = Hell
+@@ -27,6 +27,14 @@ appearance_light = Hell
  appearance = Darstellung
  appearance_dynamic_tint = Dynamische Tönung
  appearance_dynamic_tint_note = Färbt die Oberfläche mit der Akzentfarbe.
@@ -96,10 +97,11 @@ index a2548bd..af3ddd6 100644
 +appearance_tint_opposite = Gegenüber
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Schimmer
++appearance_tile_glass = Kachel-Transparenz
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -113,7 +115,7 @@ index a2548bd..af3ddd6 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +986,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +987,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -121,16 +123,16 @@ index a2548bd..af3ddd6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1377,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..5a45e34 100644
+index 3dc3870..3cbed17 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-@@ -27,6 +27,13 @@ appearance_light = Light
+@@ -27,6 +27,14 @@ appearance_light = Light
  appearance = Appearance
  appearance_dynamic_tint = Dynamic tint
  appearance_dynamic_tint_note = Tints the interface with the accent colour.
@@ -141,10 +143,11 @@ index 3dc3870..5a45e34 100644
 +appearance_tint_opposite = Opposite
 +appearance_tint_triad = Triad
 +appearance_tint_glow = Glow
++appearance_tile_glass = Tile transparency
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -158,7 +161,7 @@ index 3dc3870..5a45e34 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +986,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +987,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -166,16 +169,16 @@ index 3dc3870..5a45e34 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..2a3e17b 100644
+index d5ed2d9..45abdbf 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -27,6 +27,13 @@ appearance_light = Claro
+@@ -27,6 +27,14 @@ appearance_light = Claro
  appearance = Aspecto
  appearance_dynamic_tint = Tinte dinámico
  appearance_dynamic_tint_note = Tiñe la interfaz con el color principal.
@@ -186,10 +189,11 @@ index d5ed2d9..2a3e17b 100644
 +appearance_tint_opposite = Opuesto
 +appearance_tint_triad = Tríada
 +appearance_tint_glow = Resplandor
++appearance_tile_glass = Transparencia de los mosaicos
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -203,7 +207,7 @@ index d5ed2d9..2a3e17b 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +986,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +987,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -211,16 +215,16 @@ index d5ed2d9..2a3e17b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..1d4a8f3 100644
+index 47402bc..0e7354c 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -27,6 +27,13 @@ appearance_light = Clair
+@@ -27,6 +27,14 @@ appearance_light = Clair
  appearance = Apparence
  appearance_dynamic_tint = Teinte dynamique
  appearance_dynamic_tint_note = Teinte l'interface avec la couleur principale.
@@ -231,10 +235,11 @@ index 47402bc..1d4a8f3 100644
 +appearance_tint_opposite = Opposé
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Lueur
++appearance_tile_glass = Transparence des tuiles
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -248,7 +253,7 @@ index 47402bc..1d4a8f3 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +986,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +987,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -256,16 +261,16 @@ index 47402bc..1d4a8f3 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..09f92a7 100644
+index 6ffc941..fa644b9 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-@@ -27,6 +27,13 @@ appearance_light = Chiaro
+@@ -27,6 +27,14 @@ appearance_light = Chiaro
  appearance = Aspetto
  appearance_dynamic_tint = Tinta dinamica
  appearance_dynamic_tint_note = Tinge l'interfaccia con il colore principale.
@@ -276,10 +281,11 @@ index 6ffc941..09f92a7 100644
 +appearance_tint_opposite = Opposto
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Bagliore
++appearance_tile_glass = Trasparenza dei riquadri
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -293,7 +299,7 @@ index 6ffc941..09f92a7 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +986,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +987,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -301,16 +307,16 @@ index 6ffc941..09f92a7 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..77e6fef 100644
+index 9261005..c284f42 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-@@ -27,6 +27,13 @@ appearance_light = ライト
+@@ -27,6 +27,14 @@ appearance_light = ライト
  appearance = 外観
  appearance_dynamic_tint = 色調を統一
  appearance_dynamic_tint_note = UIをアクセントカラーの色調に合わせます。
@@ -321,10 +327,11 @@ index 9261005..77e6fef 100644
 +appearance_tint_opposite = 反対
 +appearance_tint_triad = トライアド
 +appearance_tint_glow = グロー
++appearance_tile_glass = タイルの透明度
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -338,7 +345,7 @@ index 9261005..77e6fef 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +986,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +987,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -346,16 +353,16 @@ index 9261005..77e6fef 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1376,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1377,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..a1aa634 100644
+index 3d34378..2387905 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-@@ -27,6 +27,13 @@ appearance_light = Licht
+@@ -27,6 +27,14 @@ appearance_light = Licht
  appearance = Uiterlijk
  appearance_dynamic_tint = Dynamische tint
  appearance_dynamic_tint_note = Geeft de interface de accentkleur.
@@ -366,10 +373,11 @@ index 3d34378..a1aa634 100644
 +appearance_tint_opposite = Tegenovergesteld
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Gloed
++appearance_tile_glass = Tegeltransparantie
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -383,7 +391,7 @@ index 3d34378..a1aa634 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +986,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +987,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -391,16 +399,16 @@ index 3d34378..a1aa634 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..ed60c05 100644
+index 72f0671..6b23d83 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-@@ -27,6 +27,13 @@ appearance_light = Jasny
+@@ -27,6 +27,14 @@ appearance_light = Jasny
  appearance = Wygląd
  appearance_dynamic_tint = Dynamiczne zabarwienie
  appearance_dynamic_tint_note = Barwi interfejs kolorem akcentu.
@@ -411,10 +419,11 @@ index 72f0671..ed60c05 100644
 +appearance_tint_opposite = Przeciwny
 +appearance_tint_triad = Triada
 +appearance_tint_glow = Poświata
++appearance_tile_glass = Przezroczystość kafelków
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -428,7 +437,7 @@ index 72f0671..ed60c05 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +986,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +987,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -436,16 +445,16 @@ index 72f0671..ed60c05 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..7c468eb 100644
+index ee7c34f..a8b57aa 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -27,6 +27,13 @@ appearance_light = Claro
+@@ -27,6 +27,14 @@ appearance_light = Claro
  appearance = Aparência
  appearance_dynamic_tint = Tom dinâmico
  appearance_dynamic_tint_note = Aplica a cor de destaque à interface.
@@ -456,10 +465,11 @@ index ee7c34f..7c468eb 100644
 +appearance_tint_opposite = Oposto
 +appearance_tint_triad = Tríade
 +appearance_tint_glow = Brilho
++appearance_tile_glass = Transparência dos blocos
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -473,7 +483,7 @@ index ee7c34f..7c468eb 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +986,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +987,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -481,16 +491,16 @@ index ee7c34f..7c468eb 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..7a5cb6b 100644
+index d6a454d..d130ae9 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,13 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,14 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -501,10 +511,11 @@ index d6a454d..7a5cb6b 100644
 +appearance_tint_opposite = Противоположный
 +appearance_tint_triad = Триада
 +appearance_tint_glow = Свечение
++appearance_tile_glass = Прозрачность плиток
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -518,7 +529,7 @@ index d6a454d..7a5cb6b 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +986,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +987,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -526,16 +537,16 @@ index d6a454d..7a5cb6b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..5021d94 100644
+index 7946970..87d9813 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -27,6 +27,13 @@ appearance_light = Světlý
+@@ -27,6 +27,14 @@ appearance_light = Světlý
  appearance = Vzhled
  appearance_dynamic_tint = Dynamický odstín
  appearance_dynamic_tint_note = Obarví rozhraní barvou zvýraznění.
@@ -546,10 +557,11 @@ index 7946970..5021d94 100644
 +appearance_tint_opposite = Opačný
 +appearance_tint_triad = Triáda
 +appearance_tint_glow = Záře
++appearance_tile_glass = Průhlednost dlaždic
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -563,7 +575,7 @@ index 7946970..5021d94 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +986,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +987,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -571,16 +583,16 @@ index 7946970..5021d94 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..c371191 100644
+index 50fd6f0..141ac0b 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-@@ -27,6 +27,13 @@ appearance_light = 浅色
+@@ -27,6 +27,14 @@ appearance_light = 浅色
  appearance = 外观
  appearance_dynamic_tint = 动态着色
  appearance_dynamic_tint_note = 用强调色为界面着色。
@@ -591,10 +603,11 @@ index 50fd6f0..c371191 100644
 +appearance_tint_opposite = 互补
 +appearance_tint_triad = 三角
 +appearance_tint_glow = 光晕
++appearance_tile_glass = 磁贴透明度
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -608,7 +621,7 @@ index 50fd6f0..c371191 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +986,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +987,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -616,16 +629,16 @@ index 50fd6f0..c371191 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1376,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..c756502 100644
+index 469035d..fb2cd9f 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-@@ -27,6 +27,13 @@ appearance_light = Hell
+@@ -27,6 +27,14 @@ appearance_light = Hell
  appearance = Darstellung
  appearance_dynamic_tint = Dynamische Tönung
  appearance_dynamic_tint_note = Färbt die Oberfläche mit der Akzentfarbe.
@@ -636,10 +649,11 @@ index 469035d..c756502 100644
 +appearance_tint_opposite = Gegenüber
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Schimmer
++appearance_tile_glass = Kachel-Transparenz
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -653,7 +667,7 @@ index 469035d..c756502 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +986,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +987,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -661,16 +675,16 @@ index 469035d..c756502 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1377,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..4b3197e 100644
+index 32636ac..2931da3 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-@@ -27,6 +27,13 @@ appearance_light = Light
+@@ -27,6 +27,14 @@ appearance_light = Light
  appearance = Appearance
  appearance_dynamic_tint = Dynamic tint
  appearance_dynamic_tint_note = Tints the interface with the accent colour.
@@ -681,10 +695,11 @@ index 32636ac..4b3197e 100644
 +appearance_tint_opposite = Opposite
 +appearance_tint_triad = Triad
 +appearance_tint_glow = Glow
++appearance_tile_glass = Tile transparency
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -698,7 +713,7 @@ index 32636ac..4b3197e 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +986,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +987,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -706,16 +721,16 @@ index 32636ac..4b3197e 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..4879e2e 100644
+index e42f294..ccb901d 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -27,6 +27,13 @@ appearance_light = Claro
+@@ -27,6 +27,14 @@ appearance_light = Claro
  appearance = Aspecto
  appearance_dynamic_tint = Tinte dinámico
  appearance_dynamic_tint_note = Tiñe la interfaz con el color principal.
@@ -726,10 +741,11 @@ index e42f294..4879e2e 100644
 +appearance_tint_opposite = Opuesto
 +appearance_tint_triad = Tríada
 +appearance_tint_glow = Resplandor
++appearance_tile_glass = Transparencia de los mosaicos
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -743,7 +759,7 @@ index e42f294..4879e2e 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +986,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +987,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -751,16 +767,16 @@ index e42f294..4879e2e 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..f0d804a 100644
+index fd06ab6..85fb571 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -27,6 +27,13 @@ appearance_light = Clair
+@@ -27,6 +27,14 @@ appearance_light = Clair
  appearance = Apparence
  appearance_dynamic_tint = Teinte dynamique
  appearance_dynamic_tint_note = Teinte l'interface avec la couleur principale.
@@ -771,10 +787,11 @@ index fd06ab6..f0d804a 100644
 +appearance_tint_opposite = Opposé
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Lueur
++appearance_tile_glass = Transparence des tuiles
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -788,7 +805,7 @@ index fd06ab6..f0d804a 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +986,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +987,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -796,16 +813,16 @@ index fd06ab6..f0d804a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..2f55cf3 100644
+index 2d79a0a..1f238f2 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-@@ -27,6 +27,13 @@ appearance_light = Chiaro
+@@ -27,6 +27,14 @@ appearance_light = Chiaro
  appearance = Aspetto
  appearance_dynamic_tint = Tinta dinamica
  appearance_dynamic_tint_note = Tinge l'interfaccia con il colore principale.
@@ -816,10 +833,11 @@ index 2d79a0a..2f55cf3 100644
 +appearance_tint_opposite = Opposto
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Bagliore
++appearance_tile_glass = Trasparenza dei riquadri
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -833,7 +851,7 @@ index 2d79a0a..2f55cf3 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +986,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +987,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -841,16 +859,16 @@ index 2d79a0a..2f55cf3 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..c130db4 100644
+index b2f5662..14d65e5 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-@@ -27,6 +27,13 @@ appearance_light = ライト
+@@ -27,6 +27,14 @@ appearance_light = ライト
  appearance = 外観
  appearance_dynamic_tint = 色調を統一
  appearance_dynamic_tint_note = UIをアクセントカラーの色調に合わせます。
@@ -861,10 +879,11 @@ index b2f5662..c130db4 100644
 +appearance_tint_opposite = 反対
 +appearance_tint_triad = トライアド
 +appearance_tint_glow = グロー
++appearance_tile_glass = タイルの透明度
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -878,7 +897,7 @@ index b2f5662..c130db4 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +986,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +987,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -886,16 +905,16 @@ index b2f5662..c130db4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1376,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1377,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..2553356 100644
+index b08b489..2a212fd 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-@@ -27,6 +27,13 @@ appearance_light = Licht
+@@ -27,6 +27,14 @@ appearance_light = Licht
  appearance = Uiterlijk
  appearance_dynamic_tint = Dynamische tint
  appearance_dynamic_tint_note = Geeft de interface de accentkleur.
@@ -906,10 +925,11 @@ index b08b489..2553356 100644
 +appearance_tint_opposite = Tegenovergesteld
 +appearance_tint_triad = Triade
 +appearance_tint_glow = Gloed
++appearance_tile_glass = Tegeltransparantie
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -923,7 +943,7 @@ index b08b489..2553356 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +986,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +987,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -931,16 +951,16 @@ index b08b489..2553356 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..d689a27 100644
+index 9768b6e..ffdd5e4 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-@@ -27,6 +27,13 @@ appearance_light = Jasny
+@@ -27,6 +27,14 @@ appearance_light = Jasny
  appearance = Wygląd
  appearance_dynamic_tint = Dynamiczne zabarwienie
  appearance_dynamic_tint_note = Barwi interfejs kolorem akcentu.
@@ -951,10 +971,11 @@ index 9768b6e..d689a27 100644
 +appearance_tint_opposite = Przeciwny
 +appearance_tint_triad = Triada
 +appearance_tint_glow = Poświata
++appearance_tile_glass = Przezroczystość kafelków
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -968,7 +989,7 @@ index 9768b6e..d689a27 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +986,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +987,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -976,16 +997,16 @@ index 9768b6e..d689a27 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..69df0f0 100644
+index b7afe1e..fdfdf63 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -27,6 +27,13 @@ appearance_light = Claro
+@@ -27,6 +27,14 @@ appearance_light = Claro
  appearance = Aparência
  appearance_dynamic_tint = Tom dinâmico
  appearance_dynamic_tint_note = Aplica a cor de destaque à interface.
@@ -996,10 +1017,11 @@ index b7afe1e..69df0f0 100644
 +appearance_tint_opposite = Oposto
 +appearance_tint_triad = Tríade
 +appearance_tint_glow = Brilho
++appearance_tile_glass = Transparência dos blocos
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -1013,7 +1035,7 @@ index b7afe1e..69df0f0 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +986,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +987,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1021,16 +1043,16 @@ index b7afe1e..69df0f0 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..1315ef9 100644
+index d12591e..72d3b72 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,13 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,14 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -1041,10 +1063,11 @@ index d12591e..1315ef9 100644
 +appearance_tint_opposite = Противоположный
 +appearance_tint_triad = Триада
 +appearance_tint_glow = Свечение
++appearance_tile_glass = Прозрачность плиток
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -1058,7 +1081,7 @@ index d12591e..1315ef9 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +986,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +987,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1066,16 +1089,16 @@ index d12591e..1315ef9 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..ab2edb1 100644
+index 09c3fb9..bf412e4 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -27,6 +27,13 @@ appearance_light = Světlý
+@@ -27,6 +27,14 @@ appearance_light = Světlý
  appearance = Vzhled
  appearance_dynamic_tint = Dynamický odstín
  appearance_dynamic_tint_note = Obarví rozhraní barvou zvýraznění.
@@ -1086,10 +1109,11 @@ index 09c3fb9..ab2edb1 100644
 +appearance_tint_opposite = Opačný
 +appearance_tint_triad = Triáda
 +appearance_tint_glow = Záře
++appearance_tile_glass = Průhlednost dlaždic
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +73,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +74,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -1103,7 +1127,7 @@ index 09c3fb9..ab2edb1 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +986,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +987,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1111,7 +1135,7 @@ index 09c3fb9..ab2edb1 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1376,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1377,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -1208,7 +1232,7 @@ index 6c4c300..e229df7 100755
  	// first playlist can be made.
  	lv_obj_t *new_row = lv_btn_create(list);
 diff --git a/sonix-player/src/gui/settings/appearance.c b/sonix-player/src/gui/settings/appearance.c
-index c38dd38..0660e30 100755
+index c38dd38..57f9552 100755
 --- a/sonix-player/src/gui/settings/appearance.c
 +++ b/sonix-player/src/gui/settings/appearance.c
 @@ -1,6 +1,7 @@
@@ -1219,7 +1243,7 @@ index c38dd38..0660e30 100755
  
  #include "lvgl/lvgl.h"
  
-@@ -20,8 +21,16 @@ lv_obj_t *appearance_screen;
+@@ -20,8 +21,18 @@ lv_obj_t *appearance_screen;
  static lv_obj_t *btn_dark;
  static lv_obj_t *btn_light;
  static lv_obj_t *btn_clock[4]; // left / centre / right / hidden
@@ -1234,10 +1258,12 @@ index c38dd38..0660e30 100755
 +static lv_obj_t *tint_scheme_pill[THEME_TINT_SCHEME_COUNT];
 +static lv_obj_t *tint_glow_card;
 +static lv_obj_t *tint_glow_toggle;
++static lv_obj_t *tile_glass_slider;
++static lv_obj_t *tile_glass_value;
  static lv_obj_t *battery_percent_toggle;
  static lv_obj_t *statusbar_always_toggle;
  static lv_obj_t *rounded_corners_toggle;
-@@ -49,11 +58,64 @@ static void rounded_corners_cb(lv_event_t *e) {
+@@ -49,11 +60,78 @@ static void rounded_corners_cb(lv_event_t *e) {
  	corners_set_enabled(lv_obj_has_state(rounded_corners_toggle, LV_STATE_CHECKED));
  }
  
@@ -1299,10 +1325,24 @@ index c38dd38..0660e30 100755
 +static void tint_glow_cb(lv_event_t *e) {
 +	(void)e;
 +	theme_set_tint_glow(lv_obj_has_state(tint_glow_toggle, LV_STATE_CHECKED));
++}
++
++// Shown as how transparent the tiles are; 0% is the solid tile they always were.
++static void refresh_tile_glass_label(int step) {
++	static const int percent[THEME_TILE_GLASS_STEPS] = {0, 20, 35, 50, 65, 78, 90};
++	char text[16];
++	snprintf(text, sizeof(text), "%d%%", percent[step]);
++	lv_label_set_text(tile_glass_value, text);
++}
++
++static void tile_glass_cb(lv_event_t *e) {
++	int step = lv_slider_get_value(tile_glass_slider);
++	refresh_tile_glass_label(step);
++	theme_set_tile_glass(step, lv_event_get_code(e) != LV_EVENT_VALUE_CHANGED);
  }
  
  static void refresh_text_size_pills(void) {
-@@ -92,39 +154,127 @@ static void refresh_buttons(void) {
+@@ -92,39 +170,127 @@ static void refresh_buttons(void) {
  	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
  }
  
@@ -1457,7 +1497,7 @@ index c38dd38..0660e30 100755
  }
  
  // Paints the clock-position pills the same way: accent on the active one.
-@@ -265,7 +415,7 @@ void appearance_init(gui_config_t *cfg) {
+@@ -265,7 +431,7 @@ void appearance_init(gui_config_t *cfg) {
  	btn_clock[TOPBAR_CLOCK_RIGHT] = make_clock_choice(clock_row, "right", TOPBAR_CLOCK_RIGHT);
  	btn_clock[TOPBAR_CLOCK_HIDDEN] = make_clock_choice(clock_row, "hide", TOPBAR_CLOCK_HIDDEN);
  
@@ -1466,7 +1506,7 @@ index c38dd38..0660e30 100755
  	lv_obj_t *accent_card = lv_obj_create(container);
  	lv_obj_set_width(accent_card, lv_pct(100));
  	lv_obj_set_height(accent_card, LV_SIZE_CONTENT);
-@@ -285,19 +435,9 @@ void appearance_init(gui_config_t *cfg) {
+@@ -285,19 +451,9 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_add_style(accent_name, &theme_style_text, 0);
  	lv_obj_set_style_text_font(accent_name, &font_ui_24, 0);
  
@@ -1489,7 +1529,7 @@ index c38dd38..0660e30 100755
  
  	// Straight under the accent, because it is what the tint is made from: the
  	// same hue carried across the backgrounds, the cards and the status bar.
-@@ -313,6 +453,30 @@ void appearance_init(gui_config_t *cfg) {
+@@ -313,6 +469,39 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_text_font(tint_note, &font_ui_22, 0);
  	lv_label_set_text(tint_note, tr("appearance_dynamic_tint_note"));
  
@@ -1517,10 +1557,19 @@ index c38dd38..0660e30 100755
 +	}
 +	refresh_tint_options();
 +
++	// How see-through the navigation tiles are. Independent of the tint, though
++	// the two look best together: the glass shows the tint and the glow through.
++	settingsrow_slider(container, "appearance_tile_glass", THEME_TILE_GLASS_STEPS, &tile_glass_value,
++					   &tile_glass_slider, tile_glass_cb);
++	lv_slider_set_value(tile_glass_slider, theme_get_tile_glass(), LV_ANIM_OFF);
++	refresh_tile_glass_label(theme_get_tile_glass());
++	lv_obj_add_event_cb(tile_glass_slider, tile_glass_cb, LV_EVENT_RELEASED, NULL);
++	lv_obj_add_event_cb(tile_glass_slider, tile_glass_cb, LV_EVENT_PRESS_LOST, NULL);
++
  	// The picture shown while the player boots, which follows the theme and
  	// the accent unless one of the user's own is chosen.
  	settingsrow_add(container, "bootlogo", NULL, switch_screen_cb, bootlogopage_screen);
-@@ -354,10 +518,11 @@ void appearance_init(gui_config_t *cfg) {
+@@ -354,10 +543,11 @@ void appearance_init(gui_config_t *cfg) {
  
  	refresh_buttons();
  	refresh_clock_buttons();
@@ -1992,6 +2041,21 @@ index 4474f3c..cdfe7e3 100755
  bool musicsettings_fade_enabled(void);
  void musicsettings_set_fade_enabled(bool enabled);
  
+diff --git a/sonix-player/src/gui/shell/gridpage.c b/sonix-player/src/gui/shell/gridpage.c
+index 532b984..c7f4846 100755
+--- a/sonix-player/src/gui/shell/gridpage.c
++++ b/sonix-player/src/gui/shell/gridpage.c
+@@ -63,8 +63,8 @@ void gridpage_set_tile(lv_obj_t *grid, int index, const lv_image_dsc_t *icon, co
+ static void add_tile(lv_obj_t *grid, const grid_entry_t *entry, int width, int height) {
+ 	lv_obj_t *tile = lv_btn_create(grid);
+ 	lv_obj_set_size(tile, width, height);
+-	lv_obj_add_style(tile, &theme_style_card, 0);
+-	lv_obj_add_style(tile, &theme_style_card_pressed, LV_STATE_PRESSED);
++	lv_obj_add_style(tile, &theme_style_tile, 0);
++	lv_obj_add_style(tile, &theme_style_tile_pressed, LV_STATE_PRESSED);
+ 	lv_obj_set_style_radius(tile, TILE_RADIUS, 0);
+ 	lv_obj_set_style_shadow_width(tile, 0, 0);
+ 	lv_obj_set_style_pad_all(tile, 8, 0);
 diff --git a/sonix-player/src/gui/shell/gui.c b/sonix-player/src/gui/shell/gui.c
 index 644fae2..6d8e283 100644
 --- a/sonix-player/src/gui/shell/gui.c
@@ -79317,7 +79381,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..2c35b10 100755
+index 14d244e..67eb60b 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -3,6 +3,7 @@
@@ -79328,7 +79392,16 @@ index 14d244e..2c35b10 100755
  #include <stdio.h>
  #include <stdlib.h>
  
-@@ -60,6 +61,29 @@ static bool dark_selected = true;
+@@ -17,6 +18,8 @@ lv_style_t theme_style_switch;		   // switch track, off state
+ lv_style_t theme_style_switch_checked; // switch indicator, on state
+ lv_style_t theme_style_accent_bg;	   // anything that must follow the accent
+ lv_style_t theme_style_slider_track;   // a slider's unfilled part
++lv_style_t theme_style_tile;			   // the navigation tiles, solid or glass
++lv_style_t theme_style_tile_pressed;
+ 
+ // GNOME Adwaita (libadwaita) colours, dark variant: window #242424, cards
+ // #303030 (white at 8%% over the window), accent blue #3584e4. Secondary text
+@@ -60,6 +63,38 @@ static bool dark_selected = true;
  // seed. Off by default, remembered in the config.
  static bool dynamic_tint;
  
@@ -79355,10 +79428,19 @@ index 14d244e..2c35b10 100755
 +static int tint_scheme;
 +static bool tint_glow;
 +
++// The cards and the navigation tiles can be glass: the card colour at a
++// fraction of its opacity over the page, a hairline edge and a faint sheen at
++// the top, so what is behind -- the tint, the glow -- shows through. Step 0 is
++// the solid card they always were; the others are 20, 35, 50, 65, 78 and 90 per
++// cent transparent.
++#define TILE_GLASS_STEPS 7
++static const lv_opa_t TILE_GLASS_OPA[TILE_GLASS_STEPS] = {255, 204, 166, 128, 89, 56, 26};
++static int tile_glass;
++
  // The tinted copy of whichever preset is chosen. Rebuilt on every theme,
  // accent or tint change; `active` points here while the tint is on.
  static theme_palette_t tinted;
-@@ -76,8 +100,125 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+@@ -76,8 +111,125 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
  	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
  	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
  };
@@ -79484,7 +79566,7 @@ index 14d244e..2c35b10 100755
  lv_color_t theme_accent_preset(int index) {
  	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
-@@ -153,11 +294,13 @@ static void rebuild_active(void) {
+@@ -153,11 +305,13 @@ static void rebuild_active(void) {
  		return;
  	}
  
@@ -79501,8 +79583,46 @@ index 14d244e..2c35b10 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -168,6 +311,15 @@ static void rebuild_active(void) {
+@@ -166,15 +320,61 @@ static void rebuild_active(void) {
+ }
+ 
  // Pushes the active palette into the shared styles.
++// Colours a card style and its pressed style for the current palette and glass
++// step. Step 0 leaves them exactly as they were before glass existed: the solid
++// surface colour, with none of the extra properties set.
++static void apply_glass(lv_style_t *card, lv_style_t *pressed) {
++	if (tile_glass == 0) {
++		lv_style_set_bg_color(card, active->surface);
++		lv_style_set_bg_opa(card, LV_OPA_COVER);
++		lv_style_remove_prop(card, LV_STYLE_BG_GRAD_DIR);
++		lv_style_remove_prop(card, LV_STYLE_BG_GRAD_COLOR);
++		lv_style_remove_prop(card, LV_STYLE_BORDER_WIDTH);
++		lv_style_remove_prop(card, LV_STYLE_BORDER_COLOR);
++		lv_style_remove_prop(card, LV_STYLE_BORDER_OPA);
++
++		lv_style_set_bg_color(pressed, active->surface_pressed);
++		lv_style_set_bg_opa(pressed, LV_OPA_COVER);
++		return;
++	}
++
++	lv_opa_t opa = TILE_GLASS_OPA[tile_glass];
++	// Lighter at the top, the card colour at the foot: a sheet of glass catching
++	// the light. Light cards are white already and take no sheen.
++	lv_style_set_bg_color(card, lv_color_mix(lv_color_white(), active->surface, active->dark ? 28 : 0));
++	lv_style_set_bg_grad_color(card, active->surface);
++	lv_style_set_bg_grad_dir(card, LV_GRAD_DIR_VER);
++	lv_style_set_bg_opa(card, opa);
++	// The edge keeps a card readable as a shape at the clearest steps.
++	lv_style_set_border_width(card, 1);
++	lv_style_set_border_color(card, active->text_primary);
++	lv_style_set_border_opa(card, active->dark ? LV_OPA_20 : LV_OPA_30);
++
++	// A press fills the glass in half way to solid, so it still answers.
++	lv_style_set_bg_color(pressed, active->surface_pressed);
++	lv_style_set_bg_grad_dir(pressed, LV_GRAD_DIR_NONE);
++	lv_style_set_bg_opa(pressed, (lv_opa_t)(opa + (255 - opa) / 2));
++}
++
  static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_screen, active->screen_bg);
 +	if (dynamic_tint && tint_glow) {
@@ -79517,7 +79637,41 @@ index 14d244e..2c35b10 100755
  
  	lv_style_set_bg_color(&theme_style_panel, active->panel);
  
-@@ -230,10 +382,27 @@ void theme_init(void) {
+-	lv_style_set_bg_color(&theme_style_card, active->surface);
+ 	lv_style_set_text_color(&theme_style_card, active->text_primary);
+-
+-	lv_style_set_bg_color(&theme_style_card_pressed, active->surface_pressed);
++	// The cards and the navigation tiles share the glass setting: the same
++	// colours, the same opacity, the same edge.
++	apply_glass(&theme_style_card, &theme_style_card_pressed);
++	apply_glass(&theme_style_tile, &theme_style_tile_pressed);
+ 
+ 	lv_style_set_text_color(&theme_style_text, active->text_primary);
+ 	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
+@@ -185,6 +385,7 @@ static void apply_palette(void) {
+ 	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
+ 
+ 	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
++
+ 	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
+ }
+ 
+@@ -205,6 +406,14 @@ void theme_init(void) {
+ 	lv_style_set_transform_width(&theme_style_card_pressed, 0);
+ 	lv_style_set_transform_height(&theme_style_card_pressed, 0);
+ 
++	lv_style_init(&theme_style_tile);
++	lv_style_set_bg_opa(&theme_style_tile, LV_OPA_COVER);
++	lv_style_init(&theme_style_tile_pressed);
++	lv_style_set_bg_opa(&theme_style_tile_pressed, LV_OPA_COVER);
++	// Pinned flat like the card's, for the same reason.
++	lv_style_set_transform_width(&theme_style_tile_pressed, 0);
++	lv_style_set_transform_height(&theme_style_tile_pressed, 0);
++
+ 	lv_style_init(&theme_style_text);
+ 	lv_style_init(&theme_style_text_dim);
+ 
+@@ -230,10 +439,31 @@ void theme_init(void) {
  	if (accent_index < 0 || accent_index >= THEME_ACCENT_COUNT) {
  		accent_index = 0;
  	}
@@ -79544,10 +79698,14 @@ index 14d244e..2c35b10 100755
 +		tint_scheme = 0;
 +	}
 +	tint_glow = config_get_bool("ui", "tint_glow", false);
++	tile_glass = (int)config_get_int("ui", "tile_glass", 0);
++	if (tile_glass < 0 || tile_glass >= TILE_GLASS_STEPS) {
++		tile_glass = 0;
++	}
  
  	rebuild_active();
  	apply_palette();
-@@ -393,12 +562,14 @@ void theme_set_accent(int index) {
+@@ -393,12 +623,14 @@ void theme_set_accent(int index) {
  		index = 0;
  	}
  	accent_index = index;
@@ -79562,7 +79720,7 @@ index 14d244e..2c35b10 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +577,38 @@ void theme_set_accent(int index) {
+@@ -406,6 +638,38 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -79601,7 +79759,7 @@ index 14d244e..2c35b10 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +624,43 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +685,58 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -79645,11 +79803,39 @@ index 14d244e..2c35b10 100755
 +	config_save();
 +	refresh_all();
 +}
++
++int theme_get_tile_glass(void) { return tile_glass; }
++
++void theme_set_tile_glass(int step, bool commit) {
++	if (step < 0 || step >= TILE_GLASS_STEPS) {
++		step = 0;
++	}
++	tile_glass = step;
++	apply_palette();
++	if (commit) {
++		config_set_int("ui", "tile_glass", step);
++		config_save();
++	}
++	refresh_all();
++}
 diff --git a/sonix-player/src/gui/shell/theme.h b/sonix-player/src/gui/shell/theme.h
-index 1beaa2d..4d545b9 100755
+index 1beaa2d..9ac0198 100755
 --- a/sonix-player/src/gui/shell/theme.h
 +++ b/sonix-player/src/gui/shell/theme.h
-@@ -78,6 +78,20 @@ lv_color_t theme_accent_preset(int index);
+@@ -39,6 +39,12 @@ extern lv_style_t theme_style_switch_checked; // image_recolor for monochrome ic
+ // does not follow a later change.
+ extern lv_style_t theme_style_accent_bg;
+ 
++// The navigation tiles of the grid pages (main menu, Music, Streaming, Wireless,
++// More, Audiobooks). They follow the same glass setting as the cards above:
++// solid at the default, translucent as Appearance > Tile transparency is raised.
++extern lv_style_t theme_style_tile;
++extern lv_style_t theme_style_tile_pressed;
++
+ // The unfilled part of a slider's track: the secondary text colour at low
+ // opacity, which reads as a quiet groove on both palettes.
+ extern lv_style_t theme_style_slider_track;
+@@ -78,6 +84,20 @@ lv_color_t theme_accent_preset(int index);
  int theme_get_accent(void);
  void theme_set_accent(int index);
  
@@ -79670,7 +79856,7 @@ index 1beaa2d..4d545b9 100755
  // Picks a specific theme rather than flipping; no-op when already active.
  void theme_set_dark(bool dark);
  
-@@ -90,4 +104,23 @@ void theme_set_dark(bool dark);
+@@ -90,4 +110,29 @@ void theme_set_dark(bool dark);
  bool theme_dynamic_tint(void);
  void theme_set_dynamic_tint(bool on);
  
@@ -79692,6 +79878,12 @@ index 1beaa2d..4d545b9 100755
 +void theme_set_tint_scheme(int scheme);
 +bool theme_get_tint_glow(void);
 +void theme_set_tint_glow(bool on);
++
++// Card and tile transparency: 0-6, from solid (0, the default) to 90 per cent
++// transparent. `commit` is false while the slider is still moving.
++#define THEME_TILE_GLASS_STEPS 7
++int theme_get_tile_glass(void);
++void theme_set_tile_glass(int step, bool commit);
 +
  #endif // THEME_H
 diff --git a/sonix-player/src/main.c b/sonix-player/src/main.c
