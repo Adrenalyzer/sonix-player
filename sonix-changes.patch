@@ -37,10 +37,14 @@ index cfd8f8e..0cca94f 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..320549c 100644
+index 82395c2..5daf8ed 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-@@ -27,6 +27,14 @@ appearance_light = 浅色
+@@ -24,9 +24,18 @@ right = 右
+ hide = 隐藏
+ appearance_dark = 深色
+ appearance_light = 浅色
++appearance_balance = 均衡
  appearance = 外观
  appearance_dynamic_tint = 动态着色
  appearance_dynamic_tint_note = 用强调色为界面着色。
@@ -55,7 +59,7 @@ index 82395c2..320549c 100644
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -69,7 +73,7 @@ index 82395c2..320549c 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +987,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +988,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -77,16 +81,20 @@ index 82395c2..320549c 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1377,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..26c083e 100644
+index a2548bd..7aaae66 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-@@ -27,6 +27,14 @@ appearance_light = Hell
+@@ -24,9 +24,18 @@ right = Rechts
+ hide = Aus
+ appearance_dark = Dunkel
+ appearance_light = Hell
++appearance_balance = Ausgewogen
  appearance = Darstellung
  appearance_dynamic_tint = Dynamische Tönung
  appearance_dynamic_tint_note = Färbt die Oberfläche mit der Akzentfarbe.
@@ -101,7 +109,7 @@ index a2548bd..26c083e 100644
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -115,7 +123,7 @@ index a2548bd..26c083e 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +987,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +988,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -123,16 +131,20 @@ index a2548bd..26c083e 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1378,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..3cbed17 100644
+index 3dc3870..87cb7aa 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-@@ -27,6 +27,14 @@ appearance_light = Light
+@@ -24,9 +24,18 @@ right = Right
+ hide = Hide
+ appearance_dark = Dark
+ appearance_light = Light
++appearance_balance = Balance
  appearance = Appearance
  appearance_dynamic_tint = Dynamic tint
  appearance_dynamic_tint_note = Tints the interface with the accent colour.
@@ -147,7 +159,7 @@ index 3dc3870..3cbed17 100644
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -161,7 +173,7 @@ index 3dc3870..3cbed17 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +987,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +988,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -169,16 +181,20 @@ index 3dc3870..3cbed17 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..45abdbf 100644
+index d5ed2d9..3de3467 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -27,6 +27,14 @@ appearance_light = Claro
+@@ -24,9 +24,18 @@ right = Derecha
+ hide = Ocultar
+ appearance_dark = Oscuro
+ appearance_light = Claro
++appearance_balance = Equilibrio
  appearance = Aspecto
  appearance_dynamic_tint = Tinte dinámico
  appearance_dynamic_tint_note = Tiñe la interfaz con el color principal.
@@ -193,7 +209,7 @@ index d5ed2d9..45abdbf 100644
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -207,7 +223,7 @@ index d5ed2d9..45abdbf 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +987,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +988,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -215,16 +231,20 @@ index d5ed2d9..45abdbf 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..0e7354c 100644
+index 47402bc..d0ca8db 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -27,6 +27,14 @@ appearance_light = Clair
+@@ -24,9 +24,18 @@ right = Droite
+ hide = Masquer
+ appearance_dark = Sombre
+ appearance_light = Clair
++appearance_balance = Équilibré
  appearance = Apparence
  appearance_dynamic_tint = Teinte dynamique
  appearance_dynamic_tint_note = Teinte l'interface avec la couleur principale.
@@ -239,7 +259,7 @@ index 47402bc..0e7354c 100644
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -253,7 +273,7 @@ index 47402bc..0e7354c 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +987,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +988,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -261,16 +281,20 @@ index 47402bc..0e7354c 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..fa644b9 100644
+index 6ffc941..065f8fa 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-@@ -27,6 +27,14 @@ appearance_light = Chiaro
+@@ -24,9 +24,18 @@ right = Destra
+ hide = Nascondi
+ appearance_dark = Scuro
+ appearance_light = Chiaro
++appearance_balance = Equilibrio
  appearance = Aspetto
  appearance_dynamic_tint = Tinta dinamica
  appearance_dynamic_tint_note = Tinge l'interfaccia con il colore principale.
@@ -285,7 +309,7 @@ index 6ffc941..fa644b9 100644
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -299,7 +323,7 @@ index 6ffc941..fa644b9 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +987,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +988,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -307,16 +331,20 @@ index 6ffc941..fa644b9 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..c284f42 100644
+index 9261005..560c8ff 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-@@ -27,6 +27,14 @@ appearance_light = ライト
+@@ -24,9 +24,18 @@ right = 右
+ hide = 非表示
+ appearance_dark = ダーク
+ appearance_light = ライト
++appearance_balance = バランス
  appearance = 外観
  appearance_dynamic_tint = 色調を統一
  appearance_dynamic_tint_note = UIをアクセントカラーの色調に合わせます。
@@ -331,7 +359,7 @@ index 9261005..c284f42 100644
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -345,7 +373,7 @@ index 9261005..c284f42 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +987,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +988,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -353,16 +381,20 @@ index 9261005..c284f42 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1377,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1378,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..2387905 100644
+index 3d34378..e50b087 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-@@ -27,6 +27,14 @@ appearance_light = Licht
+@@ -24,9 +24,18 @@ right = Rechts
+ hide = Verbergen
+ appearance_dark = Donker
+ appearance_light = Licht
++appearance_balance = Balans
  appearance = Uiterlijk
  appearance_dynamic_tint = Dynamische tint
  appearance_dynamic_tint_note = Geeft de interface de accentkleur.
@@ -377,7 +409,7 @@ index 3d34378..2387905 100644
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -391,7 +423,7 @@ index 3d34378..2387905 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +987,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +988,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -399,16 +431,20 @@ index 3d34378..2387905 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..6b23d83 100644
+index 72f0671..5a2f981 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-@@ -27,6 +27,14 @@ appearance_light = Jasny
+@@ -24,9 +24,18 @@ right = Prawo
+ hide = Ukryj
+ appearance_dark = Ciemny
+ appearance_light = Jasny
++appearance_balance = Zrównoważony
  appearance = Wygląd
  appearance_dynamic_tint = Dynamiczne zabarwienie
  appearance_dynamic_tint_note = Barwi interfejs kolorem akcentu.
@@ -423,7 +459,7 @@ index 72f0671..6b23d83 100644
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -437,7 +473,7 @@ index 72f0671..6b23d83 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +987,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +988,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -445,16 +481,20 @@ index 72f0671..6b23d83 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..a8b57aa 100644
+index ee7c34f..ac8f4ed 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -27,6 +27,14 @@ appearance_light = Claro
+@@ -24,9 +24,18 @@ right = Direita
+ hide = Ocultar
+ appearance_dark = Escuro
+ appearance_light = Claro
++appearance_balance = Equilíbrio
  appearance = Aparência
  appearance_dynamic_tint = Tom dinâmico
  appearance_dynamic_tint_note = Aplica a cor de destaque à interface.
@@ -469,7 +509,7 @@ index ee7c34f..a8b57aa 100644
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -483,7 +523,7 @@ index ee7c34f..a8b57aa 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +987,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +988,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -491,13 +531,13 @@ index ee7c34f..a8b57aa 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..d130ae9 100644
+index d6a454d..a9f5c5c 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,14 @@ appearance_clock_position = Положение часов
@@ -515,7 +555,15 @@ index d6a454d..d130ae9 100644
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -29,6 +37,7 @@ right = Справа
+ hide = Скрыть
+ appearance_dark = Тёмная
+ appearance_light = Светлая
++appearance_balance = Баланс
+ appearance = Внешний вид
+ appearance_battery_percentage = Процент заряда
+ appearance_statusbar_always = Всегда показывать строку состояния
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -529,7 +577,7 @@ index d6a454d..d130ae9 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +987,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +988,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -537,16 +585,20 @@ index d6a454d..d130ae9 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..87d9813 100644
+index 7946970..1208f7b 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -27,6 +27,14 @@ appearance_light = Světlý
+@@ -24,9 +24,18 @@ right = Vpravo
+ hide = Skrýt
+ appearance_dark = Tmavý
+ appearance_light = Světlý
++appearance_balance = Vyvážený
  appearance = Vzhled
  appearance_dynamic_tint = Dynamický odstín
  appearance_dynamic_tint_note = Obarví rozhraní barvou zvýraznění.
@@ -561,7 +613,7 @@ index 7946970..87d9813 100644
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -575,7 +627,7 @@ index 7946970..87d9813 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +987,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +988,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -583,16 +635,20 @@ index 7946970..87d9813 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..141ac0b 100644
+index 50fd6f0..5196a8c 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-@@ -27,6 +27,14 @@ appearance_light = 浅色
+@@ -24,9 +24,18 @@ right = 右
+ hide = 隐藏
+ appearance_dark = 深色
+ appearance_light = 浅色
++appearance_balance = 均衡
  appearance = 外观
  appearance_dynamic_tint = 动态着色
  appearance_dynamic_tint_note = 用强调色为界面着色。
@@ -607,7 +663,7 @@ index 50fd6f0..141ac0b 100644
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -621,7 +677,7 @@ index 50fd6f0..141ac0b 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +987,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +988,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -629,16 +685,20 @@ index 50fd6f0..141ac0b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1377,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..fb2cd9f 100644
+index 469035d..098e212 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-@@ -27,6 +27,14 @@ appearance_light = Hell
+@@ -24,9 +24,18 @@ right = Rechts
+ hide = Aus
+ appearance_dark = Dunkel
+ appearance_light = Hell
++appearance_balance = Ausgewogen
  appearance = Darstellung
  appearance_dynamic_tint = Dynamische Tönung
  appearance_dynamic_tint_note = Färbt die Oberfläche mit der Akzentfarbe.
@@ -653,7 +713,7 @@ index 469035d..fb2cd9f 100644
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -667,7 +727,7 @@ index 469035d..fb2cd9f 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +987,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +988,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -675,16 +735,20 @@ index 469035d..fb2cd9f 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1378,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..2931da3 100644
+index 32636ac..6b09c41 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-@@ -27,6 +27,14 @@ appearance_light = Light
+@@ -24,9 +24,18 @@ right = Right
+ hide = Hide
+ appearance_dark = Dark
+ appearance_light = Light
++appearance_balance = Balance
  appearance = Appearance
  appearance_dynamic_tint = Dynamic tint
  appearance_dynamic_tint_note = Tints the interface with the accent colour.
@@ -699,7 +763,7 @@ index 32636ac..2931da3 100644
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -713,7 +777,7 @@ index 32636ac..2931da3 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +987,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +988,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -721,16 +785,20 @@ index 32636ac..2931da3 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..ccb901d 100644
+index e42f294..eb3a265 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -27,6 +27,14 @@ appearance_light = Claro
+@@ -24,9 +24,18 @@ right = Derecha
+ hide = Ocultar
+ appearance_dark = Oscuro
+ appearance_light = Claro
++appearance_balance = Equilibrio
  appearance = Aspecto
  appearance_dynamic_tint = Tinte dinámico
  appearance_dynamic_tint_note = Tiñe la interfaz con el color principal.
@@ -745,7 +813,7 @@ index e42f294..ccb901d 100644
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -759,7 +827,7 @@ index e42f294..ccb901d 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +987,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +988,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -767,16 +835,20 @@ index e42f294..ccb901d 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..85fb571 100644
+index fd06ab6..21bd923 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -27,6 +27,14 @@ appearance_light = Clair
+@@ -24,9 +24,18 @@ right = Droite
+ hide = Masquer
+ appearance_dark = Sombre
+ appearance_light = Clair
++appearance_balance = Équilibré
  appearance = Apparence
  appearance_dynamic_tint = Teinte dynamique
  appearance_dynamic_tint_note = Teinte l'interface avec la couleur principale.
@@ -791,7 +863,7 @@ index fd06ab6..85fb571 100644
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -805,7 +877,7 @@ index fd06ab6..85fb571 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +987,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +988,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -813,16 +885,20 @@ index fd06ab6..85fb571 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..1f238f2 100644
+index 2d79a0a..28a99a2 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-@@ -27,6 +27,14 @@ appearance_light = Chiaro
+@@ -24,9 +24,18 @@ right = Destra
+ hide = Nascondi
+ appearance_dark = Scuro
+ appearance_light = Chiaro
++appearance_balance = Equilibrio
  appearance = Aspetto
  appearance_dynamic_tint = Tinta dinamica
  appearance_dynamic_tint_note = Tinge l'interfaccia con il colore principale.
@@ -837,7 +913,7 @@ index 2d79a0a..1f238f2 100644
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -851,7 +927,7 @@ index 2d79a0a..1f238f2 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +987,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +988,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -859,16 +935,20 @@ index 2d79a0a..1f238f2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..14d65e5 100644
+index b2f5662..bf539b9 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-@@ -27,6 +27,14 @@ appearance_light = ライト
+@@ -24,9 +24,18 @@ right = 右
+ hide = 非表示
+ appearance_dark = ダーク
+ appearance_light = ライト
++appearance_balance = バランス
  appearance = 外観
  appearance_dynamic_tint = 色調を統一
  appearance_dynamic_tint_note = UIをアクセントカラーの色調に合わせます。
@@ -883,7 +963,7 @@ index b2f5662..14d65e5 100644
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -897,7 +977,7 @@ index b2f5662..14d65e5 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +987,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +988,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -905,16 +985,20 @@ index b2f5662..14d65e5 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1377,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1378,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..2a212fd 100644
+index b08b489..082e368 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-@@ -27,6 +27,14 @@ appearance_light = Licht
+@@ -24,9 +24,18 @@ right = Rechts
+ hide = Verbergen
+ appearance_dark = Donker
+ appearance_light = Licht
++appearance_balance = Balans
  appearance = Uiterlijk
  appearance_dynamic_tint = Dynamische tint
  appearance_dynamic_tint_note = Geeft de interface de accentkleur.
@@ -929,7 +1013,7 @@ index b08b489..2a212fd 100644
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -943,7 +1027,7 @@ index b08b489..2a212fd 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +987,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +988,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -951,16 +1035,20 @@ index b08b489..2a212fd 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..ffdd5e4 100644
+index 9768b6e..be37970 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-@@ -27,6 +27,14 @@ appearance_light = Jasny
+@@ -24,9 +24,18 @@ right = Prawo
+ hide = Ukryj
+ appearance_dark = Ciemny
+ appearance_light = Jasny
++appearance_balance = Zrównoważony
  appearance = Wygląd
  appearance_dynamic_tint = Dynamiczne zabarwienie
  appearance_dynamic_tint_note = Barwi interfejs kolorem akcentu.
@@ -975,7 +1063,7 @@ index 9768b6e..ffdd5e4 100644
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -989,7 +1077,7 @@ index 9768b6e..ffdd5e4 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +987,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +988,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -997,16 +1085,20 @@ index 9768b6e..ffdd5e4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..fdfdf63 100644
+index b7afe1e..20c37e8 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -27,6 +27,14 @@ appearance_light = Claro
+@@ -24,9 +24,18 @@ right = Direita
+ hide = Ocultar
+ appearance_dark = Escuro
+ appearance_light = Claro
++appearance_balance = Equilíbrio
  appearance = Aparência
  appearance_dynamic_tint = Tom dinâmico
  appearance_dynamic_tint_note = Aplica a cor de destaque à interface.
@@ -1021,7 +1113,7 @@ index b7afe1e..fdfdf63 100644
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -1035,7 +1127,7 @@ index b7afe1e..fdfdf63 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +987,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +988,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1043,13 +1135,13 @@ index b7afe1e..fdfdf63 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..72d3b72 100644
+index d12591e..3e9c266 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,14 @@ appearance_clock_position = Положение часов
@@ -1067,7 +1159,15 @@ index d12591e..72d3b72 100644
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -29,6 +37,7 @@ right = Справа
+ hide = Скрыть
+ appearance_dark = Тёмная
+ appearance_light = Светлая
++appearance_balance = Баланс
+ appearance = Внешний вид
+ appearance_battery_percentage = Процент заряда
+ appearance_statusbar_always = Всегда показывать строку состояния
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -1081,7 +1181,7 @@ index d12591e..72d3b72 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +987,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +988,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1089,16 +1189,20 @@ index d12591e..72d3b72 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..bf412e4 100644
+index 09c3fb9..d627dd7 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -27,6 +27,14 @@ appearance_light = Světlý
+@@ -24,9 +24,18 @@ right = Vpravo
+ hide = Skrýt
+ appearance_dark = Tmavý
+ appearance_light = Světlý
++appearance_balance = Vyvážený
  appearance = Vzhled
  appearance_dynamic_tint = Dynamický odstín
  appearance_dynamic_tint_note = Obarví rozhraní barvou zvýraznění.
@@ -1113,7 +1217,7 @@ index 09c3fb9..bf412e4 100644
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +74,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +75,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -1127,7 +1231,7 @@ index 09c3fb9..bf412e4 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +987,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +988,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1135,7 +1239,7 @@ index 09c3fb9..bf412e4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1377,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1378,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -1232,7 +1336,7 @@ index 6c4c300..e229df7 100755
  	// first playlist can be made.
  	lv_obj_t *new_row = lv_btn_create(list);
 diff --git a/sonix-player/src/gui/settings/appearance.c b/sonix-player/src/gui/settings/appearance.c
-index c38dd38..57f9552 100755
+index c38dd38..8f19e17 100755
 --- a/sonix-player/src/gui/settings/appearance.c
 +++ b/sonix-player/src/gui/settings/appearance.c
 @@ -1,6 +1,7 @@
@@ -1243,9 +1347,13 @@ index c38dd38..57f9552 100755
  
  #include "lvgl/lvgl.h"
  
-@@ -20,8 +21,18 @@ lv_obj_t *appearance_screen;
- static lv_obj_t *btn_dark;
- static lv_obj_t *btn_light;
+@@ -17,11 +18,20 @@
+ 
+ lv_obj_t *appearance_screen;
+ 
+-static lv_obj_t *btn_dark;
+-static lv_obj_t *btn_light;
++static lv_obj_t *btn_theme[THEME_MODE_COUNT]; // dark, balance, light
  static lv_obj_t *btn_clock[4]; // left / centre / right / hidden
 -static lv_obj_t *btn_accent[THEME_ACCENT_COUNT]; // the coloured circles
 +static lv_obj_t *accent_slider; // the hue slider
@@ -1263,7 +1371,7 @@ index c38dd38..57f9552 100755
  static lv_obj_t *battery_percent_toggle;
  static lv_obj_t *statusbar_always_toggle;
  static lv_obj_t *rounded_corners_toggle;
-@@ -49,11 +60,78 @@ static void rounded_corners_cb(lv_event_t *e) {
+@@ -49,11 +59,78 @@ static void rounded_corners_cb(lv_event_t *e) {
  	corners_set_enabled(lv_obj_has_state(rounded_corners_toggle, LV_STATE_CHECKED));
  }
  
@@ -1342,24 +1450,28 @@ index c38dd38..57f9552 100755
  }
  
  static void refresh_text_size_pills(void) {
-@@ -92,39 +170,127 @@ static void refresh_buttons(void) {
- 	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
- }
+@@ -80,51 +157,142 @@ static void text_size_cb(lv_event_t *e) {
+ // Paints the pair: the active choice is the filled accent button, the other a
+ // quiet neutral, like libadwaita's suggested-action beside a regular button.
+ static void refresh_buttons(void) {
+-	bool dark = theme_is_dark();
++	for (int mode = 0; mode < THEME_MODE_COUNT; mode++) {
++		lv_obj_t *btn = btn_theme[mode];
++		if (!btn) {
++			continue;
++		}
++		if (mode == theme_get_mode()) {
++			lv_obj_set_style_bg_color(btn, theme()->accent, 0);
++			lv_obj_set_style_text_color(lv_obj_get_child(btn, 0), lv_color_white(), 0);
++		} else {
++			lv_obj_set_style_bg_color(btn, theme()->surface_pressed, 0);
++			lv_obj_set_style_text_color(lv_obj_get_child(btn, 0), theme()->text_primary, 0);
++		}
++	}
++}
  
--// The active circle wears a ring in the text colour; the rest sit flat.
--static void refresh_accent_buttons(void) {
--	int active_accent = theme_get_accent();
--	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
--		if (!btn_accent[i]) {
--			continue;
--		}
--		lv_obj_set_style_bg_color(btn_accent[i], theme_accent_preset(i), 0);
--		if (i == active_accent) {
--			lv_obj_set_style_border_width(btn_accent[i], 3, 0);
--			lv_obj_set_style_border_color(btn_accent[i], theme()->text_primary, 0);
--			lv_obj_set_style_border_opa(btn_accent[i], LV_OPA_COVER, 0);
--		} else {
--			lv_obj_set_style_border_width(btn_accent[i], 0, 0);
+-	lv_obj_t *on = dark ? btn_dark : btn_light;
+-	lv_obj_t *off = dark ? btn_light : btn_dark;
 +// The hue slider. Its track is the whole colour wheel drawn in the very colours
 +// the accent can take (theme_accent_from_hue), and its knob is filled with the
 +// accent in force, so what the knob shows is what the interface becomes.
@@ -1383,7 +1495,9 @@ index c38dd38..57f9552 100755
 +	if (span <= 0) {
 +		return;
 +	}
-+
+ 
+-	lv_obj_set_style_bg_color(on, theme()->accent, 0);
+-	lv_obj_set_style_text_color(lv_obj_get_child(on, 0), lv_color_white(), 0);
 +	lv_draw_rect_dsc_t dsc;
 +	lv_draw_rect_dsc_init(&dsc);
 +
@@ -1404,18 +1518,16 @@ index c38dd38..57f9552 100755
 +		int32_t mid = x + HUE_STRIP_WIDTH / 2;
 +		if (mid > x1) {
 +			mid = x1;
- 		}
++		}
 +		int hue = (int)(((int64_t)(mid - x0) * 359) / span);
 +		dsc.bg_color = theme_accent_from_hue(hue);
 +		lv_area_t strip = {x, area.y1, x + HUE_STRIP_WIDTH - 1 < x1 ? x + HUE_STRIP_WIDTH - 1 : x1, area.y2};
 +		lv_draw_rect(layer, &dsc, &strip);
- 	}
- }
++	}
++}
  
--static void accent_pick_cb(lv_event_t *e) {
--	int index = (int)(intptr_t)lv_event_get_user_data(e);
--	theme_set_accent(index);
--	refresh_accent_buttons();
+-	lv_obj_set_style_bg_color(off, theme()->surface_pressed, 0);
+-	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
 +// The knob takes the accent's colour; called again after every theme or accent
 +// change, because these pages are built once at startup.
 +static void refresh_accent_slider(void) {
@@ -1425,15 +1537,12 @@ index c38dd38..57f9552 100755
 +	lv_obj_set_style_bg_color(accent_slider, theme()->accent, LV_PART_KNOB);
  }
  
--static lv_obj_t *make_accent_circle(lv_obj_t *parent, int index) {
--	lv_obj_t *btn = lv_btn_create(parent);
--	lv_obj_set_size(btn, 48, 48);
--	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0);
--	lv_obj_set_style_shadow_width(btn, 0, 0);
--	lv_obj_set_style_bg_color(btn, theme_accent_preset(index), 0);
--	lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
--	lv_obj_add_event_cb(btn, accent_pick_cb, LV_EVENT_CLICKED, (void *)(intptr_t)index);
--	return btn;
+-// The active circle wears a ring in the text colour; the rest sit flat.
+-static void refresh_accent_buttons(void) {
+-	int active_accent = theme_get_accent();
+-	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
+-		if (!btn_accent[i]) {
+-			continue;
 +// How soon after one repaint the next may start while the knob is moving. A
 +// change repaints the page in front, and a drag can deliver a value per pixel.
 +#define HUE_DRAG_REPAINT_MS 50
@@ -1446,22 +1555,43 @@ index c38dd38..57f9552 100755
 +	if (code == LV_EVENT_VALUE_CHANGED) {
 +		if (switcher_back_drag_active()) {
 +			return;
-+		}
+ 		}
+-		lv_obj_set_style_bg_color(btn_accent[i], theme_accent_preset(i), 0);
+-		if (i == active_accent) {
+-			lv_obj_set_style_border_width(btn_accent[i], 3, 0);
+-			lv_obj_set_style_border_color(btn_accent[i], theme()->text_primary, 0);
+-			lv_obj_set_style_border_opa(btn_accent[i], LV_OPA_COVER, 0);
+-		} else {
+-			lv_obj_set_style_border_width(btn_accent[i], 0, 0);
 +		uint32_t now = lv_tick_get();
 +		if (now - last_applied < HUE_DRAG_REPAINT_MS) {
 +			return;
-+		}
+ 		}
 +		last_applied = now;
 +		theme_set_accent_hue(hue, false);
 +		return;
-+	}
-+
+ 	}
+-}
+ 
+-static void accent_pick_cb(lv_event_t *e) {
+-	int index = (int)(intptr_t)lv_event_get_user_data(e);
+-	theme_set_accent(index);
+-	refresh_accent_buttons();
 +	// Let go: the value the knob stopped on is the choice, whether or not the
 +	// last move was one that got repainted.
 +	theme_set_accent_hue(hue, true);
 +	last_applied = lv_tick_get();
-+}
-+
+ }
+ 
+-static lv_obj_t *make_accent_circle(lv_obj_t *parent, int index) {
+-	lv_obj_t *btn = lv_btn_create(parent);
+-	lv_obj_set_size(btn, 48, 48);
+-	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0);
+-	lv_obj_set_style_shadow_width(btn, 0, 0);
+-	lv_obj_set_style_bg_color(btn, theme_accent_preset(index), 0);
+-	lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
+-	lv_obj_add_event_cb(btn, accent_pick_cb, LV_EVENT_CLICKED, (void *)(intptr_t)index);
+-	return btn;
 +static lv_obj_t *make_accent_slider(lv_obj_t *parent) {
 +	lv_obj_t *slider = lv_slider_create(parent);
 +	lv_obj_set_width(slider, lv_pct(100));
@@ -1497,7 +1627,49 @@ index c38dd38..57f9552 100755
  }
  
  // Paints the clock-position pills the same way: accent on the active one.
-@@ -265,7 +431,7 @@ void appearance_init(gui_config_t *cfg) {
+@@ -170,19 +338,18 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
+ }
+ 
+ static void pick_cb(lv_event_t *e) {
+-	bool dark = (bool)(uintptr_t)lv_event_get_user_data(e);
+-	theme_set_dark(dark);
++	theme_set_mode((int)(uintptr_t)lv_event_get_user_data(e));
+ 	refresh_buttons();
+ }
+ 
+-static lv_obj_t *make_choice(lv_obj_t *parent, const char *text, bool dark) {
++static lv_obj_t *make_choice(lv_obj_t *parent, const char *text, int mode) {
+ 	lv_obj_t *btn = lv_btn_create(parent);
+ 	lv_obj_set_size(btn, LV_SIZE_CONTENT, 64);
+-	lv_obj_set_style_pad_hor(btn, 34, 0);
++	lv_obj_set_style_pad_hor(btn, 26, 0);
+ 	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0); // Adwaita pill button
+ 	lv_obj_set_style_shadow_width(btn, 0, 0);
+ 	lv_obj_set_style_border_width(btn, 0, 0);
+-	lv_obj_add_event_cb(btn, pick_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)dark);
++	lv_obj_add_event_cb(btn, pick_cb, LV_EVENT_CLICKED, (void *)(uintptr_t)mode);
+ 
+ 	lv_obj_t *label = lv_label_create(btn);
+ 	lv_label_set_text(label, tr(text));
+@@ -221,11 +388,14 @@ void appearance_init(gui_config_t *cfg) {
+ 	lv_obj_set_style_pad_all(row, 0, 0);
+ 	lv_obj_set_style_pad_gap(row, 14, 0);
+ 	lv_obj_set_scrollable(row, false);
+-	lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW);
++	// Wrapped: three pills of translated words do not always fit across the card.
++	lv_obj_set_flex_flow(row, LV_FLEX_FLOW_ROW_WRAP);
+ 	lv_obj_set_flex_align(row, LV_FLEX_ALIGN_START, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
+ 
+-	btn_dark = make_choice(row, "appearance_dark", true);
+-	btn_light = make_choice(row, "appearance_light", false);
++	// Balance sits between the other two.
++	btn_theme[THEME_MODE_DARK] = make_choice(row, "appearance_dark", THEME_MODE_DARK);
++	btn_theme[THEME_MODE_BALANCE] = make_choice(row, "appearance_balance", THEME_MODE_BALANCE);
++	btn_theme[THEME_MODE_LIGHT] = make_choice(row, "appearance_light", THEME_MODE_LIGHT);
+ 
+ 	// A second card: where the clock sits in the status bar.
+ 	lv_obj_t *clock_card = lv_obj_create(container);
+@@ -265,7 +435,7 @@ void appearance_init(gui_config_t *cfg) {
  	btn_clock[TOPBAR_CLOCK_RIGHT] = make_clock_choice(clock_row, "right", TOPBAR_CLOCK_RIGHT);
  	btn_clock[TOPBAR_CLOCK_HIDDEN] = make_clock_choice(clock_row, "hide", TOPBAR_CLOCK_HIDDEN);
  
@@ -1506,7 +1678,7 @@ index c38dd38..57f9552 100755
  	lv_obj_t *accent_card = lv_obj_create(container);
  	lv_obj_set_width(accent_card, lv_pct(100));
  	lv_obj_set_height(accent_card, LV_SIZE_CONTENT);
-@@ -285,19 +451,9 @@ void appearance_init(gui_config_t *cfg) {
+@@ -285,19 +455,9 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_add_style(accent_name, &theme_style_text, 0);
  	lv_obj_set_style_text_font(accent_name, &font_ui_24, 0);
  
@@ -1529,7 +1701,7 @@ index c38dd38..57f9552 100755
  
  	// Straight under the accent, because it is what the tint is made from: the
  	// same hue carried across the backgrounds, the cards and the status bar.
-@@ -313,6 +469,39 @@ void appearance_init(gui_config_t *cfg) {
+@@ -313,6 +473,39 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_text_font(tint_note, &font_ui_22, 0);
  	lv_label_set_text(tint_note, tr("appearance_dynamic_tint_note"));
  
@@ -1569,7 +1741,7 @@ index c38dd38..57f9552 100755
  	// The picture shown while the player boots, which follows the theme and
  	// the accent unless one of the user's own is chosen.
  	settingsrow_add(container, "bootlogo", NULL, switch_screen_cb, bootlogopage_screen);
-@@ -354,10 +543,11 @@ void appearance_init(gui_config_t *cfg) {
+@@ -354,10 +547,11 @@ void appearance_init(gui_config_t *cfg) {
  
  	refresh_buttons();
  	refresh_clock_buttons();
@@ -79381,18 +79553,20 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..67eb60b 100755
+index 14d244e..9248442 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
-@@ -3,6 +3,7 @@
+@@ -3,6 +3,9 @@
  #include "src/system/device/bootlogo.h"
  #include "src/system/core/config.h"
  
++#include "lvgl/src/misc/cache/instance/lv_image_cache.h"
++
 +#include <math.h>
  #include <stdio.h>
  #include <stdlib.h>
  
-@@ -17,6 +18,8 @@ lv_style_t theme_style_switch;		   // switch track, off state
+@@ -17,6 +20,8 @@ lv_style_t theme_style_switch;		   // switch track, off state
  lv_style_t theme_style_switch_checked; // switch indicator, on state
  lv_style_t theme_style_accent_bg;	   // anything that must follow the accent
  lv_style_t theme_style_slider_track;   // a slider's unfilled part
@@ -79401,7 +79575,49 @@ index 14d244e..67eb60b 100755
  
  // GNOME Adwaita (libadwaita) colours, dark variant: window #242424, cards
  // #303030 (white at 8%% over the window), accent blue #3584e4. Secondary text
-@@ -60,6 +63,38 @@ static bool dark_selected = true;
+@@ -31,6 +36,7 @@ static theme_palette_t palette_dark = {
+ 	.text_secondary = LV_COLOR_MAKE(160, 160, 160),
+ 	.accent = LV_COLOR_MAKE(53, 132, 228),
+ 	.dark = true,
++	.sheen = 28,
+ };
+ 
+ // Adwaita light: window #fafafa, cards white, pressed = black at 8%%, text
+@@ -48,18 +54,68 @@ static theme_palette_t palette_light = {
+ 	.text_secondary = LV_COLOR_MAKE(115, 115, 115),
+ 	.accent = LV_COLOR_MAKE(53, 132, 228),
+ 	.dark = false,
++	.sheen = 0, // the cards are white already
+ };
+ 
+-// Whether the dark preset is the chosen one, kept apart from `active` because
+-// with the dynamic tint on `active` points at a derived copy rather than at
+-// either preset.
+-static bool dark_selected = true;
++// Balance: between the two. The window is a mid grey, a little under the light
++// theme's, the cards a step lighter than it (as in the light theme) and the
++// status bar lighter again; text is black. About 12:1 for the text on a card and
++// 6:1 for the secondary text, and still enough room around the middle for the
++// tint, the accent and the glass to show.
++static theme_palette_t palette_balance = {
++	.screen_bg = LV_COLOR_MAKE(172, 175, 182),
++	.surface = LV_COLOR_MAKE(198, 201, 208),
++	.surface_pressed = LV_COLOR_MAKE(158, 161, 168),
++	.panel = LV_COLOR_MAKE(210, 213, 219),
++	.cover_bg = LV_COLOR_MAKE(150, 153, 160),
++	.text_primary = LV_COLOR_MAKE(10, 10, 12),
++	.text_secondary = LV_COLOR_MAKE(66, 68, 74),
++	.accent = LV_COLOR_MAKE(53, 132, 228),
++	.dark = false,
++	.sheen = 26,
++};
++
++// Which preset is the chosen one, kept apart from `active` because with the
++// dynamic tint on `active` points at a derived copy rather than at any preset.
++static int theme_mode = THEME_MODE_DARK;
+ 
+ // The dynamic tint: the neutral colours -- backgrounds, cards, the status bar
+ // -- borrow the accent's hue, the way Material You colours a system from one
  // seed. Off by default, remembered in the config.
  static bool dynamic_tint;
  
@@ -79440,7 +79656,7 @@ index 14d244e..67eb60b 100755
  // The tinted copy of whichever preset is chosen. Rebuilt on every theme,
  // accent or tint change; `active` points here while the tint is on.
  static theme_palette_t tinted;
-@@ -76,8 +111,125 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+@@ -76,8 +132,125 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
  	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
  	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
  };
@@ -79566,12 +79782,25 @@ index 14d244e..67eb60b 100755
  lv_color_t theme_accent_preset(int index) {
  	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
-@@ -153,11 +305,13 @@ static void rebuild_active(void) {
+@@ -146,18 +319,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
+ 
+ // Points `active` at the chosen preset, or at a tinted copy of it.
+ static void rebuild_active(void) {
+-	theme_palette_t *base = dark_selected ? &palette_dark : &palette_light;
++	theme_palette_t *base = theme_mode == THEME_MODE_DARK ? &palette_dark
++						  : theme_mode == THEME_MODE_BALANCE ? &palette_balance
++																 : &palette_light;
+ 
+ 	if (!dynamic_tint) {
+ 		active = base;
  		return;
  	}
  
 -	float strength = base->dark ? TINT_STRENGTH_DARK : TINT_STRENGTH_LIGHT;
-+	float strength = (base->dark ? TINT_STRENGTH_DARK : TINT_STRENGTH_LIGHT) * TINT_STRENGTH_SCALE[tint_strength];
++	float base_strength = base->dark ? TINT_STRENGTH_DARK
++						: theme_mode == THEME_MODE_BALANCE ? (TINT_STRENGTH_DARK + TINT_STRENGTH_LIGHT) / 2.0f
++																  : TINT_STRENGTH_LIGHT;
++	float strength = base_strength * TINT_STRENGTH_SCALE[tint_strength];
 +	// The cards may be given a hue of their own; everything else keeps the accent's.
 +	lv_color_t card_accent = tint_scheme ? rotate_hue(base->accent, TINT_SCHEME_DEGREES[tint_scheme]) : base->accent;
  	tinted = *base;
@@ -79583,10 +79812,87 @@ index 14d244e..67eb60b 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +320,61 @@ static void rebuild_active(void) {
+@@ -166,15 +346,141 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
++// The glow is not an LVGL gradient. The panel shows 16 bits a pixel -- 32 or
++// 64 levels a colour channel -- and a gradient that moves a few levels over
++// the whole height of the page is drawn as a handful of flat bands, which is
++// the blockiness. So it is drawn once here instead, as a strip of the page's
++// height with ordered (Bayer) dithering: the levels between two representable
++// colours are made by mixing the two in a fine pattern, which the eye blends
++// back into a smooth ramp. The strip is GLOW_TILE_W wide, a whole number of
++// the pattern's 8 pixels, and is repeated across the page by the style.
++#define GLOW_TILE_W 64
++static uint16_t *glow_pixels;
++static lv_image_dsc_t glow_dsc;
++static int glow_h;
++
++static const uint8_t BAYER8[8][8] = {
++	{0, 32, 8, 40, 2, 34, 10, 42},	{48, 16, 56, 24, 50, 18, 58, 26}, {12, 44, 4, 36, 14, 46, 6, 38},
++	{60, 28, 52, 20, 62, 30, 54, 22}, {3, 35, 11, 43, 1, 33, 9, 41},	{51, 19, 59, 27, 49, 17, 57, 25},
++	{15, 47, 7, 39, 13, 45, 5, 37},	{63, 31, 55, 23, 61, 29, 53, 21},
++};
++
++// Rebuilds the strip for the colours at its top and its foot. Cheap enough to
++// run on every accent change while the hue slider is being dragged: one row's
++// colour is worked out once, and the pattern only decides how each pixel of it
++// is rounded.
++static void build_glow(lv_color_t top, lv_color_t bottom) {
++	int h = (int)lv_display_get_vertical_resolution(lv_display_get_default());
++	if (h <= 1) {
++		h = 720;
++	}
++	if (!glow_pixels || h != glow_h) {
++		free(glow_pixels);
++		glow_pixels = malloc((size_t)GLOW_TILE_W * (size_t)h * sizeof(uint16_t));
++		glow_h = glow_pixels ? h : 0;
++		if (!glow_pixels) {
++			return; // no glow, rather than a crash
++		}
++		glow_dsc.header.magic = LV_IMAGE_HEADER_MAGIC;
++		glow_dsc.header.cf = LV_COLOR_FORMAT_RGB565;
++		glow_dsc.header.w = GLOW_TILE_W;
++		glow_dsc.header.h = (uint32_t)h;
++		glow_dsc.header.stride = GLOW_TILE_W * sizeof(uint16_t);
++		glow_dsc.data_size = (uint32_t)GLOW_TILE_W * (uint32_t)h * sizeof(uint16_t);
++		glow_dsc.data = (const uint8_t *)glow_pixels;
++	}
++
++	for (int y = 0; y < h; y++) {
++		// Each channel in 8.8 fixed point, so the fraction survives to be dithered.
++		uint32_t r = ((uint32_t)top.red * 256u * (uint32_t)(h - 1 - y) + (uint32_t)bottom.red * 256u * (uint32_t)y) /
++					 (uint32_t)(h - 1);
++		uint32_t g = ((uint32_t)top.green * 256u * (uint32_t)(h - 1 - y) + (uint32_t)bottom.green * 256u * (uint32_t)y) /
++					 (uint32_t)(h - 1);
++		uint32_t b = ((uint32_t)top.blue * 256u * (uint32_t)(h - 1 - y) + (uint32_t)bottom.blue * 256u * (uint32_t)y) /
++					 (uint32_t)(h - 1);
++		uint16_t *row = glow_pixels + (size_t)y * GLOW_TILE_W;
++		for (int x = 0; x < GLOW_TILE_W; x++) {
++			uint32_t t = BAYER8[y & 7][x & 7];
++			// One step of a 5-bit channel is 2048 in 8.8, of a 6-bit one 1024; the
++			// pattern value, 0-63, is spread over that step.
++			uint32_t r5 = (r + t * 32u) >> 11;
++			uint32_t g6 = (g + t * 16u) >> 10;
++			uint32_t b5 = (b + t * 32u) >> 11;
++			if (r5 > 31) {
++				r5 = 31;
++			}
++			if (g6 > 63) {
++				g6 = 63;
++			}
++			if (b5 > 31) {
++				b5 = 31;
++			}
++			row[x] = (uint16_t)((r5 << 11) | (g6 << 5) | b5);
++		}
++	}
++
++	// The pixels changed under a descriptor LVGL may already have looked at.
++	lv_image_cache_drop(&glow_dsc);
++}
++
 +// Colours a card style and its pressed style for the current palette and glass
 +// step. Step 0 leaves them exactly as they were before glass existed: the solid
 +// surface colour, with none of the extra properties set.
@@ -79607,8 +79913,8 @@ index 14d244e..67eb60b 100755
 +
 +	lv_opa_t opa = TILE_GLASS_OPA[tile_glass];
 +	// Lighter at the top, the card colour at the foot: a sheet of glass catching
-+	// the light. Light cards are white already and take no sheen.
-+	lv_style_set_bg_color(card, lv_color_mix(lv_color_white(), active->surface, active->dark ? 28 : 0));
++	// the light. The light theme's cards are white already and take no sheen.
++	lv_style_set_bg_color(card, lv_color_mix(lv_color_white(), active->surface, active->sheen));
 +	lv_style_set_bg_grad_color(card, active->surface);
 +	lv_style_set_bg_grad_dir(card, LV_GRAD_DIR_VER);
 +	lv_style_set_bg_opa(card, opa);
@@ -79628,11 +79934,14 @@ index 14d244e..67eb60b 100755
 +	if (dynamic_tint && tint_glow) {
 +		// Towards the accent at the foot of the page. The dark preset takes a
 +		// little more of it than the light one, which is nearly white already.
-+		lv_style_set_bg_grad_color(&theme_style_screen,
-+								   lv_color_mix(active->accent, active->screen_bg, active->dark ? 56 : 34));
-+		lv_style_set_bg_grad_dir(&theme_style_screen, LV_GRAD_DIR_VER);
++		build_glow(active->screen_bg, lv_color_mix(active->accent, active->screen_bg, active->dark ? 56 : 34));
++		if (glow_pixels) {
++			lv_style_set_bg_image_src(&theme_style_screen, &glow_dsc);
++			lv_style_set_bg_image_tiled(&theme_style_screen, true);
++		}
 +	} else {
-+		lv_style_set_bg_grad_dir(&theme_style_screen, LV_GRAD_DIR_NONE);
++		lv_style_remove_prop(&theme_style_screen, LV_STYLE_BG_IMAGE_SRC);
++		lv_style_remove_prop(&theme_style_screen, LV_STYLE_BG_IMAGE_TILED);
 +	}
  
  	lv_style_set_bg_color(&theme_style_panel, active->panel);
@@ -79648,7 +79957,7 @@ index 14d244e..67eb60b 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +385,7 @@ static void apply_palette(void) {
+@@ -185,6 +491,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -79656,7 +79965,7 @@ index 14d244e..67eb60b 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +406,14 @@ void theme_init(void) {
+@@ -205,6 +512,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -79671,7 +79980,20 @@ index 14d244e..67eb60b 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -230,10 +439,31 @@ void theme_init(void) {
+@@ -223,17 +538,44 @@ void theme_init(void) {
+ 	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
+ 
+ 	// Whatever was chosen last time. Dark is the default for a first boot.
+-	dark_selected = config_get_bool("ui", "dark_theme", true);
++	// Older configs only know dark_theme; theme_mode, when present, wins.
++	int saved_mode = (int)config_get_int("ui", "theme_mode", -1);
++	if (saved_mode < 0 || saved_mode >= THEME_MODE_COUNT) {
++		saved_mode = config_get_bool("ui", "dark_theme", true) ? THEME_MODE_DARK : THEME_MODE_LIGHT;
++	}
++	theme_mode = saved_mode;
+ 
+ 	// The accent as it was left; both palettes carry the same one.
+ 	accent_index = (int)config_get_int("ui", "accent", 0);
  	if (accent_index < 0 || accent_index >= THEME_ACCENT_COUNT) {
  		accent_index = 0;
  	}
@@ -79686,6 +80008,7 @@ index 14d244e..67eb60b 100755
 +		accent_index = nearest_preset(accent);
 +	}
 +	palette_dark.accent = accent;
++	palette_balance.accent = accent;
 +	palette_light.accent = accent;
  
  	dynamic_tint = config_get_bool("ui", "dynamic_tint", false);
@@ -79705,12 +80028,61 @@ index 14d244e..67eb60b 100755
  
  	rebuild_active();
  	apply_palette();
-@@ -393,12 +623,14 @@ void theme_set_accent(int index) {
+@@ -278,12 +620,7 @@ const theme_palette_t *theme(void) { return active; }
+ 
+ bool theme_is_dark(void) { return active->dark; }
+ 
+-void theme_set_dark(bool dark) {
+-	if (active->dark == dark) {
+-		return;
+-	}
+-	theme_toggle();
+-}
++void theme_set_dark(bool dark) { theme_set_mode(dark ? THEME_MODE_DARK : THEME_MODE_LIGHT); }
+ 
+ // Which palette the pages on screen were last walked for.
+ //
+@@ -374,31 +711,45 @@ static void refresh_all(void) {
+ 	}
+ }
+ 
+-void theme_toggle(void) {
+-	dark_selected = !dark_selected;
++void theme_set_mode(int mode) {
++	if (mode < 0 || mode >= THEME_MODE_COUNT || mode == theme_mode) {
++		return;
++	}
++	theme_mode = mode;
+ 	rebuild_active();
+ 	apply_palette();
+ 
+-	config_set_bool("ui", "dark_theme", active->dark);
++	// dark_theme is kept alongside for anything that still reads it: balance
++	// has dark text, so it is "not dark" there too.
++	config_set_int("ui", "theme_mode", theme_mode);
++	config_set_bool("ui", "dark_theme", theme_mode == THEME_MODE_DARK);
+ 	config_save();
+ 
+-	// The boot logo follows the theme and the accent; see bootlogo.h.
++	// The boot logo follows the theme and the accent; see bootlogo.h. Balance
++	// takes the light logo, like its black text.
+ 	bootlogo_follow(active->dark, accent_index);
+ 
+ 	refresh_all();
+ }
+ 
++int theme_get_mode(void) { return theme_mode; }
++
++void theme_toggle(void) { theme_set_mode(theme_mode == THEME_MODE_DARK ? THEME_MODE_LIGHT : THEME_MODE_DARK); }
++
+ void theme_set_accent(int index) {
+ 	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
  	}
  	accent_index = index;
 +	accent_hue = -1;
  	palette_dark.accent = ACCENT_COLORS[index];
++	palette_balance.accent = ACCENT_COLORS[index];
  	palette_light.accent = ACCENT_COLORS[index];
  	rebuild_active(); // the tint is drawn from the accent, so it moves with it
  	apply_palette();
@@ -79720,7 +80092,7 @@ index 14d244e..67eb60b 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +638,38 @@ void theme_set_accent(int index) {
+@@ -406,6 +757,39 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -79740,6 +80112,7 @@ index 14d244e..67eb60b 100755
 +	accent_hue = hue;
 +	accent_index = nearest_preset(accent);
 +	palette_dark.accent = accent;
++	palette_balance.accent = accent;
 +	palette_light.accent = accent;
 +	rebuild_active();
 +	apply_palette();
@@ -79759,7 +80132,7 @@ index 14d244e..67eb60b 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +685,58 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +805,58 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -79819,10 +80192,32 @@ index 14d244e..67eb60b 100755
 +	refresh_all();
 +}
 diff --git a/sonix-player/src/gui/shell/theme.h b/sonix-player/src/gui/shell/theme.h
-index 1beaa2d..9ac0198 100755
+index 1beaa2d..989fb8b 100755
 --- a/sonix-player/src/gui/shell/theme.h
 +++ b/sonix-player/src/gui/shell/theme.h
-@@ -39,6 +39,12 @@ extern lv_style_t theme_style_switch_checked; // image_recolor for monochrome ic
+@@ -5,8 +5,9 @@
+ 
+ #include "lvgl/lvgl.h"
+ 
+-// The handful of colours the whole UI is built from. Two presets (dark and
+-// light) live in theme.c; everything on screen pulls from the active one.
++// The handful of colours the whole UI is built from. Three presets (dark,
++// balance and light) live in theme.c; everything on screen pulls from the
++// active one.
+ typedef struct {
+ 	lv_color_t screen_bg;	   // page background
+ 	lv_color_t surface;		   // list rows, cards
+@@ -16,7 +17,8 @@ typedef struct {
+ 	lv_color_t text_primary;
+ 	lv_color_t text_secondary;
+ 	lv_color_t accent;		   // the blue used for active things
+-	bool dark;
++	bool dark;				   // light text on a dark page; false for balance and light
++	uint8_t sheen;			   // how much white the glass cards catch at the top, 0-255
+ } theme_palette_t;
+ 
+ // Shared styles. Widgets add these instead of setting colours themselves,
+@@ -39,6 +41,12 @@ extern lv_style_t theme_style_switch_checked; // image_recolor for monochrome ic
  // does not follow a later change.
  extern lv_style_t theme_style_accent_bg;
  
@@ -79835,7 +80230,30 @@ index 1beaa2d..9ac0198 100755
  // The unfilled part of a slider's track: the secondary text colour at low
  // opacity, which reads as a quiet groove on both palettes.
  extern lv_style_t theme_style_slider_track;
-@@ -78,6 +84,20 @@ lv_color_t theme_accent_preset(int index);
+@@ -67,9 +75,21 @@ void theme_notify_screen_shown(lv_obj_t *screen);
+ const theme_palette_t *theme(void);
+ bool theme_is_dark(void);
+ 
+-// Switches between the two presets and repaints the UI.
++// Switches between dark and light and repaints the UI.
+ void theme_toggle(void);
+ 
++// The three base colour schemes (Appearance > Theme), in the order the page
++// lists them. Balance sits between the other two: mid-tone surfaces that are
++// neither bright nor dark, with black text, built to be a good base for the
++// accent, the tint and the glass. It counts as "not dark" everywhere that asks
++// (theme_is_dark() is false), because its text is dark like the light theme's.
++#define THEME_MODE_DARK 0
++#define THEME_MODE_BALANCE 1
++#define THEME_MODE_LIGHT 2
++#define THEME_MODE_COUNT 3
++int theme_get_mode(void);
++void theme_set_mode(int mode);
++
+ // The accent colour, chosen from a fixed set of presets (Appearance > Accent
+ // colour): 0 blue (default), 1 orange, 2 yellow, 3 green, 4 purple, 5 pink.
+ // Applies to both dark and light palettes, persists in the config.
+@@ -78,6 +98,20 @@ lv_color_t theme_accent_preset(int index);
  int theme_get_accent(void);
  void theme_set_accent(int index);
  
@@ -79856,7 +80274,7 @@ index 1beaa2d..9ac0198 100755
  // Picks a specific theme rather than flipping; no-op when already active.
  void theme_set_dark(bool dark);
  
-@@ -90,4 +110,29 @@ void theme_set_dark(bool dark);
+@@ -90,4 +124,29 @@ void theme_set_dark(bool dark);
  bool theme_dynamic_tint(void);
  void theme_set_dynamic_tint(bool on);
  
