@@ -1412,6 +1412,26 @@ index 09c3fb9..61bcd03 100644
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
+diff --git a/sonix-player/Makefile b/sonix-player/Makefile
+index 565970e..103fc14 100755
+--- a/sonix-player/Makefile
++++ b/sonix-player/Makefile
+@@ -200,9 +200,12 @@ OPUSFILE_SRC = $(CURDIR)/opusfile-$(OPUSFILE_VER)
+ OPUSFILE_LIB = $(AUDIO_PREFIX)/lib/libopusfile.a
+ 
+ WAVPACK_VER = 5.6.0
+-WAVPACK_TARBALL = wavpack-$(WAVPACK_VER).tar.bz2
+-WAVPACK_URL = https://www.wavpack.com/$(WAVPACK_TARBALL)
+-WAVPACK_URL_MIRROR = https://github.com/dbry/WavPack/releases/download/$(WAVPACK_VER)/$(WAVPACK_TARBALL)
++# The release is published as .tar.xz on GitHub. The .tar.bz2 this used to ask
++# for is gone from both places it was fetched from (www.wavpack.com and the
++# GitHub release answer 404), which stopped the whole build at libwavpack.a.
++WAVPACK_TARBALL = wavpack-$(WAVPACK_VER).tar.xz
++WAVPACK_URL = https://github.com/dbry/WavPack/releases/download/$(WAVPACK_VER)/$(WAVPACK_TARBALL)
++WAVPACK_URL_MIRROR = https://www.wavpack.com/$(WAVPACK_TARBALL)
+ WAVPACK_SRC = $(CURDIR)/wavpack-$(WAVPACK_VER)
+ WAVPACK_LIB = $(AUDIO_PREFIX)/lib/libwavpack.a
+ 
 diff --git a/sonix-player/assets/icons/workout-quick.svg b/sonix-player/assets/icons/workout-quick.svg
 new file mode 100644
 index 0000000..77bade6
