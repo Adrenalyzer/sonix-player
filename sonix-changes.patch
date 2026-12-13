@@ -79799,7 +79799,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..a5cf2b5 100755
+index 14d244e..c0cb086 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -3,6 +3,9 @@
@@ -79812,7 +79812,7 @@ index 14d244e..a5cf2b5 100755
  #include <stdio.h>
  #include <stdlib.h>
  
-@@ -17,6 +20,8 @@ lv_style_t theme_style_switch;		   // switch track, off state
+@@ -17,20 +20,26 @@ lv_style_t theme_style_switch;		   // switch track, off state
  lv_style_t theme_style_switch_checked; // switch indicator, on state
  lv_style_t theme_style_accent_bg;	   // anything that must follow the accent
  lv_style_t theme_style_slider_track;   // a slider's unfilled part
@@ -79821,15 +79821,32 @@ index 14d244e..a5cf2b5 100755
  
  // GNOME Adwaita (libadwaita) colours, dark variant: window #242424, cards
  // #303030 (white at 8%% over the window), accent blue #3584e4. Secondary text
-@@ -31,6 +36,7 @@ static theme_palette_t palette_dark = {
- 	.text_secondary = LV_COLOR_MAKE(160, 160, 160),
+ // is white at 55%%, flattened against the card colour.
+ static theme_palette_t palette_dark = {
+-	.screen_bg = LV_COLOR_MAKE(36, 36, 36),
+-	.surface = LV_COLOR_MAKE(48, 48, 48),
+-	.surface_pressed = LV_COLOR_MAKE(64, 64, 64),
+-	.panel = LV_COLOR_MAKE(30, 30, 30),
+-	.cover_bg = LV_COLOR_MAKE(30, 30, 30),
+-	.text_primary = LV_COLOR_MAKE(255, 255, 255),
+-	.text_secondary = LV_COLOR_MAKE(160, 160, 160),
++	// Dark slate gray rather than black: a cool blue-green grey, still dark
++	// enough for white text to keep 9:1 on the cards and for the secondary text
++	// to keep 5:1.
++	.screen_bg = LV_COLOR_MAKE(36, 46, 51),
++	.surface = LV_COLOR_MAKE(48, 60, 66),
++	.surface_pressed = LV_COLOR_MAKE(60, 74, 80),
++	.panel = LV_COLOR_MAKE(28, 36, 40),
++	.cover_bg = LV_COLOR_MAKE(30, 38, 43),
++	.text_primary = LV_COLOR_MAKE(240, 244, 245),
++	.text_secondary = LV_COLOR_MAKE(178, 190, 194),
  	.accent = LV_COLOR_MAKE(53, 132, 228),
  	.dark = true,
 +	.rim = 56,
  };
  
  // Adwaita light: window #fafafa, cards white, pressed = black at 8%%, text
-@@ -48,18 +54,75 @@ static theme_palette_t palette_light = {
+@@ -48,18 +57,75 @@ static theme_palette_t palette_light = {
  	.text_secondary = LV_COLOR_MAKE(115, 115, 115),
  	.accent = LV_COLOR_MAKE(53, 132, 228),
  	.dark = false,
@@ -79909,7 +79926,7 @@ index 14d244e..a5cf2b5 100755
  // The tinted copy of whichever preset is chosen. Rebuilt on every theme,
  // accent or tint change; `active` points here while the tint is on.
  static theme_palette_t tinted;
-@@ -76,8 +139,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+@@ -76,8 +142,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
  	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
  	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
  };
@@ -80045,7 +80062,7 @@ index 14d244e..a5cf2b5 100755
  lv_color_t theme_accent_preset(int index) {
  	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
-@@ -146,18 +336,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
+@@ -146,18 +339,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
  
  // Points `active` at the chosen preset, or at a tinted copy of it.
  static void rebuild_active(void) {
@@ -80075,7 +80092,7 @@ index 14d244e..a5cf2b5 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +363,444 @@ static void rebuild_active(void) {
+@@ -166,15 +366,444 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -80523,7 +80540,7 @@ index 14d244e..a5cf2b5 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +811,7 @@ static void apply_palette(void) {
+@@ -185,6 +814,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -80531,7 +80548,7 @@ index 14d244e..a5cf2b5 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +832,14 @@ void theme_init(void) {
+@@ -205,6 +835,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -80546,7 +80563,7 @@ index 14d244e..a5cf2b5 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,17 +858,53 @@ void theme_init(void) {
+@@ -223,17 +861,53 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -80603,7 +80620,7 @@ index 14d244e..a5cf2b5 100755
  
  	rebuild_active();
  	apply_palette();
-@@ -278,12 +949,7 @@ const theme_palette_t *theme(void) { return active; }
+@@ -278,12 +952,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -80617,7 +80634,7 @@ index 14d244e..a5cf2b5 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1040,45 @@ static void refresh_all(void) {
+@@ -374,31 +1043,45 @@ static void refresh_all(void) {
  	}
  }
  
@@ -80667,7 +80684,7 @@ index 14d244e..a5cf2b5 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1086,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1089,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -80709,7 +80726,7 @@ index 14d244e..a5cf2b5 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1136,78 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1139,78 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
