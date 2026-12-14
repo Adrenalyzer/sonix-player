@@ -1,4 +1,4 @@
-﻿# Sonix Player
+﻿# Sonix Player 
 
 A replacement player for the **HiBy R3 Pro II** and the **HiBy R1**, written on
 LVGL.
