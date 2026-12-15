@@ -37,10 +37,10 @@ index cfd8f8e..0cca94f 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..8454799 100644
+index 82395c2..7ab680d 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-@@ -24,9 +24,26 @@ right = 右
+@@ -24,9 +24,25 @@ right = 右
  hide = 隐藏
  appearance_dark = 深色
  appearance_light = 浅色
@@ -61,13 +61,12 @@ index 82395c2..8454799 100644
 +appearance_backdrop_drift = 漂移
 +appearance_backdrop_horizon = 地平线
 +appearance_backdrop_ribbons = 丝带
-+appearance_backdrop_spotlight = 散景
-+appearance_backdrop_focus = 聚焦
++appearance_backdrop_spotlight = 聚光灯
 +appearance_backdrop_strength = 背景强度
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -81,7 +80,7 @@ index 82395c2..8454799 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +996,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +995,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -89,16 +88,16 @@ index 82395c2..8454799 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1386,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..818a5c1 100644
+index a2548bd..6a76b8a 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-@@ -24,9 +24,26 @@ right = Rechts
+@@ -24,9 +24,25 @@ right = Rechts
  hide = Aus
  appearance_dark = Dunkel
  appearance_light = Hell
@@ -119,13 +118,12 @@ index a2548bd..818a5c1 100644
 +appearance_backdrop_drift = Drift
 +appearance_backdrop_horizon = Horizont
 +appearance_backdrop_ribbons = Bänder
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Fokus
++appearance_backdrop_spotlight = Spot
 +appearance_backdrop_strength = Hintergrundstärke
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -139,7 +137,7 @@ index a2548bd..818a5c1 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +996,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +995,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -147,16 +145,16 @@ index a2548bd..818a5c1 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1385,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..4255520 100644
+index 3dc3870..3715695 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-@@ -24,9 +24,26 @@ right = Right
+@@ -24,9 +24,25 @@ right = Right
  hide = Hide
  appearance_dark = Dark
  appearance_light = Light
@@ -177,13 +175,12 @@ index 3dc3870..4255520 100644
 +appearance_backdrop_drift = Drift
 +appearance_backdrop_horizon = Horizon
 +appearance_backdrop_ribbons = Ribbons
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Spotlight
 +appearance_backdrop_strength = Backdrop strength
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -197,7 +194,7 @@ index 3dc3870..4255520 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +996,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +995,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -205,16 +202,16 @@ index 3dc3870..4255520 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..4fa71e6 100644
+index d5ed2d9..572ad1a 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -24,9 +24,26 @@ right = Derecha
+@@ -24,9 +24,25 @@ right = Derecha
  hide = Ocultar
  appearance_dark = Oscuro
  appearance_light = Claro
@@ -235,13 +232,12 @@ index d5ed2d9..4fa71e6 100644
 +appearance_backdrop_drift = Deriva
 +appearance_backdrop_horizon = Horizonte
 +appearance_backdrop_ribbons = Cintas
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Enfoque
++appearance_backdrop_spotlight = Foco
 +appearance_backdrop_strength = Intensidad del fondo
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -255,7 +251,7 @@ index d5ed2d9..4fa71e6 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +996,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +995,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -263,16 +259,16 @@ index d5ed2d9..4fa71e6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..cc6f54e 100644
+index 47402bc..1bd7759 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -24,9 +24,26 @@ right = Droite
+@@ -24,9 +24,25 @@ right = Droite
  hide = Masquer
  appearance_dark = Sombre
  appearance_light = Clair
@@ -293,13 +289,12 @@ index 47402bc..cc6f54e 100644
 +appearance_backdrop_drift = Dérive
 +appearance_backdrop_horizon = Horizon
 +appearance_backdrop_ribbons = Rubans
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Projecteur
 +appearance_backdrop_strength = Intensité de l'arrière-plan
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -313,7 +308,7 @@ index 47402bc..cc6f54e 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +996,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +995,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -321,16 +316,16 @@ index 47402bc..cc6f54e 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..2bebc96 100644
+index 6ffc941..012292f 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-@@ -24,9 +24,26 @@ right = Destra
+@@ -24,9 +24,25 @@ right = Destra
  hide = Nascondi
  appearance_dark = Scuro
  appearance_light = Chiaro
@@ -351,13 +346,12 @@ index 6ffc941..2bebc96 100644
 +appearance_backdrop_drift = Deriva
 +appearance_backdrop_horizon = Orizzonte
 +appearance_backdrop_ribbons = Nastri
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Faro
 +appearance_backdrop_strength = Intensità dello sfondo
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -371,7 +365,7 @@ index 6ffc941..2bebc96 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +996,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +995,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -379,16 +373,16 @@ index 6ffc941..2bebc96 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..87cd158 100644
+index 9261005..45361cf 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-@@ -24,9 +24,26 @@ right = 右
+@@ -24,9 +24,25 @@ right = 右
  hide = 非表示
  appearance_dark = ダーク
  appearance_light = ライト
@@ -409,13 +403,12 @@ index 9261005..87cd158 100644
 +appearance_backdrop_drift = ドリフト
 +appearance_backdrop_horizon = ホライズン
 +appearance_backdrop_ribbons = リボン
-+appearance_backdrop_spotlight = ボケ
-+appearance_backdrop_focus = フォーカス
++appearance_backdrop_spotlight = スポットライト
 +appearance_backdrop_strength = 背景の強さ
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -429,7 +422,7 @@ index 9261005..87cd158 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +996,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +995,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -437,16 +430,16 @@ index 9261005..87cd158 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1386,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1385,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..fddd136 100644
+index 3d34378..6bbfc6a 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-@@ -24,9 +24,26 @@ right = Rechts
+@@ -24,9 +24,25 @@ right = Rechts
  hide = Verbergen
  appearance_dark = Donker
  appearance_light = Licht
@@ -467,13 +460,12 @@ index 3d34378..fddd136 100644
 +appearance_backdrop_drift = Drift
 +appearance_backdrop_horizon = Horizon
 +appearance_backdrop_ribbons = Linten
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Spot
 +appearance_backdrop_strength = Achtergrondsterkte
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -487,7 +479,7 @@ index 3d34378..fddd136 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +996,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +995,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -495,16 +487,16 @@ index 3d34378..fddd136 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..7aa44fd 100644
+index 72f0671..2d7cb19 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-@@ -24,9 +24,26 @@ right = Prawo
+@@ -24,9 +24,25 @@ right = Prawo
  hide = Ukryj
  appearance_dark = Ciemny
  appearance_light = Jasny
@@ -525,13 +517,12 @@ index 72f0671..7aa44fd 100644
 +appearance_backdrop_drift = Dryf
 +appearance_backdrop_horizon = Horyzont
 +appearance_backdrop_ribbons = Wstęgi
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Ostrość
++appearance_backdrop_spotlight = Reflektor
 +appearance_backdrop_strength = Intensywność tła
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -545,7 +536,7 @@ index 72f0671..7aa44fd 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +996,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +995,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -553,16 +544,16 @@ index 72f0671..7aa44fd 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..5606af4 100644
+index ee7c34f..bd59065 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -24,9 +24,26 @@ right = Direita
+@@ -24,9 +24,25 @@ right = Direita
  hide = Ocultar
  appearance_dark = Escuro
  appearance_light = Claro
@@ -583,13 +574,12 @@ index ee7c34f..5606af4 100644
 +appearance_backdrop_drift = Deriva
 +appearance_backdrop_horizon = Horizonte
 +appearance_backdrop_ribbons = Fitas
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Foco
++appearance_backdrop_spotlight = Holofote
 +appearance_backdrop_strength = Intensidade do fundo
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -603,7 +593,7 @@ index ee7c34f..5606af4 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +996,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +995,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -611,16 +601,16 @@ index ee7c34f..5606af4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..1775b47 100644
+index d6a454d..2ec909b 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,22 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,21 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -637,13 +627,12 @@ index d6a454d..1775b47 100644
 +appearance_backdrop_drift = Дрейф
 +appearance_backdrop_horizon = Горизонт
 +appearance_backdrop_ribbons = Ленты
-+appearance_backdrop_spotlight = Боке
-+appearance_backdrop_focus = Фокус
++appearance_backdrop_spotlight = Прожектор
 +appearance_backdrop_strength = Яркость фона
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -29,6 +45,7 @@ right = Справа
+@@ -29,6 +44,7 @@ right = Справа
  hide = Скрыть
  appearance_dark = Тёмная
  appearance_light = Светлая
@@ -651,7 +640,7 @@ index d6a454d..1775b47 100644
  appearance = Внешний вид
  appearance_battery_percentage = Процент заряда
  appearance_statusbar_always = Всегда показывать строку состояния
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -665,7 +654,7 @@ index d6a454d..1775b47 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +996,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +995,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -673,16 +662,16 @@ index d6a454d..1775b47 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..e1b9b0a 100644
+index 7946970..f16067b 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -24,9 +24,26 @@ right = Vpravo
+@@ -24,9 +24,25 @@ right = Vpravo
  hide = Skrýt
  appearance_dark = Tmavý
  appearance_light = Světlý
@@ -703,13 +692,12 @@ index 7946970..e1b9b0a 100644
 +appearance_backdrop_drift = Vznášení
 +appearance_backdrop_horizon = Obzor
 +appearance_backdrop_ribbons = Stuhy
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Zaostření
++appearance_backdrop_spotlight = Reflektor
 +appearance_backdrop_strength = Síla pozadí
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +82,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -723,7 +711,7 @@ index 7946970..e1b9b0a 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +996,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +995,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -731,16 +719,16 @@ index 7946970..e1b9b0a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1385,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..ed1998a 100644
+index 50fd6f0..7e18db8 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-@@ -24,9 +24,26 @@ right = 右
+@@ -24,9 +24,27 @@ right = 右
  hide = 隐藏
  appearance_dark = 深色
  appearance_light = 浅色
@@ -761,13 +749,14 @@ index 50fd6f0..ed1998a 100644
 +appearance_backdrop_drift = 漂移
 +appearance_backdrop_horizon = 地平线
 +appearance_backdrop_ribbons = 丝带
-+appearance_backdrop_spotlight = 散景
-+appearance_backdrop_focus = 聚焦
++appearance_backdrop_spotlight = 聚光灯
 +appearance_backdrop_strength = 背景强度
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -781,7 +770,22 @@ index 50fd6f0..ed1998a 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +996,7 @@ keymap_previous_track = 上一曲
+@@ -96,6 +121,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
+ bootlogo_working = 正在准备画面…
+ bootlogo_changed = 开机画面已更改
+ bootlogo_failed = 无法使用此图片
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = 正在读取…
+@@ -972,6 +1005,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -789,16 +793,16 @@ index 50fd6f0..ed1998a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1386,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..4b79d64 100644
+index 469035d..991e0d5 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-@@ -24,9 +24,26 @@ right = Rechts
+@@ -24,9 +24,27 @@ right = Rechts
  hide = Aus
  appearance_dark = Dunkel
  appearance_light = Hell
@@ -819,13 +823,14 @@ index 469035d..4b79d64 100644
 +appearance_backdrop_drift = Drift
 +appearance_backdrop_horizon = Horizont
 +appearance_backdrop_ribbons = Bänder
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Fokus
++appearance_backdrop_spotlight = Spot
 +appearance_backdrop_strength = Hintergrundstärke
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -839,7 +844,22 @@ index 469035d..4b79d64 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +996,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -96,6 +121,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
+ bootlogo_working = Logo wird vorbereitet...
+ bootlogo_changed = Startlogo geändert
+ bootlogo_failed = Dieses Bild kann nicht verwendet werden
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Wird gelesen...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -847,16 +867,16 @@ index 469035d..4b79d64 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1395,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..64841df 100644
+index 32636ac..d50f288 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-@@ -24,9 +24,26 @@ right = Right
+@@ -24,9 +24,27 @@ right = Right
  hide = Hide
  appearance_dark = Dark
  appearance_light = Light
@@ -877,13 +897,14 @@ index 32636ac..64841df 100644
 +appearance_backdrop_drift = Drift
 +appearance_backdrop_horizon = Horizon
 +appearance_backdrop_ribbons = Ribbons
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Spotlight
 +appearance_backdrop_strength = Backdrop strength
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -897,7 +918,22 @@ index 32636ac..64841df 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +996,7 @@ keymap_previous_track = Previous track
+@@ -96,6 +121,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
+ bootlogo_working = Preparing the logo...
+ bootlogo_changed = Boot logo changed
+ bootlogo_failed = This picture cannot be used
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Reading...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -905,16 +941,16 @@ index 32636ac..64841df 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..32e4988 100644
+index e42f294..a3eee8d 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -24,9 +24,26 @@ right = Derecha
+@@ -24,9 +24,27 @@ right = Derecha
  hide = Ocultar
  appearance_dark = Oscuro
  appearance_light = Claro
@@ -935,13 +971,14 @@ index e42f294..32e4988 100644
 +appearance_backdrop_drift = Deriva
 +appearance_backdrop_horizon = Horizonte
 +appearance_backdrop_ribbons = Cintas
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Enfoque
++appearance_backdrop_spotlight = Foco
 +appearance_backdrop_strength = Intensidad del fondo
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -955,7 +992,22 @@ index e42f294..32e4988 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +996,7 @@ keymap_previous_track = Pista anterior
+@@ -96,6 +121,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
+ bootlogo_working = Preparando el logo...
+ bootlogo_changed = Logo de inicio cambiado
+ bootlogo_failed = Esta imagen no se puede usar
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Leyendo...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -963,16 +1015,16 @@ index e42f294..32e4988 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..41e6428 100644
+index fd06ab6..75f90fd 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -24,9 +24,26 @@ right = Droite
+@@ -24,9 +24,27 @@ right = Droite
  hide = Masquer
  appearance_dark = Sombre
  appearance_light = Clair
@@ -993,13 +1045,14 @@ index fd06ab6..41e6428 100644
 +appearance_backdrop_drift = Dérive
 +appearance_backdrop_horizon = Horizon
 +appearance_backdrop_ribbons = Rubans
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Projecteur
 +appearance_backdrop_strength = Intensité de l'arrière-plan
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -1013,7 +1066,22 @@ index fd06ab6..41e6428 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +996,7 @@ keymap_previous_track = Piste précédente
+@@ -96,6 +121,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
+ bootlogo_working = Préparation du logo...
+ bootlogo_changed = Logo de démarrage modifié
+ bootlogo_failed = Cette image ne peut pas être utilisée
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lecture du dossier...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -1021,16 +1089,16 @@ index fd06ab6..41e6428 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..d1ec4b6 100644
+index 2d79a0a..1db373d 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-@@ -24,9 +24,26 @@ right = Destra
+@@ -24,9 +24,27 @@ right = Destra
  hide = Nascondi
  appearance_dark = Scuro
  appearance_light = Chiaro
@@ -1051,13 +1119,14 @@ index 2d79a0a..d1ec4b6 100644
 +appearance_backdrop_drift = Deriva
 +appearance_backdrop_horizon = Orizzonte
 +appearance_backdrop_ribbons = Nastri
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Faro
 +appearance_backdrop_strength = Intensità dello sfondo
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -1071,7 +1140,22 @@ index 2d79a0a..d1ec4b6 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +996,7 @@ keymap_previous_track = Brano precedente
+@@ -96,6 +121,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
+ bootlogo_working = Preparazione del logo...
+ bootlogo_changed = Logo di avvio cambiato
+ bootlogo_failed = Questa immagine non si può usare
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lettura in corso...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -1079,16 +1163,16 @@ index 2d79a0a..d1ec4b6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..2a815bc 100644
+index b2f5662..3c33983 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-@@ -24,9 +24,26 @@ right = 右
+@@ -24,9 +24,27 @@ right = 右
  hide = 非表示
  appearance_dark = ダーク
  appearance_light = ライト
@@ -1109,13 +1193,14 @@ index b2f5662..2a815bc 100644
 +appearance_backdrop_drift = ドリフト
 +appearance_backdrop_horizon = ホライズン
 +appearance_backdrop_ribbons = リボン
-+appearance_backdrop_spotlight = ボケ
-+appearance_backdrop_focus = フォーカス
++appearance_backdrop_spotlight = スポットライト
 +appearance_backdrop_strength = 背景の強さ
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -1129,7 +1214,22 @@ index b2f5662..2a815bc 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +996,7 @@ keymap_previous_track = 前の曲へ
+@@ -96,6 +121,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
+ bootlogo_working = ロゴを準備中…
+ bootlogo_changed = 起動ロゴを変更しました
+ bootlogo_failed = この画像は使用できません
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = 読み込み中…
+@@ -972,6 +1005,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -1137,16 +1237,16 @@ index b2f5662..2a815bc 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1386,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1395,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..52b2e2d 100644
+index b08b489..7c90e48 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-@@ -24,9 +24,26 @@ right = Rechts
+@@ -24,9 +24,27 @@ right = Rechts
  hide = Verbergen
  appearance_dark = Donker
  appearance_light = Licht
@@ -1167,13 +1267,14 @@ index b08b489..52b2e2d 100644
 +appearance_backdrop_drift = Drift
 +appearance_backdrop_horizon = Horizon
 +appearance_backdrop_ribbons = Linten
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Focus
++appearance_backdrop_spotlight = Spot
 +appearance_backdrop_strength = Achtergrondsterkte
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -1187,7 +1288,22 @@ index b08b489..52b2e2d 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +996,7 @@ keymap_previous_track = Vorige track
+@@ -96,6 +121,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
+ bootlogo_working = Logo voorbereiden...
+ bootlogo_changed = Opstartlogo gewijzigd
+ bootlogo_failed = Deze afbeelding kan niet worden gebruikt
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lezen...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -1195,16 +1311,16 @@ index b08b489..52b2e2d 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..28995b4 100644
+index 9768b6e..6399bf0 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-@@ -24,9 +24,26 @@ right = Prawo
+@@ -24,9 +24,27 @@ right = Prawo
  hide = Ukryj
  appearance_dark = Ciemny
  appearance_light = Jasny
@@ -1225,13 +1341,14 @@ index 9768b6e..28995b4 100644
 +appearance_backdrop_drift = Dryf
 +appearance_backdrop_horizon = Horyzont
 +appearance_backdrop_ribbons = Wstęgi
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Ostrość
++appearance_backdrop_spotlight = Reflektor
 +appearance_backdrop_strength = Intensywność tła
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -1245,7 +1362,22 @@ index 9768b6e..28995b4 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +996,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -96,6 +121,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
+ bootlogo_working = Przygotowywanie logo...
+ bootlogo_changed = Zmieniono logo startowe
+ bootlogo_failed = Tego obrazu nie można użyć
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Odczytywanie...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -1253,16 +1385,16 @@ index 9768b6e..28995b4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..3615b71 100644
+index b7afe1e..3cd45e3 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -24,9 +24,26 @@ right = Direita
+@@ -24,9 +24,27 @@ right = Direita
  hide = Ocultar
  appearance_dark = Escuro
  appearance_light = Claro
@@ -1283,13 +1415,14 @@ index b7afe1e..3615b71 100644
 +appearance_backdrop_drift = Deriva
 +appearance_backdrop_horizon = Horizonte
 +appearance_backdrop_ribbons = Fitas
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Foco
++appearance_backdrop_spotlight = Holofote
 +appearance_backdrop_strength = Intensidade do fundo
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -1303,7 +1436,22 @@ index b7afe1e..3615b71 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +996,7 @@ keymap_previous_track = Faixa anterior
+@@ -96,6 +121,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
+ bootlogo_working = Preparando o logo...
+ bootlogo_changed = Logo de inicialização alterado
+ bootlogo_failed = Esta imagem não pode ser usada
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lendo...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1311,16 +1459,16 @@ index b7afe1e..3615b71 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..8dbd0de 100644
+index d12591e..4770f43 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,22 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,23 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -1337,13 +1485,14 @@ index d12591e..8dbd0de 100644
 +appearance_backdrop_drift = Дрейф
 +appearance_backdrop_horizon = Горизонт
 +appearance_backdrop_ribbons = Ленты
-+appearance_backdrop_spotlight = Боке
-+appearance_backdrop_focus = Фокус
++appearance_backdrop_spotlight = Прожектор
 +appearance_backdrop_strength = Яркость фона
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -29,6 +45,7 @@ right = Справа
+@@ -29,6 +46,7 @@ right = Справа
  hide = Скрыть
  appearance_dark = Тёмная
  appearance_light = Светлая
@@ -1351,7 +1500,7 @@ index d12591e..8dbd0de 100644
  appearance = Внешний вид
  appearance_battery_percentage = Процент заряда
  appearance_statusbar_always = Всегда показывать строку состояния
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -1365,7 +1514,22 @@ index d12591e..8dbd0de 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +996,7 @@ keymap_previous_track = Предыдущий трек
+@@ -96,6 +121,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
+ bootlogo_working = Подготовка логотипа...
+ bootlogo_changed = Логотип загрузки изменён
+ bootlogo_failed = Это изображение нельзя использовать
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Чтение...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1373,16 +1537,16 @@ index d12591e..8dbd0de 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..4eac69f 100644
+index 09c3fb9..ae512e1 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -24,9 +24,26 @@ right = Vpravo
+@@ -24,9 +24,27 @@ right = Vpravo
  hide = Skrýt
  appearance_dark = Tmavý
  appearance_light = Světlý
@@ -1403,13 +1567,14 @@ index 09c3fb9..4eac69f 100644
 +appearance_backdrop_drift = Vznášení
 +appearance_backdrop_horizon = Obzor
 +appearance_backdrop_ribbons = Stuhy
-+appearance_backdrop_spotlight = Bokeh
-+appearance_backdrop_focus = Zaostření
++appearance_backdrop_spotlight = Reflektor
 +appearance_backdrop_strength = Síla pozadí
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +83,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -1423,7 +1588,22 @@ index 09c3fb9..4eac69f 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +996,7 @@ keymap_previous_track = Předchozí skladba
+@@ -96,6 +121,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
+ bootlogo_working = Příprava loga...
+ bootlogo_changed = Logo při spuštění změněno
+ bootlogo_failed = Tento obrázek nelze použít
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Načítání...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1431,7 +1611,7 @@ index 09c3fb9..4eac69f 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1386,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -1548,10 +1728,10 @@ index 6c4c300..e229df7 100755
  	// first playlist can be made.
  	lv_obj_t *new_row = lv_btn_create(list);
 diff --git a/sonix-player/src/gui/settings/appearance.c b/sonix-player/src/gui/settings/appearance.c
-index c38dd38..b9c86c5 100755
+index c38dd38..bfb1a04 100755
 --- a/sonix-player/src/gui/settings/appearance.c
 +++ b/sonix-player/src/gui/settings/appearance.c
-@@ -1,8 +1,11 @@
+@@ -1,12 +1,16 @@
  #include "appearance.h"
  
  #include <stdint.h>
@@ -1563,7 +1743,12 @@ index c38dd38..b9c86c5 100755
  
  #include "src/gui/fonts/fonts.h"
  #include "src/gui/nowplaying/player.h"
-@@ -17,11 +20,23 @@
+ #include "src/gui/settings/bootlogopage.h"
++#include "src/gui/settings/wallpaperpage.h"
+ #include "src/gui/shell/corners.h"
+ #include "src/gui/shell/settingsrow.h"
+ #include "src/gui/shell/switcher.h"
+@@ -17,11 +21,28 @@
  
  lv_obj_t *appearance_screen;
  
@@ -1585,12 +1770,17 @@ index c38dd38..b9c86c5 100755
 +static lv_obj_t *backdrop_strength_card;
 +static lv_obj_t *backdrop_strength_slider;
 +static lv_obj_t *backdrop_strength_value;
++// The wallpaper backdrop: the row that opens the picture list, and the brightness.
++static lv_obj_t *wallpaper_row;
++static lv_obj_t *wallpaper_brightness_card;
++static lv_obj_t *wallpaper_brightness_slider;
++static lv_obj_t *wallpaper_brightness_value;
 +static lv_obj_t *tile_glass_slider;
 +static lv_obj_t *tile_glass_value;
  static lv_obj_t *battery_percent_toggle;
  static lv_obj_t *statusbar_always_toggle;
  static lv_obj_t *rounded_corners_toggle;
-@@ -49,11 +64,109 @@ static void rounded_corners_cb(lv_event_t *e) {
+@@ -49,11 +70,131 @@ static void rounded_corners_cb(lv_event_t *e) {
  	corners_set_enabled(lv_obj_has_state(rounded_corners_toggle, LV_STATE_CHECKED));
  }
  
@@ -1651,8 +1841,17 @@ index c38dd38..b9c86c5 100755
 +
 +// The strength only means something once there is a glow or an aurora to scale.
 +static void refresh_backdrop_options(void) {
++	int style = theme_get_backdrop();
++	bool wallpaper = style == THEME_BACKDROP_WALLPAPER;
 +	if (backdrop_strength_card) {
-+		lv_obj_set_hidden(backdrop_strength_card, theme_get_backdrop() == 0);
++		lv_obj_set_hidden(backdrop_strength_card, style == 0 || wallpaper);
++	}
++	// The picture and its brightness only mean something on the wallpaper.
++	if (wallpaper_row) {
++		lv_obj_set_hidden(wallpaper_row, !wallpaper);
++	}
++	if (wallpaper_brightness_card) {
++		lv_obj_set_hidden(wallpaper_brightness_card, !wallpaper);
 +	}
 +}
 +
@@ -1685,6 +1884,19 @@ index c38dd38..b9c86c5 100755
 +	theme_set_backdrop_strength(step, lv_event_get_code(e) != LV_EVENT_VALUE_CHANGED);
 +}
 +
++// Shown as the share of the picture's own brightness.
++static void refresh_wallpaper_brightness_label(int step) {
++	char text[16];
++	snprintf(text, sizeof(text), "%d%%", (step + 1) * 10);
++	lv_label_set_text(wallpaper_brightness_value, text);
++}
++
++static void wallpaper_brightness_cb(lv_event_t *e) {
++	int step = lv_slider_get_value(wallpaper_brightness_slider);
++	refresh_wallpaper_brightness_label(step);
++	theme_set_wallpaper_brightness(step, lv_event_get_code(e) != LV_EVENT_VALUE_CHANGED);
++}
++
 +// Shown as how transparent the tiles are; 0% is the solid tile they always were.
 +static void refresh_tile_glass_label(int step) {
 +	static const int percent[THEME_TILE_GLASS_STEPS] = {0, 20, 35, 50, 65, 78, 90};
@@ -1700,14 +1912,11 @@ index c38dd38..b9c86c5 100755
  }
  
  static void refresh_text_size_pills(void) {
-@@ -80,51 +193,150 @@ static void text_size_cb(lv_event_t *e) {
+@@ -80,51 +221,144 @@ static void text_size_cb(lv_event_t *e) {
  // Paints the pair: the active choice is the filled accent button, the other a
  // quiet neutral, like libadwaita's suggested-action beside a regular button.
  static void refresh_buttons(void) {
 -	bool dark = theme_is_dark();
--
--	lv_obj_t *on = dark ? btn_dark : btn_light;
--	lv_obj_t *off = dark ? btn_light : btn_dark;
 +	for (int mode = 0; mode < THEME_MODE_COUNT; mode++) {
 +		lv_obj_t *btn = btn_theme[mode];
 +		if (!btn) {
@@ -1722,9 +1931,7 @@ index c38dd38..b9c86c5 100755
 +		}
 +	}
 +}
- 
--	lv_obj_set_style_bg_color(on, theme()->accent, 0);
--	lv_obj_set_style_text_color(lv_obj_get_child(on, 0), lv_color_white(), 0);
++
 +// The hue slider. Its track is the whole colour wheel drawn in the very colours
 +// the accent can take (theme_accent_from_hue), and its knob is filled with the
 +// accent in force, so what the knob shows is what the interface becomes.
@@ -1733,9 +1940,9 @@ index c38dd38..b9c86c5 100755
 +// The track is a picture, drawn once at the size it has: dithered, so that the
 +// colours between two that a 16-bit panel can show are mixed from them in a
 +// fine pattern and read as smooth. Flat strips, or LVGL's own gradient, band.
-+static void *hue_pixels;
++static uint16_t *hue_pixels;
 +static lv_image_dsc_t hue_dsc;
-+static int hue_w, hue_h, hue_bpp;
++static int hue_w, hue_h;
 +
 +static void hue_track_draw_cb(lv_event_t *e) {
 +	lv_obj_t *obj = lv_event_get_current_target(e);
@@ -1743,10 +1950,7 @@ index c38dd38..b9c86c5 100755
 +	if (!layer) {
 +		return;
 +	}
- 
--	lv_obj_set_style_bg_color(off, theme()->surface_pressed, 0);
--	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
--}
++
 +	lv_area_t area;
 +	lv_obj_get_coords(obj, &area);
 +	int w = (int)lv_area_get_width(&area);
@@ -1755,64 +1959,54 @@ index c38dd38..b9c86c5 100755
 +		return;
 +	}
  
--// The active circle wears a ring in the text colour; the rest sit flat.
--static void refresh_accent_buttons(void) {
--	int active_accent = theme_get_accent();
--	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
--		if (!btn_accent[i]) {
--			continue;
-+	int bpp = theme_deep_colour() ? 4 : 2;
-+	if (!hue_pixels || w != hue_w || h != hue_h || bpp != hue_bpp) {
+-	lv_obj_t *on = dark ? btn_dark : btn_light;
+-	lv_obj_t *off = dark ? btn_light : btn_dark;
++	if (!hue_pixels || w != hue_w || h != hue_h) {
 +		free(hue_pixels);
-+		hue_pixels = malloc((size_t)w * (size_t)h * (size_t)bpp);
-+		hue_w = hue_h = hue_bpp = 0;
++		hue_pixels = malloc((size_t)w * (size_t)h * sizeof(uint16_t));
++		hue_w = hue_h = 0;
 +		if (!hue_pixels) {
 +			return; // no track, rather than a crash
- 		}
--		lv_obj_set_style_bg_color(btn_accent[i], theme_accent_preset(i), 0);
--		if (i == active_accent) {
--			lv_obj_set_style_border_width(btn_accent[i], 3, 0);
--			lv_obj_set_style_border_color(btn_accent[i], theme()->text_primary, 0);
--			lv_obj_set_style_border_opa(btn_accent[i], LV_OPA_COVER, 0);
++		}
 +		hue_w = w;
 +		hue_h = h;
-+		hue_bpp = bpp;
-+		if (bpp == 4) {
-+			theme_render_hue_strip32(hue_pixels, w, h);
- 		} else {
--			lv_obj_set_style_border_width(btn_accent[i], 0, 0);
-+			theme_render_hue_strip(hue_pixels, w, h);
- 		}
++		theme_render_hue_strip(hue_pixels, w, h);
 +		hue_dsc.header.magic = LV_IMAGE_HEADER_MAGIC;
-+		hue_dsc.header.cf = bpp == 4 ? LV_COLOR_FORMAT_XRGB8888 : LV_COLOR_FORMAT_RGB565;
++		hue_dsc.header.cf = LV_COLOR_FORMAT_RGB565;
 +		hue_dsc.header.w = (uint32_t)w;
 +		hue_dsc.header.h = (uint32_t)h;
-+		hue_dsc.header.stride = (uint32_t)w * (uint32_t)bpp;
-+		hue_dsc.data_size = (uint32_t)w * (uint32_t)h * (uint32_t)bpp;
++		hue_dsc.header.stride = (uint32_t)w * sizeof(uint16_t);
++		hue_dsc.data_size = (uint32_t)w * (uint32_t)h * sizeof(uint16_t);
 +		hue_dsc.data = (const uint8_t *)hue_pixels;
 +		lv_image_cache_drop(&hue_dsc);
 +	}
-+
+ 
+-	lv_obj_set_style_bg_color(on, theme()->accent, 0);
+-	lv_obj_set_style_text_color(lv_obj_get_child(on, 0), lv_color_white(), 0);
 +	lv_draw_image_dsc_t dsc;
 +	lv_draw_image_dsc_init(&dsc);
 +	dsc.src = &hue_dsc;
 +	dsc.clip_radius = h / 2; // round ends
 +	lv_draw_image(layer, &dsc, &area);
 +}
-+
+ 
+-	lv_obj_set_style_bg_color(off, theme()->surface_pressed, 0);
+-	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
 +// The knob takes the accent's colour; called again after every theme or accent
 +// change, because these pages are built once at startup.
 +static void refresh_accent_slider(void) {
 +	if (!accent_slider) {
 +		return;
- 	}
++	}
 +	lv_obj_set_style_bg_color(accent_slider, theme()->accent, LV_PART_KNOB);
  }
  
--static void accent_pick_cb(lv_event_t *e) {
--	int index = (int)(intptr_t)lv_event_get_user_data(e);
--	theme_set_accent(index);
--	refresh_accent_buttons();
+-// The active circle wears a ring in the text colour; the rest sit flat.
+-static void refresh_accent_buttons(void) {
+-	int active_accent = theme_get_accent();
+-	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
+-		if (!btn_accent[i]) {
+-			continue;
 +// How soon after one repaint the next may start while the knob is moving. A
 +// change repaints the page in front, and a drag can deliver a value per pixel.
 +#define HUE_DRAG_REPAINT_MS 50
@@ -1825,16 +2019,28 @@ index c38dd38..b9c86c5 100755
 +	if (code == LV_EVENT_VALUE_CHANGED) {
 +		if (switcher_back_drag_active()) {
 +			return;
-+		}
+ 		}
+-		lv_obj_set_style_bg_color(btn_accent[i], theme_accent_preset(i), 0);
+-		if (i == active_accent) {
+-			lv_obj_set_style_border_width(btn_accent[i], 3, 0);
+-			lv_obj_set_style_border_color(btn_accent[i], theme()->text_primary, 0);
+-			lv_obj_set_style_border_opa(btn_accent[i], LV_OPA_COVER, 0);
+-		} else {
+-			lv_obj_set_style_border_width(btn_accent[i], 0, 0);
 +		uint32_t now = lv_tick_get();
 +		if (now - last_applied < HUE_DRAG_REPAINT_MS) {
 +			return;
-+		}
+ 		}
 +		last_applied = now;
 +		theme_set_accent_hue(hue, false);
 +		return;
-+	}
-+
+ 	}
+-}
+ 
+-static void accent_pick_cb(lv_event_t *e) {
+-	int index = (int)(intptr_t)lv_event_get_user_data(e);
+-	theme_set_accent(index);
+-	refresh_accent_buttons();
 +	// Let go: the value the knob stopped on is the choice, whether or not the
 +	// last move was one that got repainted.
 +	theme_set_accent_hue(hue, true);
@@ -1885,9 +2091,50 @@ index c38dd38..b9c86c5 100755
  }
  
  // Paints the clock-position pills the same way: accent on the active one.
-@@ -170,19 +382,18 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
+@@ -169,20 +403,59 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
+ 	return btn;
  }
  
++// Every theme remembers its own look, so choosing one can move every control on
++// this page. Called after each repaint; a slider under a finger is left alone,
++// because a repaint during its own drag must not fight it.
++static void sync_slider(lv_obj_t *slider, int value) {
++	if (slider && !lv_obj_has_state(slider, LV_STATE_PRESSED) && lv_slider_get_value(slider) != value) {
++		lv_slider_set_value(slider, value, LV_ANIM_OFF);
++	}
++}
++
++static void sync_controls(void) {
++	if (!tint_toggle || !tint_strength_slider) {
++		return;
++	}
++	sync_slider(accent_slider, theme_get_accent_hue());
++	sync_slider(tint_strength_slider, theme_get_tint_strength());
++	sync_slider(backdrop_strength_slider, theme_get_backdrop_strength());
++	sync_slider(wallpaper_brightness_slider, theme_get_wallpaper_brightness());
++	sync_slider(tile_glass_slider, theme_get_tile_glass());
++	if (!lv_obj_has_state(tint_strength_slider, LV_STATE_PRESSED)) {
++		refresh_tint_strength_label(theme_get_tint_strength());
++	}
++	if (!lv_obj_has_state(backdrop_strength_slider, LV_STATE_PRESSED)) {
++		refresh_backdrop_strength_label(theme_get_backdrop_strength());
++	}
++	if (!lv_obj_has_state(wallpaper_brightness_slider, LV_STATE_PRESSED)) {
++		refresh_wallpaper_brightness_label(theme_get_wallpaper_brightness());
++	}
++	if (!lv_obj_has_state(tile_glass_slider, LV_STATE_PRESSED)) {
++		refresh_tile_glass_label(theme_get_tile_glass());
++	}
++	if (theme_dynamic_tint()) {
++		lv_obj_add_state(tint_toggle, LV_STATE_CHECKED);
++	} else {
++		lv_obj_remove_state(tint_toggle, LV_STATE_CHECKED);
++	}
++	refresh_tint_options();
++	refresh_backdrop_pills();
++	refresh_backdrop_options();
++}
++
  static void pick_cb(lv_event_t *e) {
 -	bool dark = (bool)(uintptr_t)lv_event_get_user_data(e);
 -	theme_set_dark(dark);
@@ -1909,7 +2156,7 @@ index c38dd38..b9c86c5 100755
  
  	lv_obj_t *label = lv_label_create(btn);
  	lv_label_set_text(label, tr(text));
-@@ -221,11 +432,14 @@ void appearance_init(gui_config_t *cfg) {
+@@ -221,11 +494,14 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_pad_all(row, 0, 0);
  	lv_obj_set_style_pad_gap(row, 14, 0);
  	lv_obj_set_scrollable(row, false);
@@ -1927,7 +2174,7 @@ index c38dd38..b9c86c5 100755
  
  	// A second card: where the clock sits in the status bar.
  	lv_obj_t *clock_card = lv_obj_create(container);
-@@ -265,7 +479,7 @@ void appearance_init(gui_config_t *cfg) {
+@@ -265,7 +541,7 @@ void appearance_init(gui_config_t *cfg) {
  	btn_clock[TOPBAR_CLOCK_RIGHT] = make_clock_choice(clock_row, "right", TOPBAR_CLOCK_RIGHT);
  	btn_clock[TOPBAR_CLOCK_HIDDEN] = make_clock_choice(clock_row, "hide", TOPBAR_CLOCK_HIDDEN);
  
@@ -1936,7 +2183,7 @@ index c38dd38..b9c86c5 100755
  	lv_obj_t *accent_card = lv_obj_create(container);
  	lv_obj_set_width(accent_card, lv_pct(100));
  	lv_obj_set_height(accent_card, LV_SIZE_CONTENT);
-@@ -285,19 +499,9 @@ void appearance_init(gui_config_t *cfg) {
+@@ -285,19 +561,9 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_add_style(accent_name, &theme_style_text, 0);
  	lv_obj_set_style_text_font(accent_name, &font_ui_24, 0);
  
@@ -1959,7 +2206,7 @@ index c38dd38..b9c86c5 100755
  
  	// Straight under the accent, because it is what the tint is made from: the
  	// same hue carried across the backgrounds, the cards and the status bar.
-@@ -313,6 +517,57 @@ void appearance_init(gui_config_t *cfg) {
+@@ -313,6 +579,67 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_text_font(tint_note, &font_ui_22, 0);
  	lv_label_set_text(tint_note, tr("appearance_dynamic_tint_note"));
  
@@ -1989,9 +2236,9 @@ index c38dd38..b9c86c5 100755
 +	lv_obj_t *backdrop_pills;
 +	settingsrow_pills(container, "appearance_backdrop", &backdrop_pills);
 +	static const char *const backdrop_names[THEME_BACKDROP_COUNT] = {
-+		"appearance_backdrop_off",	 "appearance_tint_glow",		 "appearance_backdrop_drift",
++		"appearance_backdrop_off", "appearance_tint_glow",		 "appearance_backdrop_drift",
 +		"appearance_backdrop_horizon", "appearance_backdrop_ribbons", "appearance_backdrop_spotlight",
-+		"appearance_backdrop_focus"};
++		"appearance_backdrop_wallpaper"};
 +	for (int i = 0; i < THEME_BACKDROP_COUNT; i++) {
 +		backdrop_pill[i] = settingsrow_pill(backdrop_pills, backdrop_names[i], i, backdrop_cb);
 +	}
@@ -2003,6 +2250,16 @@ index c38dd38..b9c86c5 100755
 +	refresh_backdrop_strength_label(theme_get_backdrop_strength());
 +	lv_obj_add_event_cb(backdrop_strength_slider, backdrop_strength_cb, LV_EVENT_RELEASED, NULL);
 +	lv_obj_add_event_cb(backdrop_strength_slider, backdrop_strength_cb, LV_EVENT_PRESS_LOST, NULL);
++
++	// The wallpaper: which picture, and how bright. Shown only while it is the backdrop.
++	wallpaper_row = settingsrow_add(container, "wallpaper", NULL, switch_screen_cb, wallpaperpage_screen);
++	wallpaper_brightness_card =
++		settingsrow_slider(container, "appearance_wallpaper_brightness", THEME_WALLPAPER_STEPS,
++						   &wallpaper_brightness_value, &wallpaper_brightness_slider, wallpaper_brightness_cb);
++	lv_slider_set_value(wallpaper_brightness_slider, theme_get_wallpaper_brightness(), LV_ANIM_OFF);
++	refresh_wallpaper_brightness_label(theme_get_wallpaper_brightness());
++	lv_obj_add_event_cb(wallpaper_brightness_slider, wallpaper_brightness_cb, LV_EVENT_RELEASED, NULL);
++	lv_obj_add_event_cb(wallpaper_brightness_slider, wallpaper_brightness_cb, LV_EVENT_PRESS_LOST, NULL);
 +	refresh_backdrop_options();
 +
 +	// How see-through the navigation tiles are. Independent of the tint, though
@@ -2017,7 +2274,7 @@ index c38dd38..b9c86c5 100755
  	// The picture shown while the player boots, which follows the theme and
  	// the accent unless one of the user's own is chosen.
  	settingsrow_add(container, "bootlogo", NULL, switch_screen_cb, bootlogopage_screen);
-@@ -354,10 +609,12 @@ void appearance_init(gui_config_t *cfg) {
+@@ -354,10 +681,13 @@ void appearance_init(gui_config_t *cfg) {
  
  	refresh_buttons();
  	refresh_clock_buttons();
@@ -2031,6 +2288,7 @@ index c38dd38..b9c86c5 100755
  	theme_register_refresh(refresh_clock_buttons);
 -	theme_register_refresh(refresh_accent_buttons);
 +	theme_register_refresh(refresh_accent_slider);
++	theme_register_refresh(sync_controls);
  }
 diff --git a/sonix-player/src/gui/settings/musicsettings.c b/sonix-player/src/gui/settings/musicsettings.c
 index 7289816..a551ec2 100755
@@ -2490,156 +2748,260 @@ index 4474f3c..cdfe7e3 100755
  bool musicsettings_fade_enabled(void);
  void musicsettings_set_fade_enabled(bool enabled);
  
+diff --git a/sonix-player/src/gui/settings/wallpaperpage.c b/sonix-player/src/gui/settings/wallpaperpage.c
+new file mode 100644
+index 0000000..1a5ba76
+--- /dev/null
++++ b/sonix-player/src/gui/settings/wallpaperpage.c
+@@ -0,0 +1,221 @@
++#include "wallpaperpage.h"
++
++#include "src/gui/fonts/fonts.h"
++#include "src/gui/shell/icons.h"
++#include "src/gui/shell/settingsrow.h"
++#include "src/gui/shell/switcher.h"
++#include "src/gui/shell/theme.h"
++#include "src/gui/shell/toast.h"
++#include "src/system/core/config.h"
++#include "src/system/core/lang.h"
++#include "src/system/core/utils.h"
++#include "src/system/device/wallpaper.h"
++
++#include <dirent.h>
++#include <limits.h>
++#include <pthread.h>
++#include <stdint.h>
++#include <stdio.h>
++#include <stdlib.h>
++#include <string.h>
++#include <strings.h>
++#include <unistd.h>
++
++lv_obj_t *wallpaperpage_screen;
++
++// The folder on the microSD the pictures are listed from.
++#define FOLDER_NAME "Wallpaper"
++
++// Rows built once at startup and reused; pictures past this many are not
++// listed.
++#define MAX_PICTURES 48
++#define NAME_MAX_LEN 256
++
++// The same green the language page marks its choice with.
++#define CHECK_GREEN lv_color_make(46, 194, 126)
++
++static int logo_w, logo_h; // the screen, which the picture is fitted to
++static const char *card_root;
++
++static lv_obj_t *default_check;
++static lv_obj_t *rows[MAX_PICTURES];
++static lv_obj_t *checks[MAX_PICTURES];
++static char names[MAX_PICTURES][NAME_MAX_LEN];
++static int count;
++static lv_obj_t *empty_label;
++
++// True while a picture is being turned into the wallpaper; other picks wait.
++static bool busy;
++
++typedef struct {
++	char path[PATH_MAX];
++	char name[NAME_MAX_LEN];
++	bool ok;
++} job_t;
++
++static bool is_picture(const char *name) {
++	return name[0] != '.' && (has_extension(name, ".jpg") || has_extension(name, ".jpeg") ||
++							  has_extension(name, ".png"));
++}
++
++static bool folder_path(char *out, size_t size) {
++	return card_root && card_root[0] && (size_t)snprintf(out, size, "%s/%s", card_root, FOLDER_NAME) < size;
++}
++
++static int compare_names(const void *a, const void *b) { return strcasecmp((const char *)a, (const char *)b); }
++
++static void scan(void) {
++	count = 0;
++	char dir[PATH_MAX];
++	DIR *d = folder_path(dir, sizeof(dir)) ? opendir(dir) : NULL;
++	if (!d) {
++		return;
++	}
++	struct dirent *e;
++	while (count < MAX_PICTURES && (e = readdir(d)) != NULL) {
++		if (is_picture(e->d_name) && strlen(e->d_name) < NAME_MAX_LEN) {
++			snprintf(names[count], NAME_MAX_LEN, "%s", e->d_name);
++			count++;
++		}
++	}
++	closedir(d);
++	qsort(names, (size_t)count, NAME_MAX_LEN, compare_names);
++}
++
++static void paint_checks(void) {
++	bool custom = wallpaper_exists();
++	const char *chosen = config_get("ui", "wallpaper_file", "");
++	lv_obj_set_hidden(default_check, custom);
++	for (int i = 0; i < count; i++) {
++		lv_obj_set_hidden(checks[i], !custom || strcmp(names[i], chosen) != 0);
++	}
++}
++
++static void refresh(void) {
++	scan();
++	for (int i = 0; i < MAX_PICTURES; i++) {
++		if (i < count) {
++			lv_label_set_text(settingsrow_name_label(rows[i]), names[i]);
++		}
++		lv_obj_set_hidden(rows[i], i >= count);
++	}
++	lv_obj_set_hidden(empty_label, count > 0);
++	paint_checks();
++}
++
++static void job_done(void *user) {
++	job_t *job = user;
++	busy = false;
++	toast_busy_end();
++	if (job->ok) {
++		config_set("ui", "wallpaper_file", job->name);
++		config_save();
++		theme_wallpaper_changed();
++		toast_success("wallpaper_changed");
++	} else {
++		toast_error("wallpaper_failed");
++	}
++	paint_checks();
++	free(job);
++}
++
++static void *job_main(void *arg) {
++	job_t *job = arg;
++	thread_be_low_priority("wallpaper");
++	job->ok = wallpaper_make(job->path, logo_w, logo_h);
++	// The page stays busy until the answer arrives, so it has to arrive.
++	while (!gui_post(job_done, job)) {
++		usleep(50 * 1000);
++	}
++	return NULL;
++}
++
++static void pick_cb(lv_event_t *e) {
++	int index = (int)(intptr_t)lv_event_get_user_data(e);
++	if (busy || switcher_back_drag_active() || index < 0 || index >= count) {
++		return;
++	}
++
++	job_t *job = calloc(1, sizeof(*job));
++	char dir[PATH_MAX];
++	if (!job || !folder_path(dir, sizeof(dir)) ||
++		(size_t)snprintf(job->path, sizeof(job->path), "%s/%s", dir, names[index]) >= sizeof(job->path)) {
++		free(job);
++		toast_error("wallpaper_failed");
++		return;
++	}
++	snprintf(job->name, sizeof(job->name), "%s", names[index]);
++
++	pthread_t thread;
++	if (pthread_create(&thread, NULL, job_main, job) != 0) {
++		free(job);
++		toast_error("wallpaper_failed");
++		return;
++	}
++	pthread_detach(thread);
++	busy = true;
++	toast_busy("wallpaper_working");
++}
++
++static void default_cb(lv_event_t *e) {
++	(void)e;
++	if (busy || switcher_back_drag_active() || !wallpaper_exists()) {
++		return;
++	}
++	remove(WALLPAPER_FILE);
++	theme_wallpaper_changed();
++	config_set("ui", "wallpaper_file", "");
++	config_save();
++	paint_checks();
++}
++
++static lv_obj_t *add_check(lv_obj_t *row) {
++	lv_obj_t *mark = lv_image_create(row);
++	lv_image_set_src(mark, &icon_check);
++	lv_obj_set_style_image_recolor(mark, CHECK_GREEN, 0);
++	lv_obj_set_style_image_recolor_opa(mark, LV_OPA_COVER, 0);
++	lv_obj_align(mark, LV_ALIGN_RIGHT_MID, 0, 0);
++	lv_obj_set_hidden(mark, true);
++	return mark;
++}
++
++static lv_obj_t *add_note(lv_obj_t *parent, const char *tag) {
++	lv_obj_t *note = lv_label_create(parent);
++	lv_label_set_long_mode(note, LV_LABEL_LONG_WRAP);
++	lv_obj_set_width(note, lv_pct(100));
++	lv_obj_add_style(note, &theme_style_text_dim, 0);
++	lv_obj_set_style_text_font(note, &font_ui_22, 0);
++	lv_label_set_text(note, tr(tag));
++	return note;
++}
++
++static void loaded_cb(lv_event_t *e) {
++	(void)e;
++	refresh();
++}
++
++void wallpaperpage_init(gui_config_t *cfg) {
++	logo_w = cfg->screen_width;
++	logo_h = cfg->screen_height;
++	card_root = cfg->sd_root_path;
++
++	wallpaperpage_screen = lv_obj_create(NULL);
++	lv_obj_add_style(wallpaperpage_screen, &theme_style_screen, 0);
++
++	lv_obj_t *container = settingsrow_page(wallpaperpage_screen, cfg, "wallpaper");
++
++	lv_obj_t *default_row = settingsrow_action(container, "wallpaper_default", default_cb, NULL);
++	default_check = add_check(default_row);
++	add_note(container, "wallpaper_note");
++
++	for (int i = 0; i < MAX_PICTURES; i++) {
++		rows[i] = settingsrow_action(container, "", pick_cb, (void *)(intptr_t)i);
++		checks[i] = add_check(rows[i]);
++		settingsrow_name_lines(rows[i], 1);
++		lv_obj_set_hidden(rows[i], true);
++	}
++	empty_label = add_note(container, "wallpaper_empty");
++
++	lv_obj_add_event_cb(wallpaperpage_screen, loaded_cb, LV_EVENT_SCREEN_LOADED, NULL);
++	switcher_attach_back_gesture(wallpaperpage_screen);
++}
+diff --git a/sonix-player/src/gui/settings/wallpaperpage.h b/sonix-player/src/gui/settings/wallpaperpage.h
+new file mode 100644
+index 0000000..f563168
+--- /dev/null
++++ b/sonix-player/src/gui/settings/wallpaperpage.h
+@@ -0,0 +1,16 @@
++#ifndef WALLPAPERPAGE_H
++#define WALLPAPERPAGE_H
++
++#include "src/gui/shell/gui.h"
++
++#include "lvgl/lvgl.h"
++
++// Settings > Appearance > Wallpaper: the pictures in the Wallpaper folder of the
++// microSD, one of which becomes the picture behind the interface (wallpaper.h),
++// fitted to the screen. The brightness is set on the Appearance page.
++
++extern lv_obj_t *wallpaperpage_screen;
++
++void wallpaperpage_init(gui_config_t *cfg);
++
++#endif /* WALLPAPERPAGE_H */
 diff --git a/sonix-player/src/gui/shell/gridpage.c b/sonix-player/src/gui/shell/gridpage.c
-index 532b984..1a36a5b 100755
+index 532b984..c7f4846 100755
 --- a/sonix-player/src/gui/shell/gridpage.c
 +++ b/sonix-player/src/gui/shell/gridpage.c
-@@ -1,8 +1,12 @@
- #include "gridpage.h"
- 
-+#include <math.h>
-+#include <string.h>
-+
- #include <stdlib.h>
- 
- #include "lvgl/lvgl.h"
-+#include "lvgl/src/misc/cache/instance/lv_image_cache.h"
- 
- #include "src/gui/nowplaying/coverflow.h"
- #include "src/gui/fonts/fonts.h"
-@@ -60,11 +64,140 @@ void gridpage_set_tile(lv_obj_t *grid, int index, const lv_image_dsc_t *icon, co
- 	}
- }
- 
-+// ---- Focus (Appearance > Backdrop > Focus): a round soft light behind each
-+// navigation icon, in the icon's own hue.
-+//
-+// The light is an alpha mask, a smooth falling-off disc a bit wider than the
-+// icon's ring, painted in the colour the theme works out for it
-+// (theme_focus_glow()). It is drawn under the picture and above the tile's own
-+// glass, and it never reaches the caption. The colour of an icon is the average
-+// of its saturated pixels, found once per picture and remembered.
-+#define FOCUS_MAX_PX 256
-+static uint8_t focus_mask[FOCUS_MAX_PX * FOCUS_MAX_PX];
-+static lv_image_dsc_t focus_dsc;
-+static int focus_px;
-+
-+static void focus_build_mask(int px) {
-+	// The mask spans 1.5 ring radii each way from its middle, so a ring radius is px / 3.
-+	float ring = (float)px / 3.0f;
-+	for (int y = 0; y < px; y++) {
-+		for (int x = 0; x < px; x++) {
-+			float dx = ((float)x + 0.5f - (float)px * 0.5f) / ring, dy = ((float)y + 0.5f - (float)px * 0.5f) / ring;
-+			float rho = sqrtf(dx * dx + dy * dy);
-+			float a = expf(-(rho / 1.15f) * (rho / 1.15f) * 1.7f);
-+			// Fade to nothing before the edge of the mask, so it has none.
-+			float t = (rho - 1.2f) / 0.3f;
-+			t = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
-+			a *= 1.0f - t * t * (3.0f - 2.0f * t);
-+			focus_mask[y * px + x] = (uint8_t)(a * 255.0f + 0.5f);
-+		}
-+	}
-+	focus_dsc.header.magic = LV_IMAGE_HEADER_MAGIC;
-+	focus_dsc.header.cf = LV_COLOR_FORMAT_A8;
-+	focus_dsc.header.w = (uint32_t)px;
-+	focus_dsc.header.h = (uint32_t)px;
-+	focus_dsc.header.stride = (uint32_t)px;
-+	focus_dsc.data_size = (uint32_t)(px * px);
-+	focus_dsc.data = focus_mask;
-+	focus_px = px;
-+	lv_image_cache_drop(&focus_dsc);
-+}
-+
-+#define FOCUS_COLOURS 32
-+static struct {
-+	const void *src;
-+	lv_color_t colour;
-+	bool ok;
-+} focus_known[FOCUS_COLOURS];
-+static int focus_known_n;
-+
-+// The colour of an icon: the average of its pixels that are opaque, weighted
-+// towards the saturated ones, so that a ring on a clear ground gives the ring's
-+// colour. False for a picture that is not 32-bit colour.
-+static bool focus_icon_colour(const lv_image_dsc_t *img, lv_color_t *out) {
-+	for (int i = 0; i < focus_known_n; i++) {
-+		if (focus_known[i].src == img) {
-+			*out = focus_known[i].colour;
-+			return focus_known[i].ok;
-+		}
-+	}
-+	bool ok = false;
-+	lv_color_t colour = lv_color_black();
-+	if (img->header.cf == LV_COLOR_FORMAT_ARGB8888 && img->data && img->header.w && img->header.h) {
-+		uint32_t w = img->header.w, h = img->header.h, stride = img->header.stride ? img->header.stride : w * 4;
-+		float sr = 0, sg = 0, sb = 0, sw = 0;
-+		for (uint32_t y = 0; y < h; y++) {
-+			const uint8_t *px = img->data + (size_t)y * stride;
-+			for (uint32_t x = 0; x < w; x++, px += 4) {
-+				if (px[3] < 180) {
-+					continue;
-+				}
-+				float b = px[0], g = px[1], r = px[2];
-+				float mx = r > g ? (r > b ? r : b) : (g > b ? g : b), mn = r < g ? (r < b ? r : b) : (g < b ? g : b);
-+				float wt = (mx - mn) + 8.0f;
-+				sr += r * wt;
-+				sg += g * wt;
-+				sb += b * wt;
-+				sw += wt;
-+			}
-+		}
-+		if (sw > 0.0f) {
-+			colour = lv_color_make((uint8_t)(sr / sw), (uint8_t)(sg / sw), (uint8_t)(sb / sw));
-+			ok = true;
-+		}
-+	}
-+	if (focus_known_n < FOCUS_COLOURS) {
-+		focus_known[focus_known_n].src = img;
-+		focus_known[focus_known_n].colour = colour;
-+		focus_known[focus_known_n].ok = ok;
-+		focus_known_n++;
-+	}
-+	*out = colour;
-+	return ok;
-+}
-+
-+static void tile_focus_cb(lv_event_t *e) {
-+	lv_layer_t *layer = lv_event_get_layer(e);
-+	if (!layer) {
-+		return;
-+	}
-+	lv_obj_t *tile = lv_event_get_current_target(e);
-+	lv_obj_t *icon = lv_obj_get_child(tile, TILE_ICON_CHILD);
-+	if (!icon || lv_obj_get_style_opa(icon, 0) < LV_OPA_COVER) {
-+		return; // a tile that is dimmed, because what it opens is not there, gets no light
-+	}
-+	const void *src = lv_image_get_src(icon);
-+	lv_color_t base, glow;
-+	lv_opa_t opa;
-+	if (!src || lv_image_src_get_type(src) != LV_IMAGE_SRC_VARIABLE || !focus_icon_colour(src, &base) ||
-+		!theme_focus_glow(base, &glow, &opa)) {
-+		return;
-+	}
-+
-+	lv_area_t a;
-+	lv_obj_get_coords(icon, &a);
-+	int px = (int)((float)lv_area_get_width(&a) * 1.4625f);
-+	px = px < 24 ? 24 : (px > FOCUS_MAX_PX ? FOCUS_MAX_PX : px);
-+	if (px != focus_px) {
-+		focus_build_mask(px);
-+	}
-+	int cx = (a.x1 + a.x2) / 2, cy = (a.y1 + a.y2) / 2;
-+	lv_area_t box = {cx - px / 2, cy - px / 2, cx - px / 2 + px - 1, cy - px / 2 + px - 1};
-+
-+	lv_draw_image_dsc_t dsc;
-+	lv_draw_image_dsc_init(&dsc);
-+	dsc.src = &focus_dsc;
-+	dsc.recolor = glow;
-+	dsc.recolor_opa = LV_OPA_COVER;
-+	dsc.opa = opa;
-+	lv_draw_image(layer, &dsc, &box);
-+}
-+
+@@ -63,8 +63,8 @@ void gridpage_set_tile(lv_obj_t *grid, int index, const lv_image_dsc_t *icon, co
  static void add_tile(lv_obj_t *grid, const grid_entry_t *entry, int width, int height) {
  	lv_obj_t *tile = lv_btn_create(grid);
  	lv_obj_set_size(tile, width, height);
@@ -2650,16 +3012,8 @@ index 532b984..1a36a5b 100755
  	lv_obj_set_style_radius(tile, TILE_RADIUS, 0);
  	lv_obj_set_style_shadow_width(tile, 0, 0);
  	lv_obj_set_style_pad_all(tile, 8, 0);
-@@ -82,6 +215,7 @@ static void add_tile(lv_obj_t *grid, const grid_entry_t *entry, int width, int h
- 	// is not run through the theme's recolour.
- 	lv_obj_t *icon = lv_image_create(tile);
- 	lv_image_set_src(icon, entry->icon);
-+	lv_obj_add_event_cb(tile, tile_focus_cb, LV_EVENT_DRAW_MAIN_END, NULL);
- 
- 	// The caption wraps rather than running out of the tile: a translated label
- 	// such as "Album-Interpreten" does not fit on one line. Centred, because a
 diff --git a/sonix-player/src/gui/shell/gui.c b/sonix-player/src/gui/shell/gui.c
-index 644fae2..6d8e283 100644
+index 644fae2..9e8de34 100644
 --- a/sonix-player/src/gui/shell/gui.c
 +++ b/sonix-player/src/gui/shell/gui.c
 @@ -9,6 +9,7 @@
@@ -2670,7 +3024,23 @@ index 644fae2..6d8e283 100644
  #include "src/gui/nowplaying/coverflow.h"
  #include "src/gui/settings/ccsettings.h"
  #include "src/gui/nowplaying/chapters.h"
-@@ -869,4 +870,13 @@ void gui_init(gui_config_t *cfg) {
+@@ -21,6 +22,7 @@
+ #include "src/gui/shell/confirm.h"
+ #include "src/gui/shell/corners.h"
+ #include "src/gui/settings/bootlogopage.h"
++#include "src/gui/settings/wallpaperpage.h"
+ #include "src/gui/settings/kblayoutpage.h"
+ #include "src/gui/settings/screensaver.h"
+ #include "src/gui/library/audiobookextras.h"
+@@ -712,6 +714,7 @@ void gui_init(gui_config_t *cfg) {
+ 	// after devoptions: the system entry opens the page that can unlock it
+ 	systempage_init(cfg);
+ 	bootlogopage_init(cfg); // before appearance: its row carries the screen
++	wallpaperpage_init(cfg); // likewise
+ 	appearance_init(cfg);
+ 	language_init(cfg);
+ 	libraryscan_init(cfg);
+@@ -869,4 +872,13 @@ void gui_init(gui_config_t *cfg) {
  	}
  
  	switch_screen(main_menu_screen);
@@ -79983,14 +80353,14 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..bf5aab3 100755
+index 14d244e..c0dec38 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
-@@ -1,8 +1,12 @@
+@@ -1,10 +1,15 @@
  #include "theme.h"
  
  #include "src/system/device/bootlogo.h"
-+#include "src/system/device/power.h"
++#include "src/system/device/wallpaper.h"
  #include "src/system/core/config.h"
  
 +#include "lvgl/src/misc/cache/instance/lv_image_cache.h"
@@ -79998,8 +80368,11 @@ index 14d244e..bf5aab3 100755
 +#include <math.h>
  #include <stdio.h>
  #include <stdlib.h>
++#include <string.h>
  
-@@ -17,20 +21,26 @@ lv_style_t theme_style_switch;		   // switch track, off state
+ lv_style_t theme_style_screen;
+ lv_style_t theme_style_panel;
+@@ -17,20 +22,26 @@ lv_style_t theme_style_switch;		   // switch track, off state
  lv_style_t theme_style_switch_checked; // switch indicator, on state
  lv_style_t theme_style_accent_bg;	   // anything that must follow the accent
  lv_style_t theme_style_slider_track;   // a slider's unfilled part
@@ -80033,13 +80406,17 @@ index 14d244e..bf5aab3 100755
  };
  
  // Adwaita light: window #fafafa, cards white, pressed = black at 8%%, text
-@@ -48,18 +58,76 @@ static theme_palette_t palette_light = {
+@@ -48,18 +59,86 @@ static theme_palette_t palette_light = {
  	.text_secondary = LV_COLOR_MAKE(115, 115, 115),
  	.accent = LV_COLOR_MAKE(53, 132, 228),
  	.dark = false,
 +	.rim = 0, // white cards: a white rim would not show
-+};
-+
+ };
+ 
+-// Whether the dark preset is the chosen one, kept apart from `active` because
+-// with the dynamic tint on `active` points at a derived copy rather than at
+-// either preset.
+-static bool dark_selected = true;
 +// Balance: between the two. The window is a mid grey, a little under the light
 +// theme's, the cards a step lighter than it (as in the light theme) and the
 +// status bar lighter again; text is black. About 12:1 for the text on a card and
@@ -80056,12 +80433,8 @@ index 14d244e..bf5aab3 100755
 +	.accent = LV_COLOR_MAKE(53, 132, 228),
 +	.dark = false,
 +	.rim = 110,
- };
- 
--// Whether the dark preset is the chosen one, kept apart from `active` because
--// with the dynamic tint on `active` points at a derived copy rather than at
--// either preset.
--static bool dark_selected = true;
++};
++
 +// Which preset is the chosen one, kept apart from `active` because with the
 +// dynamic tint on `active` points at a derived copy rather than at any preset.
 +static int theme_mode = THEME_MODE_DARK;
@@ -80094,12 +80467,22 @@ index 14d244e..bf5aab3 100755
 +static int tint_scheme;
 +#define BACKDROP_GLOW 1
 +#define BACKDROP_AURORA_FIRST 2
-+#define BACKDROP_FOCUS 6
 +#define BACKDROP_STRENGTH_STEPS 5
 +#define BACKDROP_DEFAULT_STRENGTH 2
 +static const float BACKDROP_STRENGTH_SCALE[BACKDROP_STRENGTH_STEPS] = {0.5f, 0.75f, 1.0f, 1.3f, 1.6f};
 +static int backdrop;
 +static int backdrop_strength = BACKDROP_DEFAULT_STRENGTH;
++
++// The wallpaper, the last backdrop: the user's own picture (wallpaper.h), shown
++// at a brightness of 10-100 per cent. The picture is the same on every theme;
++// the brightness is part of each theme's remembered look.
++#define BACKDROP_WALLPAPER THEME_BACKDROP_WALLPAPER
++#define WALLPAPER_BRIGHTNESS_DEFAULT 4 // step 4 = 50 per cent
++static int wallpaper_brightness = WALLPAPER_BRIGHTNESS_DEFAULT;
++// The picture as RGB888, kept only while the wallpaper is the backdrop so that
++// the brightness can be redone without decoding the file again.
++static uint8_t *wallpaper_rgb;
++static int wallpaper_w, wallpaper_h;
 +static bool hue_dragging; // the accent slider is moving: see apply_backdrop()
 +
 +// The cards and the navigation tiles can be glass: the card colour at a
@@ -80114,7 +80497,7 @@ index 14d244e..bf5aab3 100755
  // The tinted copy of whichever preset is chosen. Rebuilt on every theme,
  // accent or tint change; `active` points here while the tint is on.
  static theme_palette_t tinted;
-@@ -76,8 +144,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+@@ -76,8 +155,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
  	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
  	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
  };
@@ -80250,7 +80633,7 @@ index 14d244e..bf5aab3 100755
  lv_color_t theme_accent_preset(int index) {
  	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
-@@ -146,18 +341,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
+@@ -146,18 +352,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
  
  // Points `active` at the chosen preset, or at a tinted copy of it.
  static void rebuild_active(void) {
@@ -80280,7 +80663,7 @@ index 14d244e..bf5aab3 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +368,758 @@ static void rebuild_active(void) {
+@@ -166,15 +379,503 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -80293,13 +80676,7 @@ index 14d244e..bf5aab3 100755
 +// back into a smooth ramp. The strip is GLOW_TILE_W wide, a whole number of
 +// the pattern's 8 pixels, and is repeated across the page by the style.
 +#define GLOW_TILE_W 64
-+// Whether the panel is being driven at 32 bits (XRGB8888, see display_is_deep_colour
-+// in main.c) or at 16. At 32 the pictures made here are made at full depth, one
-+// byte a channel, with no dithering: 256 levels are as many as there are to
-+// show. At 16 they are RGB565 and dithered, as before.
-+static bool deep_colour;
-+static void *glow_pixels;
-+static int glow_bpp;
++static uint16_t *glow_pixels;
 +static lv_image_dsc_t glow_dsc;
 +static int glow_h;
 +
@@ -80330,18 +80707,6 @@ index 14d244e..bf5aab3 100755
 +	return (uint16_t)((r5 << 11) | (g6 << 5) | b5);
 +}
 +
-+// One pixel of 32-bit colour from channels in 8.8 fixed point, rounded to the
-+// nearest of 256 levels.
-+static uint32_t xrgb8(uint32_t r, uint32_t g, uint32_t b) {
-+	r = (r + 128u) >> 8;
-+	g = (g + 128u) >> 8;
-+	b = (b + 128u) >> 8;
-+	r = r > 255u ? 255u : r;
-+	g = g > 255u ? 255u : g;
-+	b = b > 255u ? 255u : b;
-+	return 0xFF000000u | (r << 16) | (g << 8) | b;
-+}
-+
 +void theme_render_hue_strip(uint16_t *out, int width, int height) {
 +	if (!out || width < 2 || height < 1) {
 +		return;
@@ -80360,61 +80725,56 @@ index 14d244e..bf5aab3 100755
 +	}
 +}
 +
-+void theme_render_hue_strip32(uint32_t *out, int width, int height) {
-+	if (!out || width < 2 || height < 1) {
-+		return;
-+	}
-+	for (int x = 0; x < width; x++) {
-+		float r, g, b;
-+		accent_floats(359.0f * (float)x / (float)(width - 1), &r, &g, &b);
-+		uint32_t px = xrgb8((uint32_t)(r * 65280.0f + 0.5f), (uint32_t)(g * 65280.0f + 0.5f),
-+							(uint32_t)(b * 65280.0f + 0.5f));
-+		for (int y = 0; y < height; y++) {
-+			out[(size_t)y * (size_t)width + (size_t)x] = px;
-+		}
-+	}
-+}
-+
-+bool theme_deep_colour(void) { return deep_colour; }
-+
 +// ---- Aurora backdrops
 +//
-+// A page-sized picture, drawn from the theme: its colours are the accent, the
-+// accent turned round the colour wheel (the same turn as the tint scheme's, 40
-+// degrees when that is "match") and the accent turned the other way, laid over
-+// the page colour. Four styles, all soft and abstract on purpose, so that they
-+// colour the page without ever competing with the text on it:
++// A page-sized picture of soft overlapping blobs of colour, drawn from the
++// theme: the blobs are the accent, the accent turned round the colour wheel (the
++// same turn as the tint scheme's, 40 degrees when that is "match") and the
++// accent turned the other way, laid over the page colour.
 +//
-+//   Drift     brush waves twisted into slow swirls round three whirlpools, in the
-+//             manner of a swirling night sky
-+//   Horizon   a synthwave evening: a banded sun above a light horizon, a faint
-+//             perspective weave below it, hazy palms at the sides
-+//   Ribbons   a languid bundle of silk strands running from the top right to the
-+//             bottom left, thickening, thinning and parting, the other two
-+//             corners left plain
-+//   Bokeh     soft discs of light thrown outwards from the middle of the page,
-+//             growing as they go
-+//
-+// Contrast is worked out, not hoped for. Text has to stay readable wherever the
-+// picture lands, so each colour is first brought to a brightness that keeps the
++// Contrast is worked out, not hoped for. Text has to stay readable wherever a
++// blob lands, so each colour is first brought to a brightness that keeps the
 +// primary text at 7:1 and the secondary text at 4.5:1 against it, and every
-+// point of the picture is checked again once everything is mixed, and pulled
-+// back towards the page colour if it fell outside. Colour then comes from hue
-+// and saturation, not from brightness: on the dark theme the colours are deep
-+// and rich, on balance and light they are pale and bright.
++// point of the picture is checked again once the blobs are mixed, and pulled back
++// towards the page colour if it fell outside. Colour then comes from hue and
++// saturation, not from brightness: on the dark theme the blobs are deep, rich
++// colours, on balance and light they are pale and bright.
 +//
 +// Brightness is estimated as 0.2126 r^2 + 0.7152 g^2 + 0.0722 b^2 on 0-1
 +// channels (sRGB with a gamma of 2 in place of the exact curve), a hair off the
 +// WCAG figure, so the ratios above carry a margin.
-+#define AURORA_STYLES 4
-+
 +typedef struct {
-+	float col[3][3];  // the three colours, at the brightness that suits the theme
-+	float viv[3][3];  // the same hues a little brighter, for highlights
-+	float base[3];	  // the page colour
-+	bool dark;
-+	float amt;		  // how much colour reaches the page: 0.8 is the normal step
-+} aurora_ctx_t;
++	float cx, cy;	 // centre, in page widths from the top left (the page is 1.5 high)
++	float rx, ry;	 // radii along and across the blob's own axis, in page widths
++	float angle;	 // turn of that axis, degrees
++	uint8_t colour;	 // 0 accent, 1 turned one way, 2 turned the other
++	float strength;	 // 0..1, how much of its colour it can bring
++} aurora_blob_t;
++
++#define AURORA_MAX_BLOBS 4
++#define AURORA_STYLES 4
++static const aurora_blob_t AURORA_BLOBS[AURORA_STYLES][AURORA_MAX_BLOBS] = {
++	// Drift: broad pools of colour in opposite corners, with a smaller one between.
++	{{0.10f, 0.18f, 0.95f, 0.95f, 0, 0, 1.00f},
++	 {0.95f, 1.30f, 1.00f, 0.85f, 0, 1, 0.90f},
++	 {0.05f, 0.85f, 0.55f, 0.55f, 0, 2, 0.55f},
++	 {0.85f, 0.45f, 0.45f, 0.45f, 0, 1, 0.35f}},
++	// Horizon: light coming up from the foot of the page, a cooler wash at the top.
++	{{0.50f, 1.62f, 1.25f, 0.75f, 0, 0, 1.00f},
++	 {0.50f, 1.62f, 0.80f, 0.50f, 0, 1, 0.60f},
++	 {0.50f, -0.10f, 1.00f, 0.35f, 0, 1, 0.70f},
++	 {0.50f, 0.90f, 1.10f, 0.12f, 0, 2, 0.25f}},
++	// Ribbons: long soft bands lying across the page on a slant.
++	{{0.35f, 0.45f, 1.15f, 0.16f, -28, 0, 1.00f},
++	 {0.70f, 0.85f, 1.10f, 0.14f, -28, 1, 0.90f},
++	 {0.40f, 1.20f, 1.00f, 0.12f, -28, 2, 0.70f},
++	 {0.80f, 0.12f, 0.60f, 0.10f, -28, 1, 0.50f}},
++	// Spotlight: one big pool in the middle of the page, a second at its foot.
++	{{0.50f, 0.55f, 0.90f, 0.90f, 0, 0, 1.00f},
++	 {0.50f, 1.50f, 1.20f, 0.45f, 0, 1, 0.50f},
++	 {0.00f, 0.00f, 0.60f, 0.60f, 0, 2, 0.40f},
++	 {0.00f, 0.00f, 0.00f, 0.00f, 0, 0, 0.00f}},
++};
 +
 +static float lum2(float r, float g, float b) { return 0.2126f * r * r + 0.7152f * g * g + 0.0722f * b * b; }
 +static float lum2c(lv_color_t c) { return lum2((float)c.red / 255.0f, (float)c.green / 255.0f, (float)c.blue / 255.0f); }
@@ -80448,239 +80808,10 @@ index 14d244e..bf5aab3 100755
 +
 +static float smooth_floor(float v) { return v < 0.0f ? 0.0f : v; }
 +
-+static float sstep(float e0, float e1, float x) {
-+	float t = (x - e0) / (e1 - e0);
-+	t = t < 0.0f ? 0.0f : (t > 1.0f ? 1.0f : t);
-+	return t * t * (3.0f - 2.0f * t);
-+}
-+
-+// Lays colour `c` over the pixel `p` with opacity `a`.
-+static void mixin(float *p, float a, const float *c) {
-+	if (a <= 0.0f) {
-+		return;
-+	}
-+	if (a > 1.0f) {
-+		a = 1.0f;
-+	}
-+	p[0] += (c[0] - p[0]) * a;
-+	p[1] += (c[1] - p[1]) * a;
-+	p[2] += (c[2] - p[2]) * a;
-+}
-+
-+static void mixin2(float *p, float a, const float *c0, const float *c1, float m) {
-+	float c[3] = {c0[0] * (1.0f - m) + c1[0] * m, c0[1] * (1.0f - m) + c1[1] * m, c0[2] * (1.0f - m) + c1[2] * m};
-+	mixin(p, a, c);
-+}
-+
-+// Drift: lay waves of brush strokes across the page, after twisting the page
-+// itself round three centres; the waves come out as swirls.
-+static void field_drift(float u, float v, const aurora_ctx_t *c, float *p) {
-+	static const float CX[3] = {0.58f, 0.10f, 0.95f}, CY[3] = {0.50f, 1.05f, 1.20f};
-+	static const float RR[3] = {0.55f, 0.40f, 0.38f}, TW[3] = {4.2f, -3.6f, 3.4f};
-+	float amt = c->amt * 0.8f;
-+	float x = u, y = v, mask = 0.0f;
-+	for (int i = 0; i < 3; i++) {
-+		float dx = u - CX[i], dy = v - CY[i];
-+		float m = expf(-(dx * dx + dy * dy) / (RR[i] * RR[i] * 1.5f));
-+		mask = m > mask ? m : mask;
-+		dx = x - CX[i];
-+		dy = y - CY[i];
-+		float k = TW[i] * expf(-(dx * dx + dy * dy) / (RR[i] * RR[i]));
-+		float ca = cosf(k), sa = sinf(k);
-+		x = CX[i] + dx * ca - dy * sa;
-+		y = CY[i] + dx * sa + dy * ca;
-+	}
-+	float wave = 0.5f + 0.5f * sinf(13.0f * y + 2.6f * sinf(5.0f * x));
-+	float brush = 0.5f + 0.5f * sinf(46.0f * y + 5.0f * sinf(9.0f * x + 3.0f * y));
-+	float t = (v - (0.62f + 0.16f * sinf(3.1f * u + 0.4f))) / 0.24f;
-+	float env = 0.22f + 0.78f * mask + 0.30f * expf(-t * t);
-+	env = env > 1.0f ? 1.0f : env;
-+	float a = env * (0.08f + 0.58f * wave) * (0.78f + 0.22f * brush) * amt;
-+	float m = 0.5f + 0.5f * sinf(3.0f * x + 1.7f * y);
-+	float col[3];
-+	for (int k = 0; k < 3; k++) {
-+		col[k] = c->col[0][k] * (1.0f - m) + c->col[1][k] * m;
-+		col[k] = col[k] * (1.0f - brush * 0.45f) + c->col[2][k] * brush * 0.45f;
-+	}
-+	mixin(p, a, col);
-+}
-+
-+// The palms' strokes, worked out once: x, y and 1/radius^2 of each soft point.
-+#define PALM_POINTS 220
-+static float palm_x[PALM_POINTS], palm_y[PALM_POINTS], palm_ir2[PALM_POINTS];
-+static int palm_n;
-+
-+static void build_palms(void) {
-+	static const float FR[7][3] = {{-172, 0.26f, 0.17f}, {-140, 0.27f, 0.12f}, {-112, 0.21f, 0.05f}, {-68, 0.21f, 0.05f},
-+								   {-40, 0.27f, 0.12f},	 {-8, 0.26f, 0.17f},  {-90, 0.14f, -0.04f}};
-+	static const float PX[2] = {0.10f, 0.90f}, PL[2] = {0.09f, -0.09f}, PH[2] = {0.50f, 0.45f};
-+	palm_n = 0;
-+	for (int k = 0; k < 2; k++) {
-+		for (int i = 0; i <= 24; i++) {
-+			float t = (float)i / 24.0f, rad = 0.040f * (1.0f - 0.45f * t);
-+			palm_x[palm_n] = PX[k] + PL[k] * t * t;
-+			palm_y[palm_n] = 0.80f - PH[k] * t;
-+			palm_ir2[palm_n++] = 1.0f / (rad * rad);
-+		}
-+		float cx = palm_x[palm_n - 1], cy = palm_y[palm_n - 1];
-+		for (int f = 0; f < 7; f++) {
-+			float ang = FR[f][0] * 0.01745329f;
-+			for (int i = 1; i <= 12; i++) {
-+				float t = (float)i / 12.0f, rad = 0.034f * (1.0f - 0.6f * t);
-+				palm_x[palm_n] = cx + cosf(ang) * FR[f][1] * t;
-+				palm_y[palm_n] = cy + sinf(ang) * FR[f][1] * t + FR[f][2] * t * t;
-+				palm_ir2[palm_n++] = 1.0f / (rad * rad);
-+			}
-+		}
-+	}
-+}
-+
-+// Horizon at the middle of the page, a banded sun above it between the top two
-+// icons, a weave of perspective lines below, a palm at each side. Everything is
-+// a soft glow or haze; nothing has an edge.
-+static void field_horizon(float u, float v, const aurora_ctx_t *c, float *p) {
-+	float amt = c->amt;
-+	const float vh = 0.75f, cx = 0.5f, cy = 0.545f, R = 0.235f;
-+	float t;
-+	if (v < vh) {
-+		t = (v - vh) / 0.32f;
-+		mixin(p, expf(-t * t) * 0.30f * amt, c->col[1]);
-+	}
-+	float r = sqrtf((u - cx) * (u - cx) + (v - cy) * (v - cy));
-+	float s = (v - cy) / R;
-+	s = s < 0.0f ? 0.0f : (s > 1.0f ? 1.0f : s);
-+	float bands = s > 0.1f ? 0.62f + 0.38f * cosf(6.2831853f * (powf(s, 0.75f) * 6.0f)) : 1.0f;
-+	float core = v < vh + 0.002f ? sstep(R * 1.06f, R * 0.55f, r) : 0.0f;
-+	float tc = (v - (cy - R)) / (2.0f * R);
-+	tc = tc < 0.0f ? 0.0f : (tc > 1.0f ? 1.0f : tc);
-+	t = (r > R ? r - R : 0.0f) / 0.26f;
-+	mixin(p, expf(-t * t) * 0.42f * amt, c->col[2]);
-+	mixin2(p, core * bands * 0.70f * amt, c->viv[2], c->viv[1], tc);
-+	t = (v - vh) / 0.016f;
-+	mixin(p, expf(-t * t) * 0.66f * amt, c->viv[2]);
-+	t = (v - vh) / 0.07f;
-+	mixin(p, expf(-t * t) * 0.26f * amt, c->col[2]);
-+
-+	float d = v - vh;
-+	if (d > 0.0f) {
-+		mixin(p, 0.14f * expf(-d / 0.42f) * amt, c->col[0]);
-+		float zc = 1.0f / (d + 0.03f), sh = zc * 1.5f;
-+		float fh = fabsf(sh - roundf(sh)), lh = expf(-(fh / 0.20f) * (fh / 0.20f));
-+		float sr = (u - 0.5f) / (d + 0.03f) * 1.25f;
-+		float fr = fabsf(sr - roundf(sr)), lr = expf(-(fr / 0.17f) * (fr / 0.17f));
-+		float fade = sstep(0.0f, 0.07f, d) * expf(-d / 0.55f);
-+		mixin(p, (lh > lr ? lh : lr) * fade * 0.36f * amt, c->viv[1]);
-+	}
-+
-+	if (palm_n == 0) {
-+		build_palms();
-+	}
-+	float pa = 0.0f;
-+	for (int i = 0; i < palm_n; i++) {
-+		float dx = u - palm_x[i], dy = v - palm_y[i];
-+		float q = 1.0f - (dx * dx + dy * dy) * palm_ir2[i];
-+		if (q > pa) {
-+			pa = q;
-+		}
-+	}
-+	if (pa > 0.0f) {
-+		float sil[3];
-+		for (int k = 0; k < 3; k++) {
-+			sil[k] = c->dark ? c->base[k] * 0.55f : c->base[k] * 0.72f + c->col[0][k] * 0.10f;
-+		}
-+		mixin(p, pa * pa * 0.38f, sil);
-+	}
-+}
-+
-+// Ribbons: strands laid along the line from the top right corner to the bottom
-+// left one. Each wanders in a slow S, swells and pinches to a thread, and the
-+// strands part and close up again, so gaps open between them.
-+static void field_ribbons(float u, float v, const aurora_ctx_t *c, float *p) {
-+	static const float OFF[4] = {-0.20f, 0.0f, 0.20f, 0.34f}, PH[4] = {0.0f, 0.9f, 1.9f, 2.9f};
-+	static const float W0[4] = {0.30f, 0.34f, 0.28f, 0.18f}, ST[4] = {0.9f, 1.0f, 0.85f, 0.6f};
-+	static const int CI[4] = {0, 1, 2, 1};
-+	float amt = c->amt;
-+	const float L = 1.8027756f, ax = -0.5547002f, ay = 0.8320503f;
-+	float px = u - 1.0f, py = v;
-+	float s = (px * ax + py * ay) / L;
-+	float q = px * ay + py * -ax;
-+	float tq = q / 0.72f;
-+	float env = expf(-tq * tq) * sstep(-0.12f, 0.16f, s) * sstep(1.12f, 0.84f, s);
-+	if (env < 0.003f) {
-+		return;
-+	}
-+	float spread = 0.65f + 0.45f * sinf(6.2831853f * 0.62f * s + 0.5f);
-+	for (int k = 0; k < 4; k++) {
-+		float qc = OFF[k] * spread + 0.20f * sinf(6.2831853f * 0.95f * s + PH[k]) +
-+				   0.05f * sinf(6.2831853f * 1.9f * s + PH[k] * 1.7f);
-+		float pinch = 0.5f + 0.5f * sinf(6.2831853f * 0.85f * s + PH[k] * 1.3f + (float)k);
-+		pinch = pinch * sqrtf(pinch);
-+		float w = W0[k] * (0.16f + 0.84f * pinch);
-+		float t = (q - qc) / w;
-+		float body = 1.0f - t * t;
-+		if (body > 0.0f) {
-+			mixin(p, body * body * env * ST[k] * amt * 0.62f, c->col[CI[k]]);
-+		}
-+		float crest = expf(-(t / 0.18f) * (t / 0.18f)) * env * ST[k] * (0.35f + 0.65f * pinch);
-+		mixin(p, crest * 0.30f * amt, CI[k] == 1 ? c->viv[1] : c->viv[2]);
-+	}
-+}
-+
-+// Bokeh: soft discs thrown out from the middle of the page, each bigger than the
-+// one before it as they go outwards, on a page a shade darker than usual.
-+#define BOKEH_DISCS 44
-+static float bokeh_x[BOKEH_DISCS], bokeh_y[BOKEH_DISCS], bokeh_r[BOKEH_DISCS], bokeh_a[BOKEH_DISCS];
-+static bool bokeh_ready;
-+
-+static void build_bokeh(void) {
-+	uint32_t seed = 0x9E3779B9u;
-+	for (int i = 0; i < BOKEH_DISCS; i++) {
-+		seed = seed * 1664525u + 1013904223u;
-+		float j1 = (float)(seed >> 8) / 16777216.0f;
-+		seed = seed * 1664525u + 1013904223u;
-+		float j2 = (float)(seed >> 8) / 16777216.0f;
-+		seed = seed * 1664525u + 1013904223u;
-+		float j3 = (float)(seed >> 8) / 16777216.0f;
-+		float th = (float)i * 2.39996f + (j1 - 0.5f) * 0.4f, frac = (float)(i + 1) / (float)BOKEH_DISCS;
-+		float rho = 0.03f + 0.82f * powf(frac, 0.85f);
-+		bokeh_x[i] = 0.5f + cosf(th) * rho;
-+		bokeh_y[i] = 0.75f + sinf(th) * rho * 1.15f;
-+		bokeh_r[i] = 0.014f + 0.125f * powf(rho / 0.85f, 1.4f) * (0.6f + 0.6f * j2);
-+		bokeh_a[i] = (0.40f + 0.55f * j3) * (0.35f + 0.85f * frac) * 0.80f;
-+	}
-+	bokeh_ready = true;
-+}
-+
-+static void field_bokeh(float u, float v, const aurora_ctx_t *c, float *p) {
-+	float amt = c->amt;
-+	if (!bokeh_ready) {
-+		build_bokeh();
-+	}
-+	float darker = c->dark ? 0.90f : 0.95f;
-+	for (int k = 0; k < 3; k++) {
-+		p[k] *= darker;
-+	}
-+	float r0 = sqrtf((u - 0.5f) * (u - 0.5f) + (v - 0.75f) * (v - 0.75f)) / 0.22f;
-+	mixin(p, expf(-r0 * r0) * 0.28f * amt, c->col[0]);
-+	for (int i = 0; i < BOKEH_DISCS; i++) {
-+		float dx = u - bokeh_x[i], dy = v - bokeh_y[i], r = bokeh_r[i];
-+		float d2 = dx * dx + dy * dy;
-+		if (d2 > r * r * 3.2f) {
-+			continue;
-+		}
-+		float d = sqrtf(d2);
-+		float fill = sstep(r * 1.18f, r * 0.55f, d) * 0.55f;
-+		float t = (d - r * 0.85f) / (r * 0.20f);
-+		float ring = expf(-t * t) * 0.40f;
-+		mixin(p, (fill + ring) * bokeh_a[i] * amt, c->viv[i % 3]);
-+	}
-+}
-+
-+// Draws one style into `out`, w x h: XRGB8888 when `deep`, otherwise RGB565 and
-+// dithered. `amount` is how much of the colour reaches the page (0.6 on the
-+// normal strength step).
-+static void render_aurora(void *out, bool deep, int w, int h, int style, lv_color_t base, lv_color_t accent,
-+						  int turn, lv_color_t text1, lv_color_t text2, bool dark, float amount) {
++// Draws one style into `out`, w x h RGB565, dithered. `amount` is how much of a
++// blob's colour reaches the page at its middle (0..1).
++static void render_aurora(uint16_t *out, int w, int h, int style, lv_color_t base, lv_color_t accent, int turn,
++						  lv_color_t text1, lv_color_t text2, bool dark, float amount) {
 +	if (style < 0 || style >= AURORA_STYLES) {
 +		return;
 +	}
@@ -80702,35 +80833,23 @@ index 14d244e..bf5aab3 100755
 +	lo = lo < lb ? lo : lb; // the page colour itself is always allowed
 +	hi = hi > lb ? hi : lb;
 +
-+	// The colours at the brightness that suits the theme: a little above the
-+	// page's, most of the way to the limit on the dark theme, a fifth of the way
-+	// to white on the others; and for highlights a little further on.
++	// The blobs' colours at the brightness that suits the theme: a little above
++	// the page's, most of the way to the limit on the dark theme, a fifth of the
++	// way to white on the others.
 +	float target = dark ? lb + (hi - lb) * 0.9f : lb + (1.0f - lb) * 0.2f;
-+	float vtarget = dark ? hi * 0.98f : lb + (1.0f - lb) * 0.45f;
 +	lv_color_t cols[3] = {accent, rotate_hue(accent, turn), rotate_hue(accent, -40)};
-+	aurora_ctx_t ctx;
++	float cr[3], cg[3], cb[3];
 +	for (int i = 0; i < 3; i++) {
-+		float r = (float)cols[i].red / 255.0f, g = (float)cols[i].green / 255.0f, b = (float)cols[i].blue / 255.0f;
-+		float cr = r, cg = g, cb = b;
-+		set_lum(&cr, &cg, &cb, target);
-+		ctx.col[i][0] = cr;
-+		ctx.col[i][1] = cg;
-+		ctx.col[i][2] = cb;
-+		set_lum(&r, &g, &b, vtarget);
-+		ctx.viv[i][0] = r;
-+		ctx.viv[i][1] = g;
-+		ctx.viv[i][2] = b;
++		cr[i] = (float)cols[i].red / 255.0f;
++		cg[i] = (float)cols[i].green / 255.0f;
++		cb[i] = (float)cols[i].blue / 255.0f;
++		set_lum(&cr[i], &cg[i], &cb[i], target);
 +	}
 +	float br = (float)base.red / 255.0f, bg = (float)base.green / 255.0f, bb = (float)base.blue / 255.0f;
-+	ctx.base[0] = br;
-+	ctx.base[1] = bg;
-+	ctx.base[2] = bb;
-+	ctx.dark = dark;
-+	ctx.amt = amount * 1.3333f; // 0.6 on the normal step is 0.8 in the fields below
 +
-+	// The picture is smooth, so it is worked out on a grid of 4-pixel cells and
++	// The picture is smooth, so it is worked out on a grid of 5-pixel cells and
 +	// stretched up to the full size afterwards.
-+	const int cell = 4;
++	const int cell = 5;
 +	int gw = w / cell + 2, gh = h / cell + 2;
 +	uint16_t *grid = malloc((size_t)gw * (size_t)gh * 3u * sizeof(uint16_t));
 +	if (!grid) {
@@ -80738,24 +80857,29 @@ index 14d244e..bf5aab3 100755
 +	}
 +	for (int j = 0; j < gh; j++) {
 +		for (int i = 0; i < gw; i++) {
-+			float x = (float)(i * cell) / (float)w; // in page widths
++			float x = (float)(i * cell) / (float)w;	 // in page widths
 +			float y = (float)(j * cell) / (float)w;
-+			float px[3] = {br, bg, bb};
-+			switch (style) {
-+			case 0:
-+				field_drift(x, y, &ctx, px);
-+				break;
-+			case 1:
-+				field_horizon(x, y, &ctx, px);
-+				break;
-+			case 2:
-+				field_ribbons(x, y, &ctx, px);
-+				break;
-+			default:
-+				field_bokeh(x, y, &ctx, px);
-+				break;
++			float r = br, g = bg, b = bb;
++			for (int k = 0; k < AURORA_MAX_BLOBS; k++) {
++				const aurora_blob_t *bl = &AURORA_BLOBS[style][k];
++				if (bl->strength <= 0.0f) {
++					continue;
++				}
++				float dx = x - bl->cx, dy = y - bl->cy;
++				float ca = cosf(bl->angle * 0.01745329f), sa = sinf(bl->angle * 0.01745329f);
++				float u = (dx * ca + dy * sa) / bl->rx;
++				float v = (-dx * sa + dy * ca) / bl->ry;
++				float d2 = u * u + v * v;
++				if (d2 >= 1.0f) {
++					continue;
++				}
++				float wgt = (1.0f - d2) * (1.0f - d2);
++				float a = wgt * bl->strength * amount;
++				a = a > 1.0f ? 1.0f : a;
++				r += (cr[bl->colour] - r) * a;
++				g += (cg[bl->colour] - g) * a;
++				b += (cb[bl->colour] - b) * a;
 +			}
-+			float r = px[0], g = px[1], b = px[2];
 +			// Where the mix has left the allowed brightness, pull it back towards the page colour.
 +			float l = lum2(r, g, b);
 +			if (l < lo || l > hi) {
@@ -80802,11 +80926,7 @@ index 14d244e..bf5aab3 100755
 +			uint32_t r = (a[0] * (256u - fx) + b[0] * fx) >> 8;
 +			uint32_t g = (a[1] * (256u - fx) + b[1] * fx) >> 8;
 +			uint32_t bl = (a[2] * (256u - fx) + b[2] * fx) >> 8;
-+			if (deep) {
-+				((uint32_t *)out)[(size_t)y * (size_t)w + (size_t)x] = xrgb8(r, g, bl);
-+			} else {
-+				((uint16_t *)out)[(size_t)y * (size_t)w + (size_t)x] = dither565(r, g, bl, x, y);
-+			}
++			out[(size_t)y * (size_t)w + (size_t)x] = dither565(r, g, bl, x, y);
 +		}
 +	}
 +	free(row);
@@ -80822,21 +80942,19 @@ index 14d244e..bf5aab3 100755
 +	if (h <= 1) {
 +		h = 720;
 +	}
-+	int bpp = deep_colour ? 4 : 2;
-+	if (!glow_pixels || h != glow_h || bpp != glow_bpp) {
++	if (!glow_pixels || h != glow_h) {
 +		free(glow_pixels);
-+		glow_pixels = malloc((size_t)GLOW_TILE_W * (size_t)h * (size_t)bpp);
++		glow_pixels = malloc((size_t)GLOW_TILE_W * (size_t)h * sizeof(uint16_t));
 +		glow_h = glow_pixels ? h : 0;
-+		glow_bpp = glow_pixels ? bpp : 0;
 +		if (!glow_pixels) {
 +			return; // no glow, rather than a crash
 +		}
 +		glow_dsc.header.magic = LV_IMAGE_HEADER_MAGIC;
-+		glow_dsc.header.cf = bpp == 4 ? LV_COLOR_FORMAT_XRGB8888 : LV_COLOR_FORMAT_RGB565;
++		glow_dsc.header.cf = LV_COLOR_FORMAT_RGB565;
 +		glow_dsc.header.w = GLOW_TILE_W;
 +		glow_dsc.header.h = (uint32_t)h;
-+		glow_dsc.header.stride = (uint32_t)(GLOW_TILE_W * bpp);
-+		glow_dsc.data_size = (uint32_t)GLOW_TILE_W * (uint32_t)h * (uint32_t)bpp;
++		glow_dsc.header.stride = GLOW_TILE_W * sizeof(uint16_t);
++		glow_dsc.data_size = (uint32_t)GLOW_TILE_W * (uint32_t)h * sizeof(uint16_t);
 +		glow_dsc.data = (const uint8_t *)glow_pixels;
 +	}
 +
@@ -80848,17 +80966,9 @@ index 14d244e..bf5aab3 100755
 +					 (uint32_t)(h - 1);
 +		uint32_t b = ((uint32_t)top.blue * 256u * (uint32_t)(h - 1 - y) + (uint32_t)bottom.blue * 256u * (uint32_t)y) /
 +					 (uint32_t)(h - 1);
-+		if (bpp == 4) {
-+			uint32_t *row = (uint32_t *)glow_pixels + (size_t)y * GLOW_TILE_W;
-+			uint32_t px = xrgb8(r, g, b);
-+			for (int x = 0; x < GLOW_TILE_W; x++) {
-+				row[x] = px;
-+			}
-+		} else {
-+			uint16_t *row = (uint16_t *)glow_pixels + (size_t)y * GLOW_TILE_W;
-+			for (int x = 0; x < GLOW_TILE_W; x++) {
-+				row[x] = dither565(r, g, b, x, y);
-+			}
++		uint16_t *row = glow_pixels + (size_t)y * GLOW_TILE_W;
++		for (int x = 0; x < GLOW_TILE_W; x++) {
++			row[x] = dither565(r, g, b, x, y);
 +		}
 +	}
 +
@@ -80905,42 +81015,10 @@ index 14d244e..bf5aab3 100755
 +	lv_style_set_bg_opa(pressed, (lv_opa_t)(opa + (255 - opa) / 2));
 +}
 +
-+// Focus: a round soft light behind each navigation icon, in the icon's own hue.
-+// It belongs to the tiles, not to the page, so the page itself stays plain; the
-+// grid page asks here what to paint behind a picture whose colour it knows.
-+// The light is a touch darker than the icon's ring, so that the ring stays crisp,
-+// and on the paler themes it is pushed a little more saturated. It lies under
-+// the picture and never reaches the caption, so no text sits on it.
-+bool theme_focus_glow(lv_color_t icon, lv_color_t *glow, lv_opa_t *opa) {
-+	if (backdrop != BACKDROP_FOCUS) {
-+		return false;
-+	}
-+	float c[3] = {(float)icon.red / 255.0f, (float)icon.green / 255.0f, (float)icon.blue / 255.0f};
-+	float g[3];
-+	if (active->dark) {
-+		for (int k = 0; k < 3; k++) {
-+			g[k] = c[k] * 0.80f;
-+		}
-+	} else {
-+		float b[3] = {(float)active->screen_bg.red / 255.0f, (float)active->screen_bg.green / 255.0f,
-+					  (float)active->screen_bg.blue / 255.0f};
-+		for (int k = 0; k < 3; k++) {
-+			g[k] = b[k] + (c[k] - b[k]) * 1.7f;
-+			g[k] = g[k] < 0.0f ? 0.0f : (g[k] > 1.0f ? 1.0f : g[k]);
-+		}
-+		float lc = lum2(c[0], c[1], c[2]) * 0.78f, lb = lum2c(active->screen_bg) + 0.04f;
-+		set_lum(&g[0], &g[1], &g[2], lc > lb ? lc : lb);
-+	}
-+	*glow = lv_color_make(to_byte(g[0]), to_byte(g[1]), to_byte(g[2]));
-+	float o = BACKDROP_STRENGTH_SCALE[backdrop_strength];
-+	*opa = (lv_opa_t)(o >= 1.0f ? 255 : (int)(255.0f * o));
-+	return true;
-+}
-+
 +// The page behind the cards: plain, the glow, or an aurora.
-+static void *aurora_pixels;
++static uint16_t *aurora_pixels;
 +static lv_image_dsc_t aurora_dsc;
-+static int aurora_w, aurora_h, aurora_bpp;
++static int aurora_w, aurora_h;
 +static uint32_t aurora_ms;
 +
 +static void release_aurora(void) {
@@ -80951,7 +81029,8 @@ index 14d244e..bf5aab3 100755
 +	}
 +}
 +
-+static void build_aurora(int style) {
++// The page-sized RGB565 buffer the aurora and the wallpaper are drawn into.
++static bool ensure_backdrop_buffer(int *out_w, int *out_h) {
 +	int w = (int)lv_display_get_horizontal_resolution(lv_display_get_default());
 +	int h = (int)lv_display_get_vertical_resolution(lv_display_get_default());
 +	if (w <= 1) {
@@ -80960,41 +81039,79 @@ index 14d244e..bf5aab3 100755
 +	if (h <= 1) {
 +		h = 720;
 +	}
-+	// At 32 bits the picture is 1.4 MB, and the heap is not always that generous
-+	// (see display_capture_frame in main.c): when it cannot be had the picture is
-+	// made at 16 bits and dithered, which is what it was before.
-+	int bpp = deep_colour ? 4 : 2;
-+	if (!aurora_pixels || w != aurora_w || h != aurora_h || (bpp == 4 && aurora_bpp != 4)) {
++	if (!aurora_pixels || w != aurora_w || h != aurora_h) {
 +		release_aurora();
-+		aurora_pixels = malloc((size_t)w * (size_t)h * (size_t)bpp);
-+		if (!aurora_pixels && bpp == 4) {
-+			bpp = 2;
-+			aurora_pixels = malloc((size_t)w * (size_t)h * (size_t)bpp);
-+		}
++		aurora_pixels = malloc((size_t)w * (size_t)h * sizeof(uint16_t));
 +		if (!aurora_pixels) {
-+			return; // no aurora, rather than a crash
++			return false; // no backdrop, rather than a crash
 +		}
 +		aurora_w = w;
 +		aurora_h = h;
-+		aurora_bpp = bpp;
 +		aurora_dsc.header.magic = LV_IMAGE_HEADER_MAGIC;
-+		aurora_dsc.header.cf = bpp == 4 ? LV_COLOR_FORMAT_XRGB8888 : LV_COLOR_FORMAT_RGB565;
++		aurora_dsc.header.cf = LV_COLOR_FORMAT_RGB565;
 +		aurora_dsc.header.w = (uint32_t)w;
 +		aurora_dsc.header.h = (uint32_t)h;
-+		aurora_dsc.header.stride = (uint32_t)w * (uint32_t)bpp;
-+		aurora_dsc.data_size = (uint32_t)w * (uint32_t)h * (uint32_t)bpp;
++		aurora_dsc.header.stride = (uint32_t)w * sizeof(uint16_t);
++		aurora_dsc.data_size = (uint32_t)w * (uint32_t)h * sizeof(uint16_t);
 +		aurora_dsc.data = (const uint8_t *)aurora_pixels;
++	}
++	*out_w = w;
++	*out_h = h;
++	return true;
++}
++
++static void release_wallpaper(void) {
++	free(wallpaper_rgb);
++	wallpaper_rgb = NULL;
++}
++
++// The picture at the chosen brightness, dithered to 16 bits, into the same
++// buffer the auroras use. False when there is no picture to show.
++static bool build_wallpaper(void) {
++	int w, h;
++	if (!ensure_backdrop_buffer(&w, &h)) {
++		return false;
++	}
++	if (!wallpaper_rgb || wallpaper_w != w || wallpaper_h != h) {
++		release_wallpaper();
++		wallpaper_rgb = wallpaper_exists() ? wallpaper_load(w, h) : NULL;
++		wallpaper_w = w;
++		wallpaper_h = h;
++	}
++	if (!wallpaper_rgb) {
++		return false;
++	}
++	// 8.8 fixed point: a channel of 255 at 100 per cent is 65280.
++	uint32_t k = (uint32_t)(wallpaper_brightness + 1) * 10u * 256u / 100u;
++	const uint8_t *p = wallpaper_rgb;
++	for (int y = 0; y < h; y++) {
++		uint16_t *row = aurora_pixels + (size_t)y * (size_t)w;
++		for (int x = 0; x < w; x++, p += 3) {
++			row[x] = dither565(p[0] * k, p[1] * k, p[2] * k, x, y);
++		}
++	}
++	lv_image_cache_drop(&aurora_dsc);
++	return true;
++}
++
++static void build_aurora(int style) {
++	int w, h;
++	if (!ensure_backdrop_buffer(&w, &h)) {
++		return;
 +	}
 +	// How much colour a blob brings: 60% at its middle on the normal step.
 +	float amount = 0.6f * BACKDROP_STRENGTH_SCALE[backdrop_strength];
 +	amount = amount > 1.0f ? 1.0f : amount;
-+	render_aurora(aurora_pixels, aurora_bpp == 4, w, h, style, active->screen_bg, active->accent,
++	render_aurora(aurora_pixels, w, h, style, active->screen_bg, active->accent,
 +				  tint_scheme ? TINT_SCHEME_DEGREES[tint_scheme] : 40, active->text_primary, active->text_secondary,
 +				  active->dark, amount);
 +	lv_image_cache_drop(&aurora_dsc);
 +}
 +
 +static void apply_backdrop(void) {
++	if (backdrop != BACKDROP_WALLPAPER) {
++		release_wallpaper();
++	}
 +	if (backdrop == BACKDROP_GLOW) {
 +		release_aurora();
 +		// Towards the accent at the foot of the page. The dark preset takes a
@@ -81007,8 +81124,8 @@ index 14d244e..bf5aab3 100755
 +		}
 +	} else if (backdrop >= BACKDROP_AURORA_FIRST && backdrop < BACKDROP_AURORA_FIRST + AURORA_STYLES) {
 +		// While the accent slider is moving the picture is not redone for every
-+		// step, only about three times a second; the release does it for good.
-+		bool skip = hue_dragging && aurora_pixels && lv_tick_elaps(aurora_ms) < 350;
++		// step, only about six times a second; the release does it for good.
++		bool skip = hue_dragging && aurora_pixels && lv_tick_elaps(aurora_ms) < 150;
 +		if (!skip) {
 +			build_aurora(backdrop - BACKDROP_AURORA_FIRST);
 +			aurora_ms = lv_tick_get();
@@ -81018,6 +81135,17 @@ index 14d244e..bf5aab3 100755
 +			lv_style_remove_prop(&theme_style_screen, LV_STYLE_BG_IMAGE_TILED);
 +			return;
 +		}
++	} else if (backdrop == BACKDROP_WALLPAPER) {
++		// Dragged like the aurora strength: redone a few times a second, and for
++		// good on the release.
++		bool skip = hue_dragging && aurora_pixels && wallpaper_rgb && lv_tick_elaps(aurora_ms) < 100;
++		if (skip || build_wallpaper()) {
++			aurora_ms = skip ? aurora_ms : lv_tick_get();
++			lv_style_set_bg_image_src(&theme_style_screen, &aurora_dsc);
++			lv_style_remove_prop(&theme_style_screen, LV_STYLE_BG_IMAGE_TILED);
++			return;
++		}
++		release_aurora(); // no picture chosen yet: the plain page
 +	} else {
 +		release_aurora();
 +	}
@@ -81042,7 +81170,7 @@ index 14d244e..bf5aab3 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,10 +1130,12 @@ static void apply_palette(void) {
+@@ -185,6 +886,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -81050,12 +81178,7 @@ index 14d244e..bf5aab3 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
- void theme_init(void) {
-+	deep_colour = display_is_deep_colour();
- 	lv_style_init(&theme_style_screen);
- 	lv_style_set_bg_opa(&theme_style_screen, LV_OPA_COVER);
- 
-@@ -205,6 +1152,14 @@ void theme_init(void) {
+@@ -205,6 +907,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -81070,7 +81193,7 @@ index 14d244e..bf5aab3 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,17 +1178,53 @@ void theme_init(void) {
+@@ -223,17 +933,57 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -81124,10 +81247,14 @@ index 14d244e..bf5aab3 100755
 +	if (tile_glass < 0 || tile_glass >= TILE_GLASS_STEPS) {
 +		tile_glass = 0;
 +	}
++	wallpaper_brightness = (int)config_get_int("ui", "wallpaper_brightness", WALLPAPER_BRIGHTNESS_DEFAULT);
++	if (wallpaper_brightness < 0 || wallpaper_brightness >= THEME_WALLPAPER_STEPS) {
++		wallpaper_brightness = WALLPAPER_BRIGHTNESS_DEFAULT;
++	}
  
  	rebuild_active();
  	apply_palette();
-@@ -278,12 +1269,7 @@ const theme_palette_t *theme(void) { return active; }
+@@ -278,12 +1028,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -81141,17 +81268,105 @@ index 14d244e..bf5aab3 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1360,45 @@ static void refresh_all(void) {
+@@ -374,31 +1119,136 @@ static void refresh_all(void) {
  	}
  }
  
 -void theme_toggle(void) {
 -	dark_selected = !dark_selected;
++// ---- The look each theme remembers
++//
++// Every theme keeps its own copy of the look settings: accent, dynamic tint and
++// its options, backdrop and its strength, wallpaper brightness and the glass.
++// Leaving a theme files its settings away; choosing one brings back what it had
++// when it was left. A theme that was never left keeps whatever is on screen,
++// which is how a first choice behaves. The plain keys in the config stay the
++// ones for the theme in force, so a boot needs nothing more.
++static const char *const PROFILE_NAMES[THEME_MODE_COUNT] = {"dark", "balance", "light"};
++
++static void profile_key(char *out, size_t size, int mode, const char *what) {
++	snprintf(out, size, "look_%s_%s", PROFILE_NAMES[mode], what);
++}
++
++static void profile_put(int mode, const char *what, long value) {
++	char key[64];
++	profile_key(key, sizeof(key), mode, what);
++	config_set_int("ui", key, value);
++}
++
++static long profile_get(int mode, const char *what, long fallback) {
++	char key[64];
++	profile_key(key, sizeof(key), mode, what);
++	return config_get_int("ui", key, fallback);
++}
++
++static void save_profile(int mode) {
++	profile_put(mode, "accent_hue", accent_hue);
++	profile_put(mode, "accent", accent_index);
++	profile_put(mode, "tint", dynamic_tint ? 1 : 0);
++	profile_put(mode, "tint_strength", tint_strength);
++	profile_put(mode, "tint_scheme", tint_scheme);
++	profile_put(mode, "backdrop", backdrop);
++	profile_put(mode, "backdrop_strength", backdrop_strength);
++	profile_put(mode, "tile_glass", tile_glass);
++	profile_put(mode, "wallpaper_brightness", wallpaper_brightness);
++	profile_put(mode, "saved", 1);
++}
++
++static int clamp_or(long value, int count, int fallback) { return value < 0 || value >= count ? fallback : (int)value; }
++
++// Takes the filed settings of `mode` into force. False, with nothing touched,
++// when that theme has none yet.
++static bool load_profile(int mode) {
++	if (profile_get(mode, "saved", 0) != 1) {
++		return false;
++	}
++	int hue = (int)profile_get(mode, "accent_hue", -1);
++	accent_hue = (hue >= 0 && hue < 360) ? hue : -1;
++	accent_index = clamp_or(profile_get(mode, "accent", 0), THEME_ACCENT_COUNT, 0);
++	lv_color_t accent = accent_hue >= 0 ? theme_accent_from_hue(accent_hue) : ACCENT_COLORS[accent_index];
++	if (accent_hue >= 0) {
++		accent_index = nearest_preset(accent);
++	}
++	palette_dark.accent = accent;
++	palette_balance.accent = accent;
++	palette_light.accent = accent;
++
++	dynamic_tint = profile_get(mode, "tint", 0) != 0;
++	tint_strength = clamp_or(profile_get(mode, "tint_strength", TINT_DEFAULT_STRENGTH), TINT_STRENGTH_STEPS,
++							 TINT_DEFAULT_STRENGTH);
++	tint_scheme = clamp_or(profile_get(mode, "tint_scheme", 0), TINT_SCHEME_COUNT, 0);
++	backdrop = clamp_or(profile_get(mode, "backdrop", 0), THEME_BACKDROP_COUNT, 0);
++	backdrop_strength = clamp_or(profile_get(mode, "backdrop_strength", BACKDROP_DEFAULT_STRENGTH),
++								 BACKDROP_STRENGTH_STEPS, BACKDROP_DEFAULT_STRENGTH);
++	tile_glass = clamp_or(profile_get(mode, "tile_glass", 0), TILE_GLASS_STEPS, 0);
++	wallpaper_brightness = clamp_or(profile_get(mode, "wallpaper_brightness", WALLPAPER_BRIGHTNESS_DEFAULT),
++									THEME_WALLPAPER_STEPS, WALLPAPER_BRIGHTNESS_DEFAULT);
++	return true;
++}
++
++// The plain keys, for the look now in force.
++static void write_live_look(void) {
++	config_set_int("ui", "accent", accent_index);
++	config_set_int("ui", "accent_hue", accent_hue);
++	config_set_bool("ui", "dynamic_tint", dynamic_tint);
++	config_set_int("ui", "tint_strength", tint_strength);
++	config_set_int("ui", "tint_scheme", tint_scheme);
++	config_set_int("ui", "backdrop", backdrop);
++	config_set_int("ui", "backdrop_strength", backdrop_strength);
++	config_set_int("ui", "tile_glass", tile_glass);
++	config_set_int("ui", "wallpaper_brightness", wallpaper_brightness);
++}
++
 +void theme_set_mode(int mode) {
 +	if (mode < 0 || mode >= THEME_MODE_COUNT || mode == theme_mode) {
 +		return;
 +	}
++	// File away the look of the theme being left, then bring back the one the
++	// new theme had.
++	save_profile(theme_mode);
 +	theme_mode = mode;
++	bool restored = load_profile(mode);
  	rebuild_active();
  	apply_palette();
  
@@ -81160,6 +81375,9 @@ index 14d244e..bf5aab3 100755
 +	// has dark text, so it is "not dark" there too.
 +	config_set_int("ui", "theme_mode", theme_mode);
 +	config_set_bool("ui", "dark_theme", theme_mode == THEME_MODE_DARK);
++	if (restored) {
++		write_live_look();
++	}
  	config_save();
  
 -	// The boot logo follows the theme and the accent; see bootlogo.h.
@@ -81191,7 +81409,7 @@ index 14d244e..bf5aab3 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1406,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1256,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -81233,7 +81451,7 @@ index 14d244e..bf5aab3 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1456,78 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1306,102 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -81312,8 +81530,32 @@ index 14d244e..bf5aab3 100755
 +	}
 +	refresh_all();
 +}
++
++int theme_get_wallpaper_brightness(void) { return wallpaper_brightness; }
++
++void theme_set_wallpaper_brightness(int step, bool commit) {
++	if (step < 0 || step >= THEME_WALLPAPER_STEPS) {
++		step = WALLPAPER_BRIGHTNESS_DEFAULT;
++	}
++	wallpaper_brightness = step;
++	hue_dragging = !commit; // throttled while the slider moves, like the aurora strength
++	apply_palette();
++	hue_dragging = false;
++	if (commit) {
++		config_set_int("ui", "wallpaper_brightness", step);
++		config_save();
++	}
++	refresh_all();
++}
++
++// A new picture is in place: it is read again and shown.
++void theme_wallpaper_changed(void) {
++	release_wallpaper();
++	apply_palette();
++	refresh_all();
++}
 diff --git a/sonix-player/src/gui/shell/theme.h b/sonix-player/src/gui/shell/theme.h
-index 1beaa2d..f5bdcea 100755
+index 1beaa2d..700fd57 100755
 --- a/sonix-player/src/gui/shell/theme.h
 +++ b/sonix-player/src/gui/shell/theme.h
 @@ -5,8 +5,9 @@
@@ -81374,7 +81616,7 @@ index 1beaa2d..f5bdcea 100755
  // The accent colour, chosen from a fixed set of presets (Appearance > Accent
  // colour): 0 blue (default), 1 orange, 2 yellow, 3 green, 4 purple, 5 pink.
  // Applies to both dark and light palettes, persists in the config.
-@@ -78,6 +98,29 @@ lv_color_t theme_accent_preset(int index);
+@@ -78,7 +98,29 @@ lv_color_t theme_accent_preset(int index);
  int theme_get_accent(void);
  void theme_set_accent(int index);
  
@@ -81394,17 +81636,17 @@ index 1beaa2d..f5bdcea 100755
 +// right. A track painted as flat strips, or as a plain gradient, comes out as
 +// visible bands on a 16-bit panel.
 +void theme_render_hue_strip(uint16_t *out, int width, int height);
-+// The same at 32 bits (XRGB8888), when the panel is driven at that depth
-+// (theme_deep_colour()): no dithering needed, there are as many levels as colours.
-+void theme_render_hue_strip32(uint32_t *out, int width, int height);
-+bool theme_deep_colour(void);
 +int theme_get_accent_hue(void);
 +void theme_set_accent_hue(int hue, bool commit);
 +
  // Picks a specific theme rather than flipping; no-op when already active.
++// Every theme remembers its own look (accent, tint and its options, backdrop and
++// its strength, wallpaper brightness, glass): switching to one brings back
++// what it had when it was last left.
  void theme_set_dark(bool dark);
  
-@@ -90,4 +133,42 @@ void theme_set_dark(bool dark);
+ // The dynamic tint (Appearance > Dynamic tint): the neutral colours --
+@@ -90,4 +132,50 @@ void theme_set_dark(bool dark);
  bool theme_dynamic_tint(void);
  void theme_set_dynamic_tint(bool on);
  
@@ -81427,20 +81669,28 @@ index 1beaa2d..f5bdcea 100755
 +// Card and tile transparency: 0-6, from solid (0, the default) to 90 per cent
 +// transparent. `commit` is false while the slider is still moving.
 +// What the page behind the cards is painted with (Appearance > Backdrop):
-+// 0 plain, 1 glow, then four auroras -- 2 drift (swirls), 3 horizon (synthwave),
-+// 4 ribbons (a languid wave), 5 bokeh -- and 6 focus, a soft light behind each
-+// navigation icon instead of a picture on the page (theme_focus_glow()). The auroras are drawn from the theme's own colours and keep text
++// 0 plain, 1 glow, then four auroras -- 2 drift, 3 horizon, 4 ribbons,
++// 5 spotlight, 6 wallpaper (the user's own picture, see below). The auroras are drawn from the theme's own colours and keep text
 +// readable at 7:1 (4.5:1 for secondary text) wherever a blob falls, so they
 +// follow the accent, the tint scheme and the base theme. Strength is 0-4 and
 +// scales how much colour the blobs bring; `commit` is false while its slider
 +// moves.
 +#define THEME_BACKDROP_COUNT 7
++#define THEME_BACKDROP_WALLPAPER 6
 +#define THEME_BACKDROP_STRENGTH_STEPS 5
-+bool theme_focus_glow(lv_color_t icon, lv_color_t *glow, lv_opa_t *opa);
 +int theme_get_backdrop(void);
 +void theme_set_backdrop(int style);
 +int theme_get_backdrop_strength(void);
 +void theme_set_backdrop_strength(int step, bool commit);
++
++// The wallpaper backdrop: the picture picked in Appearance > Wallpaper, shown at
++// a brightness of 10-100 per cent (step 0-9, 5 is 60). `commit` is false while
++// the slider moves. theme_wallpaper_changed() is called when a new picture has
++// been put in place. The brightness is part of each theme's remembered look.
++#define THEME_WALLPAPER_STEPS 10
++int theme_get_wallpaper_brightness(void);
++void theme_set_wallpaper_brightness(int step, bool commit);
++void theme_wallpaper_changed(void);
 +
 +#define THEME_TILE_GLASS_STEPS 7
 +int theme_get_tile_glass(void);
@@ -81448,7 +81698,7 @@ index 1beaa2d..f5bdcea 100755
 +
  #endif // THEME_H
 diff --git a/sonix-player/src/main.c b/sonix-player/src/main.c
-index 42bff82..04fba9f 100755
+index 42bff82..65ac44e 100755
 --- a/sonix-player/src/main.c
 +++ b/sonix-player/src/main.c
 @@ -26,6 +26,7 @@
@@ -81459,241 +81709,7 @@ index 42bff82..04fba9f 100755
  #include "src/system/audio/usbaudio.h"
  #include "src/system/audio/audio.h"
  #include "src/system/library/audiobookdb.h"
-@@ -1239,6 +1240,7 @@ static void host_card_root(char *out, size_t size) {
- // framebuffer page to rotate into. The setting is still remembered so the
- // switch behaves the same way, it just has nothing to turn upside down.
- static bool host_rotated;
-+bool display_is_deep_colour(void) { return false; } // the simulator draws through SDL
- bool display_rotation_supported(void) { return false; }
- bool display_get_rotated(void) { return host_rotated; }
- void display_set_rotated(bool rotated) { host_rotated = rotated; }
-@@ -1329,6 +1331,8 @@ static struct fb_var_screeninfo fb_var;
- 
- static lv_display_t *fb_display;   // the page-flipping display, NULL on the fallback
- static lv_indev_t *fb_touch;	   // so the calibration can be flipped with the screen
-+static bool fb_deep;			  // 32 bits a pixel (XRGB8888) instead of 16 (RGB565)
-+static bool fb_deep_confirmed;	  // the first frame went out at 32 bits
- static bool fb_rotated;
- static uint8_t *rot_page;		   // the RAM page LVGL draws into while rotated
- 
-@@ -1377,17 +1381,28 @@ static void area_set_full(lv_area_t *a) {
- }
- 
- // Copies one dirty rectangle into `dst` (a whole framebuffer page) rotated by
--// 180 degrees: the pixel at (x, y) lands at (W-1-x, H-1-y).
--static void blit_rotated_180(uint16_t *dst, const uint16_t *src, const lv_area_t *area, int32_t width,
-+// 180 degrees: the pixel at (x, y) lands at (W-1-x, H-1-y). Pixels are 16 or 32
-+// bits wide (fb_deep).
-+static void blit_rotated_180(uint8_t *dst, const uint8_t *src, const lv_area_t *area, int32_t width,
- 							 int32_t height) {
- 	int32_t x1 = area->x1 < 0 ? 0 : area->x1;
- 	int32_t y1 = area->y1 < 0 ? 0 : area->y1;
- 	int32_t x2 = area->x2 >= width ? width - 1 : area->x2;
- 	int32_t y2 = area->y2 >= height ? height - 1 : area->y2;
- 
-+	if (fb_deep) {
-+		for (int32_t y = y1; y <= y2; y++) {
-+			const uint32_t *src_row = (const uint32_t *)src + (size_t)y * width;
-+			uint32_t *dst_row = (uint32_t *)dst + (size_t)(height - 1 - y) * width;
-+			for (int32_t x = x1; x <= x2; x++) {
-+				dst_row[width - 1 - x] = src_row[x];
-+			}
-+		}
-+		return;
-+	}
- 	for (int32_t y = y1; y <= y2; y++) {
--		const uint16_t *src_row = src + (size_t)y * width;
--		uint16_t *dst_row = dst + (size_t)(height - 1 - y) * width;
-+		const uint16_t *src_row = (const uint16_t *)src + (size_t)y * width;
-+		uint16_t *dst_row = (uint16_t *)dst + (size_t)(height - 1 - y) * width;
- 		for (int32_t x = x1; x <= x2; x++) {
- 			dst_row[width - 1 - x] = src_row[x];
- 		}
-@@ -1414,8 +1429,8 @@ static void fb_pan_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *
- 		area_merge(&redraw, &rot_frame_dirty);
- 
- 		if (!area_is_empty(&redraw)) {
--			blit_rotated_180((uint16_t *)(fb_mem + (second_page ? fb_page_size : 0)), (const uint16_t *)px, &redraw,
--							 (int32_t)fb_var.xres, (int32_t)fb_var.yres);
-+			blit_rotated_180(fb_mem + (second_page ? fb_page_size : 0), px, &redraw, (int32_t)fb_var.xres,
-+							 (int32_t)fb_var.yres);
- 		}
- 
- 		area_clear(&rot_page_pending[target]);
-@@ -1435,6 +1450,17 @@ static void fb_pan_flush_cb(lv_display_t *disp, const lv_area_t *area, uint8_t *
- 				warned = true;
- 			}
- 		}
-+
-+		// The first frame has gone out at 32 bits: the attempt (see
-+		// try_panned_display) is not a gamble any more, and is not made again as one.
-+		if (fb_deep && !fb_deep_confirmed) {
-+			fb_deep_confirmed = true;
-+			if (config_get_bool("screen", "fb32_trying", false)) {
-+				config_set_bool("screen", "fb32_trying", false);
-+				config_set_bool("screen", "fb32_ok", true);
-+				config_save();
-+			}
-+		}
- 	}
- 	lv_display_flush_ready(disp);
- }
-@@ -1461,13 +1487,95 @@ static lv_display_t *try_panned_display(void) {
- 	printf("fb: %ux%u (virtual %ux%u), %u bpp, stride %u, %u bytes of memory\n", fb_var.xres, fb_var.yres,
- 		   fb_var.xres_virtual, fb_var.yres_virtual, fb_var.bits_per_pixel, fix.line_length, fix.smem_len);
- 
-+	// Deeper colour, if the framebuffer driver will give it. The panel comes up at
-+	// 16 bits (RGB565: 32 levels of red and blue, 64 of green), which turns every
-+	// soft gradient into bands. 32 bits (XRGB8888, 256 levels each) is asked for
-+	// here, and everything that is not exactly what the interface can draw into
-+	// is undone and the 16-bit path used as before: the driver refusing, the
-+	// colour channels not being where LVGL expects them, a stride with padding,
-+	// not enough memory for two pages.
-+	//
-+	// An attempt that crashes the player would bootloop the device (see
-+	// glibc_compat.h), so the first try is marked in the config before it is made
-+	// and unmarked when the first frame has gone out; a start that finds the mark
-+	// still there knows the last try never got that far, gives up on 32 bits for
-+	// good and starts at 16. screen/fb32 = 0 in the config turns it off by hand.
-+	struct fb_var_screeninfo original = fb_var;
-+	bool want_deep = config_get_bool("screen", "fb32", true);
-+	if (config_get_bool("screen", "fb32_trying", false)) {
-+		printf("fb: the last try at 32-bit colour never drew a frame; staying at 16 bits\n");
-+		config_set_bool("screen", "fb32", false);
-+		config_set_bool("screen", "fb32_trying", false);
-+		config_save();
-+		want_deep = false;
-+	}
-+	fb_deep = false;
-+	if (want_deep && fb_var.bits_per_pixel != 32) {
-+		bool proven = config_get_bool("screen", "fb32_ok", false);
-+		if (!proven) {
-+			config_set_bool("screen", "fb32_trying", true);
-+			config_save();
-+		}
-+		struct fb_var_screeninfo deep = fb_var;
-+		deep.bits_per_pixel = 32;
-+		deep.red.offset = 16;
-+		deep.red.length = 8;
-+		deep.red.msb_right = 0;
-+		deep.green.offset = 8;
-+		deep.green.length = 8;
-+		deep.green.msb_right = 0;
-+		deep.blue.offset = 0;
-+		deep.blue.length = 8;
-+		deep.blue.msb_right = 0;
-+		deep.transp.offset = 24;
-+		deep.transp.length = 8;
-+		deep.transp.msb_right = 0;
-+		deep.xres_virtual = deep.xres;
-+		deep.yres_virtual = deep.yres * 2;
-+		deep.yoffset = 0;
-+		struct fb_fix_screeninfo deep_fix;
-+		if (ioctl(fb_fd, FBIOPUT_VSCREENINFO, &deep) == 0 && ioctl(fb_fd, FBIOGET_VSCREENINFO, &deep) == 0 &&
-+			ioctl(fb_fd, FBIOGET_FSCREENINFO, &deep_fix) == 0) {
-+			bool right_shape = deep.bits_per_pixel == 32 && deep.red.offset == 16 && deep.red.length == 8 &&
-+							   deep.green.offset == 8 && deep.green.length == 8 && deep.blue.offset == 0 &&
-+							   deep.blue.length == 8 && deep_fix.line_length == deep.xres * 4 &&
-+							   (size_t)deep_fix.smem_len >= (size_t)deep_fix.line_length * deep.yres * 2;
-+			if (right_shape) {
-+				fb_var = deep;
-+				fix = deep_fix;
-+				fb_deep = true;
-+				printf("fb: 32 bits a pixel (XRGB8888), %u bytes of memory\n", fix.smem_len);
-+			} else {
-+				printf("fb: the driver's 32-bit mode is not XRGB8888 with a tight stride and room for two pages "
-+					   "(%u bpp, red at %u, stride %u, %u bytes); staying at 16 bits\n",
-+					   deep.bits_per_pixel, deep.red.offset, deep_fix.line_length, deep_fix.smem_len);
-+			}
-+		} else {
-+			printf("fb: the driver will not do 32 bits a pixel; staying at 16\n");
-+		}
-+		if (!fb_deep) {
-+			// Put it back exactly as it was found, and do not try again at every start.
-+			ioctl(fb_fd, FBIOPUT_VSCREENINFO, &original);
-+			ioctl(fb_fd, FBIOGET_VSCREENINFO, &fb_var);
-+			ioctl(fb_fd, FBIOGET_FSCREENINFO, &fix);
-+			config_set_bool("screen", "fb32", false);
-+			config_set_bool("screen", "fb32_trying", false);
-+			config_save();
-+		}
-+	} else if (fb_var.bits_per_pixel == 32) {
-+		// Already 32 bits (a driver that starts that way): use it if it is the right shape.
-+		fb_deep = fb_var.red.offset == 16 && fb_var.green.offset == 8 && fb_var.blue.offset == 0 &&
-+				  fix.line_length == fb_var.xres * 4;
-+	}
-+
- 	// LVGL renders with a stride of xres * bytespp; a padded framebuffer line
- 	// would shear the picture, so refuse and fall back.
- 	uint32_t bytespp = fb_var.bits_per_pixel / 8;
--	if (bytespp != 2 || fix.line_length != fb_var.xres * bytespp) {
-+	if ((bytespp != 2 && !fb_deep) || fix.line_length != fb_var.xres * bytespp) {
- 		printf("fb: not 16 bits with a tight stride, so no page flipping\n");
- 		close(fb_fd);
- 		fb_fd = -1;
-+		fb_deep = false;
- 		return NULL;
- 	}
- 
-@@ -1506,7 +1614,7 @@ static lv_display_t *try_panned_display(void) {
- 		return NULL;
- 	}
- 
--	lv_display_set_color_format(disp, LV_COLOR_FORMAT_RGB565);
-+	lv_display_set_color_format(disp, fb_deep ? LV_COLOR_FORMAT_XRGB8888 : LV_COLOR_FORMAT_RGB565);
- 	lv_display_set_buffers(disp, fb_mem, fb_mem + fb_page_size, (uint32_t)fb_page_size,
- 						   LV_DISPLAY_RENDER_MODE_DIRECT);
- 	lv_display_set_flush_cb(disp, fb_pan_flush_cb);
-@@ -1531,22 +1639,34 @@ uint16_t *display_capture_frame(int *out_w, int *out_h) {
- 	// One block, kept for the life of the process instead of allocating one
- 	// per shot: nearly 700 KB contiguous, which is exactly the request malloc
- 	// refuses on this device while Qobuz is downloading and a decoder is open.
-+	// It is RGB565 whatever the framebuffer's depth: the screenshot writer takes
-+	// 16-bit pixels, and a 32-bit page is brought down to them here.
- 	//
- 	// The caller must not free it (see screenshot.c): the block stays here.
-+	size_t copy_bytes = (size_t)fb_var.xres * fb_var.yres * sizeof(uint16_t);
- 	static uint16_t *copy;
- 	static size_t copy_size;
--	if (!copy || copy_size != fb_page_size) {
-+	if (!copy || copy_size != copy_bytes) {
- 		free(copy);
--		copy = malloc(fb_page_size);
--		copy_size = copy ? fb_page_size : 0;
-+		copy = malloc(copy_bytes);
-+		copy_size = copy ? copy_bytes : 0;
- 	}
- 	if (!copy) {
--		fprintf(stderr, "fb: no memory for the screen copy (%zu bytes)\n", fb_page_size);
-+		fprintf(stderr, "fb: no memory for the screen copy (%zu bytes)\n", copy_bytes);
- 		return NULL;
- 	}
- 
- 	const uint8_t *page = fb_mem + (fb_var.yoffset ? fb_page_size : 0);
--	memcpy(copy, page, fb_page_size);
-+	if (fb_deep) {
-+		const uint32_t *src = (const uint32_t *)page;
-+		size_t count = (size_t)fb_var.xres * fb_var.yres;
-+		for (size_t i = 0; i < count; i++) {
-+			uint32_t p = src[i];
-+			copy[i] = (uint16_t)(((p >> 8) & 0xF800) | ((p >> 5) & 0x07E0) | ((p >> 3) & 0x001F));
-+		}
-+	} else {
-+		memcpy(copy, page, copy_bytes);
-+	}
- 
- 	if (out_w) {
- 		*out_w = (int)fb_var.xres;
-@@ -1557,6 +1677,8 @@ uint16_t *display_capture_frame(int *out_w, int *out_h) {
- 	return copy;
- }
- 
-+bool display_is_deep_colour(void) { return fb_deep; }
-+
- // ---------------------------------------------------------------------------
- // Wake-from-blank kick (called by power.c around the wake repaint).
- //
-@@ -2216,6 +2338,7 @@ int main(int argc, char **argv) {
+@@ -2216,6 +2217,7 @@ int main(int argc, char **argv) {
  	// audiobook and podcast pages read their switch and their wheels while
  	// they are built, and read before this they all say off, 0 minutes.
  	sleeptimer_init();
@@ -82429,6 +82445,114 @@ index cc266be..2f275a4 100755
  // Seek decoder to the specified frame index. Returns nonzero on success, 0 on failure.
  int decoder_seek_to_frame(decoder_t *dec, uint64_t frame_index);
  
+diff --git a/sonix-player/src/system/device/bootlogo.c b/sonix-player/src/system/device/bootlogo.c
+index 9e2ac50..eae2830 100755
+--- a/sonix-player/src/system/device/bootlogo.c
++++ b/sonix-player/src/system/device/bootlogo.c
+@@ -373,3 +373,77 @@ bool bootlogo_make_custom(const char *image_path, int width, int height) {
+ 	kick();
+ 	return true;
+ }
++
++// ---- Pictures fitted to the screen, for other users of the same decoders
++// (the wallpaper). Same pipeline as the boot logo, other file.
++
++bool picture_save_cover_jpeg(const char *image_path, int width, int height, const char *out_file) {
++	if (!image_path || !out_file || width <= 0 || height <= 0) {
++		return false;
++	}
++	size_t size = 0;
++	uint8_t *data = read_source(image_path, &size);
++	if (!data) {
++		return false;
++	}
++	int sw = 0, sh = 0;
++	uint8_t *rgb = decode_source(data, size, width > height ? width : height, &sw, &sh);
++	free(data);
++	if (!rgb || sw <= 0 || sh <= 0) {
++		free(rgb);
++		return false;
++	}
++	uint8_t *fitted = cover_resample(rgb, sw, sh, width, height);
++	free(rgb);
++	if (!fitted) {
++		return false;
++	}
++	size_t len = 0;
++	uint8_t *jpeg = art_encode_jpeg(fitted, width, height, CUSTOM_JPEG_QUALITY, &len);
++	free(fitted);
++	if (!jpeg) {
++		return false;
++	}
++
++	// Through a temporary file, so a write cut short never leaves half a picture.
++	char tmp[256];
++	snprintf(tmp, sizeof(tmp), "%s.tmp", out_file);
++	FILE *f = fopen(tmp, "wb");
++	bool ok = f != NULL;
++	if (f) {
++		ok = fwrite(jpeg, 1, len, f) == len;
++		ok = fflush(f) == 0 && ok;
++		ok = fsync(fileno(f)) == 0 && ok;
++		ok = fclose(f) == 0 && ok;
++	}
++	free(jpeg);
++	if (!ok || rename(tmp, out_file) != 0) {
++		remove(tmp);
++		return false;
++	}
++	return true;
++}
++
++uint8_t *picture_load_cover_rgb(const char *path, int width, int height) {
++	if (!path || width <= 0 || height <= 0) {
++		return NULL;
++	}
++	size_t size = 0;
++	uint8_t *data = read_source(path, &size);
++	if (!data) {
++		return NULL;
++	}
++	int sw = 0, sh = 0;
++	uint8_t *rgb = decode_source(data, size, width > height ? width : height, &sw, &sh);
++	free(data);
++	if (!rgb || sw <= 0 || sh <= 0) {
++		free(rgb);
++		return NULL;
++	}
++	if (sw == width && sh == height) {
++		return rgb;
++	}
++	uint8_t *fitted = cover_resample(rgb, sw, sh, width, height);
++	free(rgb);
++	return fitted;
++}
+diff --git a/sonix-player/src/system/device/bootlogo.h b/sonix-player/src/system/device/bootlogo.h
+index c361a24..83dd56c 100755
+--- a/sonix-player/src/system/device/bootlogo.h
++++ b/sonix-player/src/system/device/bootlogo.h
+@@ -2,6 +2,7 @@
+ #define BOOTLOGO_H
+ 
+ #include <stdbool.h>
++#include <stdint.h>
+ 
+ // The picture shown while the player boots: which one, and the user's own.
+ //
+@@ -52,4 +53,13 @@ void bootlogo_clear_custom(void);
+ // when nothing could be shown.
+ bool bootlogo_show_now(bool dark, int accent);
+ 
++// The same decoders for other pictures that have to fit the screen (the
++// wallpaper). picture_save_cover_jpeg() scales and crops `image_path` (JPEG or
++// PNG) to cover width x height and writes it as a JPEG at `out_file`, leaving
++// the old file alone when anything fails; blocks, so off the UI thread.
++// picture_load_cover_rgb() reads such a file (or any picture) back as a
++// malloc'd width x height RGB888 buffer, or NULL.
++bool picture_save_cover_jpeg(const char *image_path, int width, int height, const char *out_file);
++uint8_t *picture_load_cover_rgb(const char *path, int width, int height);
++
+ #endif /* BOOTLOGO_H */
 diff --git a/sonix-player/src/system/device/power.c b/sonix-player/src/system/device/power.c
 index dc04117..b572741 100755
 --- a/sonix-player/src/system/device/power.c
@@ -82454,24 +82578,6 @@ index dc04117..b572741 100755
  	// Pause counts as a stopped state: the PCM is already released after five
  	// seconds ("DAC powered down" in the log) and resuming always reopens the
  	// device from scratch, route included, which is the path every unpause
-diff --git a/sonix-player/src/system/device/power.h b/sonix-player/src/system/device/power.h
-index 25594ef..caf224f 100755
---- a/sonix-player/src/system/device/power.h
-+++ b/sonix-player/src/system/device/power.h
-@@ -93,6 +93,13 @@ void display_set_rotated(bool rotated);
- // reuse is safe.
- uint16_t *display_capture_frame(int *out_w, int *out_h);
- 
-+// True when the framebuffer is 32 bits a pixel (XRGB8888) rather than the 16 of
-+// RGB565, see try_panned_display() in main.c. The interface is then drawn with
-+// 256 levels of each colour instead of 32 or 64, and the pictures the theme makes
-+// for itself (the backdrops, the hue slider's track) are made at that depth, and
-+// not dithered down to 16 bits as they must be otherwise.
-+bool display_is_deep_colour(void);
-+
- // --- Screen control (must be called on the LVGL/main thread) ---
- void power_screen_on(void);
- void power_screen_off(void);
 diff --git a/sonix-player/src/system/device/system.c b/sonix-player/src/system/device/system.c
 index ece65da..5a491e1 100755
 --- a/sonix-player/src/system/device/system.c
@@ -82497,6 +82603,61 @@ index ece65da..5a491e1 100755
  	case KEYMAP_ACTION_NONE:
  	default:
  		break;
+diff --git a/sonix-player/src/system/device/wallpaper.c b/sonix-player/src/system/device/wallpaper.c
+new file mode 100644
+index 0000000..ddf9a7e
+--- /dev/null
++++ b/sonix-player/src/system/device/wallpaper.c
+@@ -0,0 +1,20 @@
++#include "wallpaper.h"
++
++#include <stdio.h>
++#include <unistd.h>
++
++#include "bootlogo.h"
++
++bool wallpaper_exists(void) { return access(WALLPAPER_FILE, R_OK) == 0; }
++
++bool wallpaper_make(const char *image_path, int width, int height) {
++	bool ok = picture_save_cover_jpeg(image_path, width, height, WALLPAPER_FILE);
++	if (ok) {
++		printf("wallpaper: %s saved as the wallpaper\n", image_path);
++	} else {
++		fprintf(stderr, "wallpaper: cannot use %s\n", image_path ? image_path : "(null)");
++	}
++	return ok;
++}
++
++uint8_t *wallpaper_load(int width, int height) { return picture_load_cover_rgb(WALLPAPER_FILE, width, height); }
+diff --git a/sonix-player/src/system/device/wallpaper.h b/sonix-player/src/system/device/wallpaper.h
+new file mode 100644
+index 0000000..b286ea4
+--- /dev/null
++++ b/sonix-player/src/system/device/wallpaper.h
+@@ -0,0 +1,23 @@
++#ifndef WALLPAPER_H
++#define WALLPAPER_H
++
++#include <stdbool.h>
++#include <stdint.h>
++
++// The picture behind the interface (Appearance > Backdrop > Wallpaper). The one
++// the user picked from the Wallpaper folder of the microSD is kept, already
++// fitted to the screen, as a JPEG on the userdata partition, so the card does
++// not have to be in.
++#define WALLPAPER_FILE "/usr/data/wallpaper.jpeg"
++
++// Whether a wallpaper has been chosen.
++bool wallpaper_exists(void);
++
++// Fits `image_path` (JPEG or PNG) to width x height and keeps it as the
++// wallpaper. Blocks; call it off the UI thread. False leaves the old one as it was.
++bool wallpaper_make(const char *image_path, int width, int height);
++
++// The wallpaper as a malloc'd width x height RGB888 buffer, or NULL.
++uint8_t *wallpaper_load(int width, int height);
++
++#endif /* WALLPAPER_H */
 diff --git a/sonix-player/src/system/input/keymap.c b/sonix-player/src/system/input/keymap.c
 index 4aa6d42..05f77dd 100644
 --- a/sonix-player/src/system/input/keymap.c
