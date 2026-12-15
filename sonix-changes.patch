@@ -37,10 +37,10 @@ index cfd8f8e..0cca94f 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..7ab680d 100644
+index 82395c2..bdcffac 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-@@ -24,9 +24,25 @@ right = 右
+@@ -24,9 +24,27 @@ right = 右
  hide = 隐藏
  appearance_dark = 深色
  appearance_light = 浅色
@@ -63,10 +63,12 @@ index 82395c2..7ab680d 100644
 +appearance_backdrop_ribbons = 丝带
 +appearance_backdrop_spotlight = 聚光灯
 +appearance_backdrop_strength = 背景强度
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -80,7 +82,22 @@ index 82395c2..7ab680d 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -972,6 +995,7 @@ keymap_previous_track = 上一曲
+@@ -96,6 +121,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
+ bootlogo_working = 正在准备画面…
+ bootlogo_changed = 开机画面已更改
+ bootlogo_failed = 无法使用此图片
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = 正在读取…
+@@ -972,6 +1005,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -88,16 +105,16 @@ index 82395c2..7ab680d 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1385,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..6a76b8a 100644
+index a2548bd..aa9b467 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-@@ -24,9 +24,25 @@ right = Rechts
+@@ -24,9 +24,27 @@ right = Rechts
  hide = Aus
  appearance_dark = Dunkel
  appearance_light = Hell
@@ -120,10 +137,12 @@ index a2548bd..6a76b8a 100644
 +appearance_backdrop_ribbons = Bänder
 +appearance_backdrop_spotlight = Spot
 +appearance_backdrop_strength = Hintergrundstärke
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -137,7 +156,22 @@ index a2548bd..6a76b8a 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -972,6 +995,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -96,6 +121,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
+ bootlogo_working = Logo wird vorbereitet...
+ bootlogo_changed = Startlogo geändert
+ bootlogo_failed = Dieses Bild kann nicht verwendet werden
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Wird gelesen...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -145,16 +179,16 @@ index a2548bd..6a76b8a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1395,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..3715695 100644
+index 3dc3870..7ad46f7 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-@@ -24,9 +24,25 @@ right = Right
+@@ -24,9 +24,27 @@ right = Right
  hide = Hide
  appearance_dark = Dark
  appearance_light = Light
@@ -177,10 +211,12 @@ index 3dc3870..3715695 100644
 +appearance_backdrop_ribbons = Ribbons
 +appearance_backdrop_spotlight = Spotlight
 +appearance_backdrop_strength = Backdrop strength
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -194,7 +230,22 @@ index 3dc3870..3715695 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -972,6 +995,7 @@ keymap_previous_track = Previous track
+@@ -96,6 +121,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
+ bootlogo_working = Preparing the logo...
+ bootlogo_changed = Boot logo changed
+ bootlogo_failed = This picture cannot be used
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Reading...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -202,16 +253,16 @@ index 3dc3870..3715695 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..572ad1a 100644
+index d5ed2d9..79378e7 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -24,9 +24,25 @@ right = Derecha
+@@ -24,9 +24,27 @@ right = Derecha
  hide = Ocultar
  appearance_dark = Oscuro
  appearance_light = Claro
@@ -234,10 +285,12 @@ index d5ed2d9..572ad1a 100644
 +appearance_backdrop_ribbons = Cintas
 +appearance_backdrop_spotlight = Foco
 +appearance_backdrop_strength = Intensidad del fondo
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -251,7 +304,22 @@ index d5ed2d9..572ad1a 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -972,6 +995,7 @@ keymap_previous_track = Pista anterior
+@@ -96,6 +121,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
+ bootlogo_working = Preparando el logo...
+ bootlogo_changed = Logo de inicio cambiado
+ bootlogo_failed = Esta imagen no se puede usar
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Leyendo...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -259,16 +327,16 @@ index d5ed2d9..572ad1a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..1bd7759 100644
+index 47402bc..12c538b 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -24,9 +24,25 @@ right = Droite
+@@ -24,9 +24,27 @@ right = Droite
  hide = Masquer
  appearance_dark = Sombre
  appearance_light = Clair
@@ -291,10 +359,12 @@ index 47402bc..1bd7759 100644
 +appearance_backdrop_ribbons = Rubans
 +appearance_backdrop_spotlight = Projecteur
 +appearance_backdrop_strength = Intensité de l'arrière-plan
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -308,7 +378,22 @@ index 47402bc..1bd7759 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -972,6 +995,7 @@ keymap_previous_track = Piste précédente
+@@ -96,6 +121,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
+ bootlogo_working = Préparation du logo...
+ bootlogo_changed = Logo de démarrage modifié
+ bootlogo_failed = Cette image ne peut pas être utilisée
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lecture du dossier...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -316,16 +401,16 @@ index 47402bc..1bd7759 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..012292f 100644
+index 6ffc941..a1fa7c2 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-@@ -24,9 +24,25 @@ right = Destra
+@@ -24,9 +24,27 @@ right = Destra
  hide = Nascondi
  appearance_dark = Scuro
  appearance_light = Chiaro
@@ -348,10 +433,12 @@ index 6ffc941..012292f 100644
 +appearance_backdrop_ribbons = Nastri
 +appearance_backdrop_spotlight = Faro
 +appearance_backdrop_strength = Intensità dello sfondo
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -365,7 +452,22 @@ index 6ffc941..012292f 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -972,6 +995,7 @@ keymap_previous_track = Brano precedente
+@@ -96,6 +121,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
+ bootlogo_working = Preparazione del logo...
+ bootlogo_changed = Logo di avvio cambiato
+ bootlogo_failed = Questa immagine non si può usare
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lettura in corso...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -373,16 +475,16 @@ index 6ffc941..012292f 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..45361cf 100644
+index 9261005..5184aec 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-@@ -24,9 +24,25 @@ right = 右
+@@ -24,9 +24,27 @@ right = 右
  hide = 非表示
  appearance_dark = ダーク
  appearance_light = ライト
@@ -405,10 +507,12 @@ index 9261005..45361cf 100644
 +appearance_backdrop_ribbons = リボン
 +appearance_backdrop_spotlight = スポットライト
 +appearance_backdrop_strength = 背景の強さ
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -422,7 +526,22 @@ index 9261005..45361cf 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -972,6 +995,7 @@ keymap_previous_track = 前の曲へ
+@@ -96,6 +121,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
+ bootlogo_working = ロゴを準備中…
+ bootlogo_changed = 起動ロゴを変更しました
+ bootlogo_failed = この画像は使用できません
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = 読み込み中…
+@@ -972,6 +1005,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -430,16 +549,16 @@ index 9261005..45361cf 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1385,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1395,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..6bbfc6a 100644
+index 3d34378..0f6c164 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-@@ -24,9 +24,25 @@ right = Rechts
+@@ -24,9 +24,27 @@ right = Rechts
  hide = Verbergen
  appearance_dark = Donker
  appearance_light = Licht
@@ -462,10 +581,12 @@ index 3d34378..6bbfc6a 100644
 +appearance_backdrop_ribbons = Linten
 +appearance_backdrop_spotlight = Spot
 +appearance_backdrop_strength = Achtergrondsterkte
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -479,7 +600,22 @@ index 3d34378..6bbfc6a 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -972,6 +995,7 @@ keymap_previous_track = Vorige track
+@@ -96,6 +121,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
+ bootlogo_working = Logo voorbereiden...
+ bootlogo_changed = Opstartlogo gewijzigd
+ bootlogo_failed = Deze afbeelding kan niet worden gebruikt
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lezen...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -487,16 +623,16 @@ index 3d34378..6bbfc6a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..2d7cb19 100644
+index 72f0671..07f5df8 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-@@ -24,9 +24,25 @@ right = Prawo
+@@ -24,9 +24,27 @@ right = Prawo
  hide = Ukryj
  appearance_dark = Ciemny
  appearance_light = Jasny
@@ -519,10 +655,12 @@ index 72f0671..2d7cb19 100644
 +appearance_backdrop_ribbons = Wstęgi
 +appearance_backdrop_spotlight = Reflektor
 +appearance_backdrop_strength = Intensywność tła
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -536,7 +674,22 @@ index 72f0671..2d7cb19 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -972,6 +995,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -96,6 +121,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
+ bootlogo_working = Przygotowywanie logo...
+ bootlogo_changed = Zmieniono logo startowe
+ bootlogo_failed = Tego obrazu nie można użyć
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Odczytywanie...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -544,16 +697,16 @@ index 72f0671..2d7cb19 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..bd59065 100644
+index ee7c34f..aa145a2 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -24,9 +24,25 @@ right = Direita
+@@ -24,9 +24,27 @@ right = Direita
  hide = Ocultar
  appearance_dark = Escuro
  appearance_light = Claro
@@ -576,10 +729,12 @@ index ee7c34f..bd59065 100644
 +appearance_backdrop_ribbons = Fitas
 +appearance_backdrop_spotlight = Holofote
 +appearance_backdrop_strength = Intensidade do fundo
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -593,7 +748,22 @@ index ee7c34f..bd59065 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -972,6 +995,7 @@ keymap_previous_track = Faixa anterior
+@@ -96,6 +121,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
+ bootlogo_working = Preparando o logo...
+ bootlogo_changed = Logo de inicialização alterado
+ bootlogo_failed = Esta imagem não pode ser usada
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Lendo...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -601,16 +771,16 @@ index ee7c34f..bd59065 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..2ec909b 100644
+index d6a454d..f9ae25c 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,21 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,23 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -629,10 +799,12 @@ index d6a454d..2ec909b 100644
 +appearance_backdrop_ribbons = Ленты
 +appearance_backdrop_spotlight = Прожектор
 +appearance_backdrop_strength = Яркость фона
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -29,6 +44,7 @@ right = Справа
+@@ -29,6 +46,7 @@ right = Справа
  hide = Скрыть
  appearance_dark = Тёмная
  appearance_light = Светлая
@@ -640,7 +812,7 @@ index d6a454d..2ec909b 100644
  appearance = Внешний вид
  appearance_battery_percentage = Процент заряда
  appearance_statusbar_always = Всегда показывать строку состояния
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -654,7 +826,22 @@ index d6a454d..2ec909b 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -972,6 +995,7 @@ keymap_previous_track = Предыдущий трек
+@@ -96,6 +121,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
+ bootlogo_working = Подготовка логотипа...
+ bootlogo_changed = Логотип загрузки изменён
+ bootlogo_failed = Это изображение нельзя использовать
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Чтение...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -662,16 +849,16 @@ index d6a454d..2ec909b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..f16067b 100644
+index 7946970..c9fcca0 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -24,9 +24,25 @@ right = Vpravo
+@@ -24,9 +24,27 @@ right = Vpravo
  hide = Skrýt
  appearance_dark = Tmavý
  appearance_light = Světlý
@@ -694,10 +881,12 @@ index 7946970..f16067b 100644
 +appearance_backdrop_ribbons = Stuhy
 +appearance_backdrop_spotlight = Reflektor
 +appearance_backdrop_strength = Síla pozadí
++appearance_backdrop_wallpaper = Wallpaper
++appearance_wallpaper_brightness = Wallpaper brightness
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +82,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +84,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -711,7 +900,22 @@ index 7946970..f16067b 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -972,6 +995,7 @@ keymap_previous_track = Předchozí skladba
+@@ -96,6 +121,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
+ bootlogo_working = Příprava loga...
+ bootlogo_changed = Logo při spuštění změněno
+ bootlogo_failed = Tento obrázek nelze použít
++; --- wallpaperpage.c
++wallpaper = Wallpaper
++wallpaper_default = None
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
++wallpaper_empty = No pictures in the Wallpaper folder.
++wallpaper_working = Preparing the wallpaper...
++wallpaper_changed = Wallpaper changed
++wallpaper_failed = This picture cannot be used
+ 
+ ; --- browser.c
+ reading = Načítání...
+@@ -972,6 +1005,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -719,13 +923,13 @@ index 7946970..f16067b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1385,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1395,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..7e18db8 100644
+index 50fd6f0..9b88f13 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,27 @@ right = 右
@@ -777,7 +981,7 @@ index 50fd6f0..7e18db8 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -799,7 +1003,7 @@ index 50fd6f0..7e18db8 100644
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..991e0d5 100644
+index 469035d..85f6f04 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,27 @@ right = Rechts
@@ -851,7 +1055,7 @@ index 469035d..991e0d5 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -873,7 +1077,7 @@ index 469035d..991e0d5 100644
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..d50f288 100644
+index 32636ac..2d923a6 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,27 @@ right = Right
@@ -925,7 +1129,7 @@ index 32636ac..d50f288 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -947,7 +1151,7 @@ index 32636ac..d50f288 100644
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..a3eee8d 100644
+index e42f294..df19027 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,27 @@ right = Derecha
@@ -999,7 +1203,7 @@ index e42f294..a3eee8d 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1021,7 +1225,7 @@ index e42f294..a3eee8d 100644
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..75f90fd 100644
+index fd06ab6..25448cc 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,27 @@ right = Droite
@@ -1073,7 +1277,7 @@ index fd06ab6..75f90fd 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1095,7 +1299,7 @@ index fd06ab6..75f90fd 100644
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..1db373d 100644
+index 2d79a0a..8551958 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,27 @@ right = Destra
@@ -1147,7 +1351,7 @@ index 2d79a0a..1db373d 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1169,7 +1373,7 @@ index 2d79a0a..1db373d 100644
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..3c33983 100644
+index b2f5662..964a2a6 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,27 @@ right = 右
@@ -1221,7 +1425,7 @@ index b2f5662..3c33983 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1243,7 +1447,7 @@ index b2f5662..3c33983 100644
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..7c90e48 100644
+index b08b489..0496dd2 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,27 @@ right = Rechts
@@ -1295,7 +1499,7 @@ index b08b489..7c90e48 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1317,7 +1521,7 @@ index b08b489..7c90e48 100644
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..6399bf0 100644
+index 9768b6e..e8334d6 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,27 @@ right = Prawo
@@ -1369,7 +1573,7 @@ index 9768b6e..6399bf0 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1391,7 +1595,7 @@ index 9768b6e..6399bf0 100644
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..3cd45e3 100644
+index b7afe1e..36c16ba 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,27 @@ right = Direita
@@ -1443,7 +1647,7 @@ index b7afe1e..3cd45e3 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1465,7 +1669,7 @@ index b7afe1e..3cd45e3 100644
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..4770f43 100644
+index d12591e..b781240 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,23 @@ appearance_clock_position = Положение часов
@@ -1521,7 +1725,7 @@ index d12591e..4770f43 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -1543,7 +1747,7 @@ index d12591e..4770f43 100644
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..ae512e1 100644
+index 09c3fb9..211cd6d 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,27 @@ right = Vpravo
@@ -1595,7 +1799,7 @@ index 09c3fb9..ae512e1 100644
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
-+wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen.
++wallpaper_note = Your own pictures go in the Wallpaper folder on the microSD, as JPEG or PNG: they are cropped to fill the screen. The picture stays on the player once chosen, and each theme keeps its own.
 +wallpaper_empty = No pictures in the Wallpaper folder.
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
@@ -2750,10 +2954,10 @@ index 4474f3c..cdfe7e3 100755
  
 diff --git a/sonix-player/src/gui/settings/wallpaperpage.c b/sonix-player/src/gui/settings/wallpaperpage.c
 new file mode 100644
-index 0000000..1a5ba76
+index 0000000..93c3b12
 --- /dev/null
 +++ b/sonix-player/src/gui/settings/wallpaperpage.c
-@@ -0,0 +1,221 @@
+@@ -0,0 +1,230 @@
 +#include "wallpaperpage.h"
 +
 +#include "src/gui/fonts/fonts.h"
@@ -2806,6 +3010,7 @@ index 0000000..1a5ba76
 +typedef struct {
 +	char path[PATH_MAX];
 +	char name[NAME_MAX_LEN];
++	int slot; // the theme the picture is for
 +	bool ok;
 +} job_t;
 +
@@ -2838,9 +3043,16 @@ index 0000000..1a5ba76
 +	qsort(names, (size_t)count, NAME_MAX_LEN, compare_names);
 +}
 +
++// The name of the picture each theme has, kept per theme like the picture.
++static const char *chosen_key(void) {
++	static const char *const KEYS[WALLPAPER_SLOTS] = {"wallpaper_file_0", "wallpaper_file_1", "wallpaper_file_2"};
++	int mode = theme_get_mode();
++	return KEYS[mode >= 0 && mode < WALLPAPER_SLOTS ? mode : 0];
++}
++
 +static void paint_checks(void) {
-+	bool custom = wallpaper_exists();
-+	const char *chosen = config_get("ui", "wallpaper_file", "");
++	bool custom = wallpaper_exists(theme_get_mode());
++	const char *chosen = config_get("ui", chosen_key(), "");
 +	lv_obj_set_hidden(default_check, custom);
 +	for (int i = 0; i < count; i++) {
 +		lv_obj_set_hidden(checks[i], !custom || strcmp(names[i], chosen) != 0);
@@ -2864,7 +3076,7 @@ index 0000000..1a5ba76
 +	busy = false;
 +	toast_busy_end();
 +	if (job->ok) {
-+		config_set("ui", "wallpaper_file", job->name);
++		config_set("ui", chosen_key(), job->name);
 +		config_save();
 +		theme_wallpaper_changed();
 +		toast_success("wallpaper_changed");
@@ -2878,7 +3090,7 @@ index 0000000..1a5ba76
 +static void *job_main(void *arg) {
 +	job_t *job = arg;
 +	thread_be_low_priority("wallpaper");
-+	job->ok = wallpaper_make(job->path, logo_w, logo_h);
++	job->ok = wallpaper_make(job->slot, job->path, logo_w, logo_h);
 +	// The page stays busy until the answer arrives, so it has to arrive.
 +	while (!gui_post(job_done, job)) {
 +		usleep(50 * 1000);
@@ -2901,6 +3113,7 @@ index 0000000..1a5ba76
 +		return;
 +	}
 +	snprintf(job->name, sizeof(job->name), "%s", names[index]);
++	job->slot = theme_get_mode();
 +
 +	pthread_t thread;
 +	if (pthread_create(&thread, NULL, job_main, job) != 0) {
@@ -2915,12 +3128,12 @@ index 0000000..1a5ba76
 +
 +static void default_cb(lv_event_t *e) {
 +	(void)e;
-+	if (busy || switcher_back_drag_active() || !wallpaper_exists()) {
++	if (busy || switcher_back_drag_active() || !wallpaper_exists(theme_get_mode())) {
 +		return;
 +	}
-+	remove(WALLPAPER_FILE);
++	wallpaper_remove(theme_get_mode());
 +	theme_wallpaper_changed();
-+	config_set("ui", "wallpaper_file", "");
++	config_set("ui", chosen_key(), "");
 +	config_save();
 +	paint_checks();
 +}
@@ -80353,7 +80566,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..c0dec38 100755
+index 14d244e..eb8ee37 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -1,10 +1,15 @@
@@ -80406,7 +80619,7 @@ index 14d244e..c0dec38 100755
  };
  
  // Adwaita light: window #fafafa, cards white, pressed = black at 8%%, text
-@@ -48,18 +59,86 @@ static theme_palette_t palette_light = {
+@@ -48,18 +59,87 @@ static theme_palette_t palette_light = {
  	.text_secondary = LV_COLOR_MAKE(115, 115, 115),
  	.accent = LV_COLOR_MAKE(53, 132, 228),
  	.dark = false,
@@ -80474,8 +80687,8 @@ index 14d244e..c0dec38 100755
 +static int backdrop_strength = BACKDROP_DEFAULT_STRENGTH;
 +
 +// The wallpaper, the last backdrop: the user's own picture (wallpaper.h), shown
-+// at a brightness of 10-100 per cent. The picture is the same on every theme;
-+// the brightness is part of each theme's remembered look.
++// at a brightness of 10-100 per cent. Each theme has its own picture, and the
++// brightness is part of its remembered look.
 +#define BACKDROP_WALLPAPER THEME_BACKDROP_WALLPAPER
 +#define WALLPAPER_BRIGHTNESS_DEFAULT 4 // step 4 = 50 per cent
 +static int wallpaper_brightness = WALLPAPER_BRIGHTNESS_DEFAULT;
@@ -80483,6 +80696,7 @@ index 14d244e..c0dec38 100755
 +// the brightness can be redone without decoding the file again.
 +static uint8_t *wallpaper_rgb;
 +static int wallpaper_w, wallpaper_h;
++static int wallpaper_slot = -1; // the theme whose picture wallpaper_rgb holds
 +static bool hue_dragging; // the accent slider is moving: see apply_backdrop()
 +
 +// The cards and the navigation tiles can be glass: the card colour at a
@@ -80497,7 +80711,7 @@ index 14d244e..c0dec38 100755
  // The tinted copy of whichever preset is chosen. Rebuilt on every theme,
  // accent or tint change; `active` points here while the tint is on.
  static theme_palette_t tinted;
-@@ -76,8 +155,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+@@ -76,8 +156,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
  	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
  	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
  };
@@ -80633,7 +80847,7 @@ index 14d244e..c0dec38 100755
  lv_color_t theme_accent_preset(int index) {
  	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
-@@ -146,18 +352,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
+@@ -146,18 +353,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
  
  // Points `active` at the chosen preset, or at a tinted copy of it.
  static void rebuild_active(void) {
@@ -80663,7 +80877,7 @@ index 14d244e..c0dec38 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +379,503 @@ static void rebuild_active(void) {
+@@ -166,15 +380,504 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -81072,11 +81286,12 @@ index 14d244e..c0dec38 100755
 +	if (!ensure_backdrop_buffer(&w, &h)) {
 +		return false;
 +	}
-+	if (!wallpaper_rgb || wallpaper_w != w || wallpaper_h != h) {
++	if (!wallpaper_rgb || wallpaper_w != w || wallpaper_h != h || wallpaper_slot != theme_mode) {
 +		release_wallpaper();
-+		wallpaper_rgb = wallpaper_exists() ? wallpaper_load(w, h) : NULL;
++		wallpaper_rgb = wallpaper_exists(theme_mode) ? wallpaper_load(theme_mode, w, h) : NULL;
 +		wallpaper_w = w;
 +		wallpaper_h = h;
++		wallpaper_slot = theme_mode;
 +	}
 +	if (!wallpaper_rgb) {
 +		return false;
@@ -81170,7 +81385,7 @@ index 14d244e..c0dec38 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +886,7 @@ static void apply_palette(void) {
+@@ -185,6 +888,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -81178,7 +81393,7 @@ index 14d244e..c0dec38 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +907,14 @@ void theme_init(void) {
+@@ -205,6 +909,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -81193,7 +81408,7 @@ index 14d244e..c0dec38 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,17 +933,57 @@ void theme_init(void) {
+@@ -223,17 +935,57 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -81254,7 +81469,7 @@ index 14d244e..c0dec38 100755
  
  	rebuild_active();
  	apply_palette();
-@@ -278,12 +1028,7 @@ const theme_palette_t *theme(void) { return active; }
+@@ -278,12 +1030,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -81268,7 +81483,7 @@ index 14d244e..c0dec38 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1119,136 @@ static void refresh_all(void) {
+@@ -374,31 +1121,136 @@ static void refresh_all(void) {
  	}
  }
  
@@ -81409,7 +81624,7 @@ index 14d244e..c0dec38 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1256,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1258,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -81451,7 +81666,7 @@ index 14d244e..c0dec38 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1306,102 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1308,102 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -81555,7 +81770,7 @@ index 14d244e..c0dec38 100755
 +	refresh_all();
 +}
 diff --git a/sonix-player/src/gui/shell/theme.h b/sonix-player/src/gui/shell/theme.h
-index 1beaa2d..700fd57 100755
+index 1beaa2d..79c4690 100755
 --- a/sonix-player/src/gui/shell/theme.h
 +++ b/sonix-player/src/gui/shell/theme.h
 @@ -5,8 +5,9 @@
@@ -81646,7 +81861,7 @@ index 1beaa2d..700fd57 100755
  void theme_set_dark(bool dark);
  
  // The dynamic tint (Appearance > Dynamic tint): the neutral colours --
-@@ -90,4 +132,50 @@ void theme_set_dark(bool dark);
+@@ -90,4 +132,51 @@ void theme_set_dark(bool dark);
  bool theme_dynamic_tint(void);
  void theme_set_dynamic_tint(bool on);
  
@@ -81684,7 +81899,8 @@ index 1beaa2d..700fd57 100755
 +void theme_set_backdrop_strength(int step, bool commit);
 +
 +// The wallpaper backdrop: the picture picked in Appearance > Wallpaper, shown at
-+// a brightness of 10-100 per cent (step 0-9, 5 is 60). `commit` is false while
++// a brightness of 10-100 per cent (step 0-9, 5 is 60); every theme has its own
++// picture. `commit` is false while
 +// the slider moves. theme_wallpaper_changed() is called when a new picture has
 +// been put in place. The brightness is part of each theme's remembered look.
 +#define THEME_WALLPAPER_STEPS 10
@@ -82605,10 +82821,10 @@ index ece65da..5a491e1 100755
  		break;
 diff --git a/sonix-player/src/system/device/wallpaper.c b/sonix-player/src/system/device/wallpaper.c
 new file mode 100644
-index 0000000..ddf9a7e
+index 0000000..affe2b3
 --- /dev/null
 +++ b/sonix-player/src/system/device/wallpaper.c
-@@ -0,0 +1,20 @@
+@@ -0,0 +1,42 @@
 +#include "wallpaper.h"
 +
 +#include <stdio.h>
@@ -82616,46 +82832,73 @@ index 0000000..ddf9a7e
 +
 +#include "bootlogo.h"
 +
-+bool wallpaper_exists(void) { return access(WALLPAPER_FILE, R_OK) == 0; }
++static bool slot_path(int slot, char *out, size_t size) {
++	if (slot < 0 || slot >= WALLPAPER_SLOTS) {
++		return false;
++	}
++	snprintf(out, size, "/usr/data/wallpaper-%d.jpeg", slot);
++	return true;
++}
 +
-+bool wallpaper_make(const char *image_path, int width, int height) {
-+	bool ok = picture_save_cover_jpeg(image_path, width, height, WALLPAPER_FILE);
++bool wallpaper_exists(int slot) {
++	char path[64];
++	return slot_path(slot, path, sizeof(path)) && access(path, R_OK) == 0;
++}
++
++bool wallpaper_make(int slot, const char *image_path, int width, int height) {
++	char path[64];
++	bool ok = slot_path(slot, path, sizeof(path)) && picture_save_cover_jpeg(image_path, width, height, path);
 +	if (ok) {
-+		printf("wallpaper: %s saved as the wallpaper\n", image_path);
++		printf("wallpaper: %s saved as the wallpaper of theme %d\n", image_path, slot);
 +	} else {
 +		fprintf(stderr, "wallpaper: cannot use %s\n", image_path ? image_path : "(null)");
 +	}
 +	return ok;
 +}
 +
-+uint8_t *wallpaper_load(int width, int height) { return picture_load_cover_rgb(WALLPAPER_FILE, width, height); }
++uint8_t *wallpaper_load(int slot, int width, int height) {
++	char path[64];
++	return slot_path(slot, path, sizeof(path)) ? picture_load_cover_rgb(path, width, height) : NULL;
++}
++
++void wallpaper_remove(int slot) {
++	char path[64];
++	if (slot_path(slot, path, sizeof(path))) {
++		remove(path);
++	}
++}
 diff --git a/sonix-player/src/system/device/wallpaper.h b/sonix-player/src/system/device/wallpaper.h
 new file mode 100644
-index 0000000..b286ea4
+index 0000000..b5687a6
 --- /dev/null
 +++ b/sonix-player/src/system/device/wallpaper.h
-@@ -0,0 +1,23 @@
+@@ -0,0 +1,28 @@
 +#ifndef WALLPAPER_H
 +#define WALLPAPER_H
 +
 +#include <stdbool.h>
 +#include <stdint.h>
 +
-+// The picture behind the interface (Appearance > Backdrop > Wallpaper). The one
-+// the user picked from the Wallpaper folder of the microSD is kept, already
-+// fitted to the screen, as a JPEG on the userdata partition, so the card does
-+// not have to be in.
-+#define WALLPAPER_FILE "/usr/data/wallpaper.jpeg"
++// The picture behind the interface (Appearance > Backdrop > Wallpaper). Each
++// theme has its own: the one picked from the Wallpaper folder of the microSD is
++// kept, already fitted to the screen, as a JPEG on the userdata partition, so
++// the card does not have to be in. `slot` is the theme (0 dark, 1 balance,
++// 2 light, as theme_get_mode()).
++#define WALLPAPER_SLOTS 3
 +
-+// Whether a wallpaper has been chosen.
-+bool wallpaper_exists(void);
++// Whether that slot has a wallpaper chosen.
++bool wallpaper_exists(int slot);
 +
 +// Fits `image_path` (JPEG or PNG) to width x height and keeps it as the
-+// wallpaper. Blocks; call it off the UI thread. False leaves the old one as it was.
-+bool wallpaper_make(const char *image_path, int width, int height);
++// wallpaper of `slot`. Blocks; call it off the UI thread. False leaves the old
++// one as it was.
++bool wallpaper_make(int slot, const char *image_path, int width, int height);
 +
-+// The wallpaper as a malloc'd width x height RGB888 buffer, or NULL.
-+uint8_t *wallpaper_load(int width, int height);
++// The wallpaper of `slot` as a malloc'd width x height RGB888 buffer, or NULL.
++uint8_t *wallpaper_load(int slot, int width, int height);
++
++// Takes the wallpaper of `slot` away.
++void wallpaper_remove(int slot);
 +
 +#endif /* WALLPAPER_H */
 diff --git a/sonix-player/src/system/input/keymap.c b/sonix-player/src/system/input/keymap.c
