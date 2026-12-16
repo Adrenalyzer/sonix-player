@@ -37,10 +37,10 @@ index cfd8f8e..0cca94f 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..bdcffac 100644
+index 82395c2..8e467bb 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-@@ -24,9 +24,27 @@ right = 右
+@@ -24,9 +24,28 @@ right = 右
  hide = 隐藏
  appearance_dark = 深色
  appearance_light = 浅色
@@ -65,10 +65,11 @@ index 82395c2..bdcffac 100644
 +appearance_backdrop_strength = 背景强度
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -82,7 +83,7 @@ index 82395c2..bdcffac 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -96,6 +121,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
+@@ -96,6 +122,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
  bootlogo_working = 正在准备画面…
  bootlogo_changed = 开机画面已更改
  bootlogo_failed = 无法使用此图片
@@ -97,7 +98,7 @@ index 82395c2..bdcffac 100644
  
  ; --- browser.c
  reading = 正在读取…
-@@ -972,6 +1005,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +1006,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -105,16 +106,16 @@ index 82395c2..bdcffac 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1395,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..aa9b467 100644
+index a2548bd..3e2e4f5 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-@@ -24,9 +24,27 @@ right = Rechts
+@@ -24,9 +24,28 @@ right = Rechts
  hide = Aus
  appearance_dark = Dunkel
  appearance_light = Hell
@@ -139,10 +140,11 @@ index a2548bd..aa9b467 100644
 +appearance_backdrop_strength = Hintergrundstärke
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -156,7 +158,7 @@ index a2548bd..aa9b467 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -96,6 +121,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
  bootlogo_working = Logo wird vorbereitet...
  bootlogo_changed = Startlogo geändert
  bootlogo_failed = Dieses Bild kann nicht verwendet werden
@@ -171,7 +173,7 @@ index a2548bd..aa9b467 100644
  
  ; --- browser.c
  reading = Wird gelesen...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +1006,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -179,16 +181,16 @@ index a2548bd..aa9b467 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1396,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..7ad46f7 100644
+index 3dc3870..7e502d5 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-@@ -24,9 +24,27 @@ right = Right
+@@ -24,9 +24,28 @@ right = Right
  hide = Hide
  appearance_dark = Dark
  appearance_light = Light
@@ -213,10 +215,11 @@ index 3dc3870..7ad46f7 100644
 +appearance_backdrop_strength = Backdrop strength
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -230,7 +233,7 @@ index 3dc3870..7ad46f7 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -96,6 +121,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
+@@ -96,6 +122,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
  bootlogo_working = Preparing the logo...
  bootlogo_changed = Boot logo changed
  bootlogo_failed = This picture cannot be used
@@ -245,7 +248,7 @@ index 3dc3870..7ad46f7 100644
  
  ; --- browser.c
  reading = Reading...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +1006,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -253,16 +256,16 @@ index 3dc3870..7ad46f7 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..79378e7 100644
+index d5ed2d9..cf44130 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -24,9 +24,27 @@ right = Derecha
+@@ -24,9 +24,28 @@ right = Derecha
  hide = Ocultar
  appearance_dark = Oscuro
  appearance_light = Claro
@@ -287,10 +290,11 @@ index d5ed2d9..79378e7 100644
 +appearance_backdrop_strength = Intensidad del fondo
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -304,7 +308,7 @@ index d5ed2d9..79378e7 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -96,6 +121,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
  bootlogo_working = Preparando el logo...
  bootlogo_changed = Logo de inicio cambiado
  bootlogo_failed = Esta imagen no se puede usar
@@ -319,7 +323,7 @@ index d5ed2d9..79378e7 100644
  
  ; --- browser.c
  reading = Leyendo...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +1006,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -327,16 +331,16 @@ index d5ed2d9..79378e7 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..12c538b 100644
+index 47402bc..919b59b 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -24,9 +24,27 @@ right = Droite
+@@ -24,9 +24,28 @@ right = Droite
  hide = Masquer
  appearance_dark = Sombre
  appearance_light = Clair
@@ -361,10 +365,11 @@ index 47402bc..12c538b 100644
 +appearance_backdrop_strength = Intensité de l'arrière-plan
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -378,7 +383,7 @@ index 47402bc..12c538b 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -96,6 +121,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
  bootlogo_working = Préparation du logo...
  bootlogo_changed = Logo de démarrage modifié
  bootlogo_failed = Cette image ne peut pas être utilisée
@@ -393,7 +398,7 @@ index 47402bc..12c538b 100644
  
  ; --- browser.c
  reading = Lecture du dossier...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +1006,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -401,16 +406,16 @@ index 47402bc..12c538b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..a1fa7c2 100644
+index 6ffc941..509f233 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-@@ -24,9 +24,27 @@ right = Destra
+@@ -24,9 +24,28 @@ right = Destra
  hide = Nascondi
  appearance_dark = Scuro
  appearance_light = Chiaro
@@ -435,10 +440,11 @@ index 6ffc941..a1fa7c2 100644
 +appearance_backdrop_strength = Intensità dello sfondo
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -452,7 +458,7 @@ index 6ffc941..a1fa7c2 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -96,6 +121,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
  bootlogo_working = Preparazione del logo...
  bootlogo_changed = Logo di avvio cambiato
  bootlogo_failed = Questa immagine non si può usare
@@ -467,7 +473,7 @@ index 6ffc941..a1fa7c2 100644
  
  ; --- browser.c
  reading = Lettura in corso...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +1006,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -475,16 +481,16 @@ index 6ffc941..a1fa7c2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..5184aec 100644
+index 9261005..8d95a77 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-@@ -24,9 +24,27 @@ right = 右
+@@ -24,9 +24,28 @@ right = 右
  hide = 非表示
  appearance_dark = ダーク
  appearance_light = ライト
@@ -509,10 +515,11 @@ index 9261005..5184aec 100644
 +appearance_backdrop_strength = 背景の強さ
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -526,7 +533,7 @@ index 9261005..5184aec 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -96,6 +121,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
+@@ -96,6 +122,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
  bootlogo_working = ロゴを準備中…
  bootlogo_changed = 起動ロゴを変更しました
  bootlogo_failed = この画像は使用できません
@@ -541,7 +548,7 @@ index 9261005..5184aec 100644
  
  ; --- browser.c
  reading = 読み込み中…
-@@ -972,6 +1005,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +1006,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -549,16 +556,16 @@ index 9261005..5184aec 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1395,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1396,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..0f6c164 100644
+index 3d34378..62a6b0c 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-@@ -24,9 +24,27 @@ right = Rechts
+@@ -24,9 +24,28 @@ right = Rechts
  hide = Verbergen
  appearance_dark = Donker
  appearance_light = Licht
@@ -583,10 +590,11 @@ index 3d34378..0f6c164 100644
 +appearance_backdrop_strength = Achtergrondsterkte
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -600,7 +608,7 @@ index 3d34378..0f6c164 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -96,6 +121,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
  bootlogo_working = Logo voorbereiden...
  bootlogo_changed = Opstartlogo gewijzigd
  bootlogo_failed = Deze afbeelding kan niet worden gebruikt
@@ -615,7 +623,7 @@ index 3d34378..0f6c164 100644
  
  ; --- browser.c
  reading = Lezen...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +1006,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -623,16 +631,16 @@ index 3d34378..0f6c164 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..07f5df8 100644
+index 72f0671..b19f980 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-@@ -24,9 +24,27 @@ right = Prawo
+@@ -24,9 +24,28 @@ right = Prawo
  hide = Ukryj
  appearance_dark = Ciemny
  appearance_light = Jasny
@@ -657,10 +665,11 @@ index 72f0671..07f5df8 100644
 +appearance_backdrop_strength = Intensywność tła
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -674,7 +683,7 @@ index 72f0671..07f5df8 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -96,6 +121,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
  bootlogo_working = Przygotowywanie logo...
  bootlogo_changed = Zmieniono logo startowe
  bootlogo_failed = Tego obrazu nie można użyć
@@ -689,7 +698,7 @@ index 72f0671..07f5df8 100644
  
  ; --- browser.c
  reading = Odczytywanie...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +1006,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -697,16 +706,16 @@ index 72f0671..07f5df8 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..aa145a2 100644
+index ee7c34f..6a7a257 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -24,9 +24,27 @@ right = Direita
+@@ -24,9 +24,28 @@ right = Direita
  hide = Ocultar
  appearance_dark = Escuro
  appearance_light = Claro
@@ -731,10 +740,11 @@ index ee7c34f..aa145a2 100644
 +appearance_backdrop_strength = Intensidade do fundo
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -748,7 +758,7 @@ index ee7c34f..aa145a2 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -96,6 +121,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
  bootlogo_working = Preparando o logo...
  bootlogo_changed = Logo de inicialização alterado
  bootlogo_failed = Esta imagem não pode ser usada
@@ -763,7 +773,7 @@ index ee7c34f..aa145a2 100644
  
  ; --- browser.c
  reading = Lendo...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +1006,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -771,16 +781,16 @@ index ee7c34f..aa145a2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..f9ae25c 100644
+index d6a454d..4d2add1 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,23 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -801,10 +811,11 @@ index d6a454d..f9ae25c 100644
 +appearance_backdrop_strength = Яркость фона
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -29,6 +46,7 @@ right = Справа
+@@ -29,6 +47,7 @@ right = Справа
  hide = Скрыть
  appearance_dark = Тёмная
  appearance_light = Светлая
@@ -812,7 +823,7 @@ index d6a454d..f9ae25c 100644
  appearance = Внешний вид
  appearance_battery_percentage = Процент заряда
  appearance_statusbar_always = Всегда показывать строку состояния
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -826,7 +837,7 @@ index d6a454d..f9ae25c 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -96,6 +121,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
+@@ -96,6 +122,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
  bootlogo_working = Подготовка логотипа...
  bootlogo_changed = Логотип загрузки изменён
  bootlogo_failed = Это изображение нельзя использовать
@@ -841,7 +852,7 @@ index d6a454d..f9ae25c 100644
  
  ; --- browser.c
  reading = Чтение...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +1006,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -849,16 +860,16 @@ index d6a454d..f9ae25c 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..c9fcca0 100644
+index 7946970..9d384e8 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -24,9 +24,27 @@ right = Vpravo
+@@ -24,9 +24,28 @@ right = Vpravo
  hide = Skrýt
  appearance_dark = Tmavý
  appearance_light = Světlý
@@ -883,10 +894,11 @@ index 7946970..c9fcca0 100644
 +appearance_backdrop_strength = Síla pozadí
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -900,7 +912,7 @@ index 7946970..c9fcca0 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -96,6 +121,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
+@@ -96,6 +122,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
  bootlogo_working = Příprava loga...
  bootlogo_changed = Logo při spuštění změněno
  bootlogo_failed = Tento obrázek nelze použít
@@ -915,7 +927,7 @@ index 7946970..c9fcca0 100644
  
  ; --- browser.c
  reading = Načítání...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +1006,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -923,16 +935,16 @@ index 7946970..c9fcca0 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..9b88f13 100644
+index 50fd6f0..f95259f 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-@@ -24,9 +24,27 @@ right = 右
+@@ -24,9 +24,28 @@ right = 右
  hide = 隐藏
  appearance_dark = 深色
  appearance_light = 浅色
@@ -957,10 +969,11 @@ index 50fd6f0..9b88f13 100644
 +appearance_backdrop_strength = 背景强度
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = 文字大小
  appearance_text_normal = 标准
  appearance_text_large = 大
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = 音乐睡眠定时
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = 音乐睡眠定时
  quickpanel_sleep_audiobook = 有声书睡眠定时
  quickpanel_sleep_podcast = 播客睡眠定时
  quickpanel_sleep_no_length = 请先为此睡眠定时选择时长。
@@ -974,7 +987,7 @@ index 50fd6f0..9b88f13 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -96,6 +121,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
+@@ -96,6 +122,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
  bootlogo_working = 正在准备画面…
  bootlogo_changed = 开机画面已更改
  bootlogo_failed = 无法使用此图片
@@ -989,7 +1002,7 @@ index 50fd6f0..9b88f13 100644
  
  ; --- browser.c
  reading = 正在读取…
-@@ -972,6 +1005,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +1006,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -997,16 +1010,16 @@ index 50fd6f0..9b88f13 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1395,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..85f6f04 100644
+index 469035d..7d81774 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-@@ -24,9 +24,27 @@ right = Rechts
+@@ -24,9 +24,28 @@ right = Rechts
  hide = Aus
  appearance_dark = Dunkel
  appearance_light = Hell
@@ -1031,10 +1044,11 @@ index 469035d..85f6f04 100644
 +appearance_backdrop_strength = Hintergrundstärke
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Textgröße
  appearance_text_normal = Normal
  appearance_text_large = Groß
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Sleeptimer Musik
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Sleeptimer Musik
  quickpanel_sleep_audiobook = Sleeptimer Hörbücher
  quickpanel_sleep_podcast = Sleeptimer Podcasts
  quickpanel_sleep_no_length = Zuerst eine Dauer für diesen Sleeptimer wählen.
@@ -1048,7 +1062,7 @@ index 469035d..85f6f04 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -96,6 +121,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
  bootlogo_working = Logo wird vorbereitet...
  bootlogo_changed = Startlogo geändert
  bootlogo_failed = Dieses Bild kann nicht verwendet werden
@@ -1063,7 +1077,7 @@ index 469035d..85f6f04 100644
  
  ; --- browser.c
  reading = Wird gelesen...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +1006,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -1071,16 +1085,16 @@ index 469035d..85f6f04 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1396,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..2d923a6 100644
+index 32636ac..7dd615d 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-@@ -24,9 +24,27 @@ right = Right
+@@ -24,9 +24,28 @@ right = Right
  hide = Hide
  appearance_dark = Dark
  appearance_light = Light
@@ -1105,10 +1119,11 @@ index 32636ac..2d923a6 100644
 +appearance_backdrop_strength = Backdrop strength
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Text size
  appearance_text_normal = Normal
  appearance_text_large = Large
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Music sleep timer
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Music sleep timer
  quickpanel_sleep_audiobook = Audiobook sleep timer
  quickpanel_sleep_podcast = Podcast sleep timer
  quickpanel_sleep_no_length = Choose a length for this sleep timer first.
@@ -1122,7 +1137,7 @@ index 32636ac..2d923a6 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -96,6 +121,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
+@@ -96,6 +122,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
  bootlogo_working = Preparing the logo...
  bootlogo_changed = Boot logo changed
  bootlogo_failed = This picture cannot be used
@@ -1137,7 +1152,7 @@ index 32636ac..2d923a6 100644
  
  ; --- browser.c
  reading = Reading...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +1006,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -1145,16 +1160,16 @@ index 32636ac..2d923a6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..df19027 100644
+index e42f294..e16f477 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-@@ -24,9 +24,27 @@ right = Derecha
+@@ -24,9 +24,28 @@ right = Derecha
  hide = Ocultar
  appearance_dark = Oscuro
  appearance_light = Claro
@@ -1179,10 +1194,11 @@ index e42f294..df19027 100644
 +appearance_backdrop_strength = Intensidad del fondo
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Tamaño del texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador música
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Temporizador música
  quickpanel_sleep_audiobook = Temporizador audiolibros
  quickpanel_sleep_podcast = Temporizador pódcast
  quickpanel_sleep_no_length = Elige antes una duración para este temporizador.
@@ -1196,7 +1212,7 @@ index e42f294..df19027 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -96,6 +121,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
  bootlogo_working = Preparando el logo...
  bootlogo_changed = Logo de inicio cambiado
  bootlogo_failed = Esta imagen no se puede usar
@@ -1211,7 +1227,7 @@ index e42f294..df19027 100644
  
  ; --- browser.c
  reading = Leyendo...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +1006,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -1219,16 +1235,16 @@ index e42f294..df19027 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..25448cc 100644
+index fd06ab6..184c721 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-@@ -24,9 +24,27 @@ right = Droite
+@@ -24,9 +24,28 @@ right = Droite
  hide = Masquer
  appearance_dark = Sombre
  appearance_light = Clair
@@ -1253,10 +1269,11 @@ index fd06ab6..25448cc 100644
 +appearance_backdrop_strength = Intensité de l'arrière-plan
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Taille du texte
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Minuteur musique
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Minuteur musique
  quickpanel_sleep_audiobook = Minuteur livres audio
  quickpanel_sleep_podcast = Minuteur podcasts
  quickpanel_sleep_no_length = Choisissez d'abord une durée pour ce minuteur.
@@ -1270,7 +1287,7 @@ index fd06ab6..25448cc 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -96,6 +121,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
  bootlogo_working = Préparation du logo...
  bootlogo_changed = Logo de démarrage modifié
  bootlogo_failed = Cette image ne peut pas être utilisée
@@ -1285,7 +1302,7 @@ index fd06ab6..25448cc 100644
  
  ; --- browser.c
  reading = Lecture du dossier...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +1006,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -1293,16 +1310,16 @@ index fd06ab6..25448cc 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..8551958 100644
+index 2d79a0a..18ede41 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-@@ -24,9 +24,27 @@ right = Destra
+@@ -24,9 +24,28 @@ right = Destra
  hide = Nascondi
  appearance_dark = Scuro
  appearance_light = Chiaro
@@ -1327,10 +1344,11 @@ index 2d79a0a..8551958 100644
 +appearance_backdrop_strength = Intensità dello sfondo
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Dimensione del testo
  appearance_text_normal = Normale
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Timer sonno musica
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Timer sonno musica
  quickpanel_sleep_audiobook = Timer sonno audiolibri
  quickpanel_sleep_podcast = Timer sonno podcast
  quickpanel_sleep_no_length = Scegli prima una durata per questo timer sonno.
@@ -1344,7 +1362,7 @@ index 2d79a0a..8551958 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -96,6 +121,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
  bootlogo_working = Preparazione del logo...
  bootlogo_changed = Logo di avvio cambiato
  bootlogo_failed = Questa immagine non si può usare
@@ -1359,7 +1377,7 @@ index 2d79a0a..8551958 100644
  
  ; --- browser.c
  reading = Lettura in corso...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +1006,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -1367,16 +1385,16 @@ index 2d79a0a..8551958 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..964a2a6 100644
+index b2f5662..071eda2 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-@@ -24,9 +24,27 @@ right = 右
+@@ -24,9 +24,28 @@ right = 右
  hide = 非表示
  appearance_dark = ダーク
  appearance_light = ライト
@@ -1401,10 +1419,11 @@ index b2f5662..964a2a6 100644
 +appearance_backdrop_strength = 背景の強さ
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = 文字サイズ
  appearance_text_normal = 標準
  appearance_text_large = 大
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = スリープタイマー（ミュージック）
  quickpanel_sleep_audiobook = スリープタイマー（オーディオブック）
  quickpanel_sleep_podcast = スリープタイマー（ポッドキャスト）
  quickpanel_sleep_no_length = 先に設定からスリープタイマーの時間を登録してください。
@@ -1418,7 +1437,7 @@ index b2f5662..964a2a6 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -96,6 +121,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
+@@ -96,6 +122,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
  bootlogo_working = ロゴを準備中…
  bootlogo_changed = 起動ロゴを変更しました
  bootlogo_failed = この画像は使用できません
@@ -1433,7 +1452,7 @@ index b2f5662..964a2a6 100644
  
  ; --- browser.c
  reading = 読み込み中…
-@@ -972,6 +1005,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +1006,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -1441,16 +1460,16 @@ index b2f5662..964a2a6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1395,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1396,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..0496dd2 100644
+index b08b489..ccd40ac 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-@@ -24,9 +24,27 @@ right = Rechts
+@@ -24,9 +24,28 @@ right = Rechts
  hide = Verbergen
  appearance_dark = Donker
  appearance_light = Licht
@@ -1475,10 +1494,11 @@ index b08b489..0496dd2 100644
 +appearance_backdrop_strength = Achtergrondsterkte
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Tekstgrootte
  appearance_text_normal = Normaal
  appearance_text_large = Groot
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Slaaptimer voor muziek
  quickpanel_sleep_audiobook = Slaaptimer voor audioboek
  quickpanel_sleep_podcast = Slaaptimer voor podcast
  quickpanel_sleep_no_length = Kies eerst een duur voor deze slaaptimer.
@@ -1492,7 +1512,7 @@ index b08b489..0496dd2 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -96,6 +121,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
  bootlogo_working = Logo voorbereiden...
  bootlogo_changed = Opstartlogo gewijzigd
  bootlogo_failed = Deze afbeelding kan niet worden gebruikt
@@ -1507,7 +1527,7 @@ index b08b489..0496dd2 100644
  
  ; --- browser.c
  reading = Lezen...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +1006,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -1515,16 +1535,16 @@ index b08b489..0496dd2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..e8334d6 100644
+index 9768b6e..11b6a74 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-@@ -24,9 +24,27 @@ right = Prawo
+@@ -24,9 +24,28 @@ right = Prawo
  hide = Ukryj
  appearance_dark = Ciemny
  appearance_light = Jasny
@@ -1549,10 +1569,11 @@ index 9768b6e..e8334d6 100644
 +appearance_backdrop_strength = Intensywność tła
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Rozmiar tekstu
  appearance_text_normal = Normalny
  appearance_text_large = Duży
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Wyłącznik czasowy muzyki
  quickpanel_sleep_audiobook = Wyłącznik czasowy audiobooków
  quickpanel_sleep_podcast = Wyłącznik czasowy podcastów
  quickpanel_sleep_no_length = Najpierw wybierz długość dla tego wyłącznika czasowego.
@@ -1566,7 +1587,7 @@ index 9768b6e..e8334d6 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -96,6 +121,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
  bootlogo_working = Przygotowywanie logo...
  bootlogo_changed = Zmieniono logo startowe
  bootlogo_failed = Tego obrazu nie można użyć
@@ -1581,7 +1602,7 @@ index 9768b6e..e8334d6 100644
  
  ; --- browser.c
  reading = Odczytywanie...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +1006,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -1589,16 +1610,16 @@ index 9768b6e..e8334d6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..36c16ba 100644
+index b7afe1e..eddac56 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
-@@ -24,9 +24,27 @@ right = Direita
+@@ -24,9 +24,28 @@ right = Direita
  hide = Ocultar
  appearance_dark = Escuro
  appearance_light = Claro
@@ -1623,10 +1644,11 @@ index b7afe1e..36c16ba 100644
 +appearance_backdrop_strength = Intensidade do fundo
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Tamanho do texto
  appearance_text_normal = Normal
  appearance_text_large = Grande
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Temporizador de música
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Temporizador de música
  quickpanel_sleep_audiobook = Temporizador de audiobook
  quickpanel_sleep_podcast = Temporizador de podcast
  quickpanel_sleep_no_length = Escolha uma duração para este temporizador primeiro.
@@ -1640,7 +1662,7 @@ index b7afe1e..36c16ba 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -96,6 +121,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
+@@ -96,6 +122,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
  bootlogo_working = Preparando o logo...
  bootlogo_changed = Logo de inicialização alterado
  bootlogo_failed = Esta imagem não pode ser usada
@@ -1655,7 +1677,7 @@ index b7afe1e..36c16ba 100644
  
  ; --- browser.c
  reading = Lendo...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +1006,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1663,16 +1685,16 @@ index b7afe1e..36c16ba 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..b781240 100644
+index d12591e..42000ed 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-@@ -20,6 +20,23 @@ appearance_clock_position = Положение часов
+@@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
  appearance_accent_colour = Акцентный цвет
  appearance_dynamic_tint = Динамическая окраска
  appearance_dynamic_tint_note = Окрашивает интерфейс в акцентный цвет.
@@ -1693,10 +1715,11 @@ index d12591e..b781240 100644
 +appearance_backdrop_strength = Яркость фона
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Размер текста
  appearance_text_normal = Обычный
  appearance_text_large = Крупный
-@@ -29,6 +46,7 @@ right = Справа
+@@ -29,6 +47,7 @@ right = Справа
  hide = Скрыть
  appearance_dark = Тёмная
  appearance_light = Светлая
@@ -1704,7 +1727,7 @@ index d12591e..b781240 100644
  appearance = Внешний вид
  appearance_battery_percentage = Процент заряда
  appearance_statusbar_always = Всегда показывать строку состояния
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Таймер сна: музыка
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Таймер сна: музыка
  quickpanel_sleep_audiobook = Таймер сна: аудиокниги
  quickpanel_sleep_podcast = Таймер сна: подкасты
  quickpanel_sleep_no_length = Сначала выберите длительность для этого таймера сна.
@@ -1718,7 +1741,7 @@ index d12591e..b781240 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -96,6 +121,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
+@@ -96,6 +122,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
  bootlogo_working = Подготовка логотипа...
  bootlogo_changed = Логотип загрузки изменён
  bootlogo_failed = Это изображение нельзя использовать
@@ -1733,7 +1756,7 @@ index d12591e..b781240 100644
  
  ; --- browser.c
  reading = Чтение...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +1006,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1741,16 +1764,16 @@ index d12591e..b781240 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..211cd6d 100644
+index 09c3fb9..1c7de8e 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-@@ -24,9 +24,27 @@ right = Vpravo
+@@ -24,9 +24,28 @@ right = Vpravo
  hide = Skrýt
  appearance_dark = Tmavý
  appearance_light = Světlý
@@ -1775,10 +1798,11 @@ index 09c3fb9..211cd6d 100644
 +appearance_backdrop_strength = Síla pozadí
 +appearance_backdrop_wallpaper = Wallpaper
 +appearance_wallpaper_brightness = Wallpaper brightness
++appearance_auto_theme = Automatic Theme
  appearance_text_size = Velikost textu
  appearance_text_normal = Normální
  appearance_text_large = Velký
-@@ -66,6 +84,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
+@@ -66,6 +85,13 @@ quickpanel_sleep_music = Časovač vypnutí hudby
  quickpanel_sleep_audiobook = Časovač vypnutí audioknihy
  quickpanel_sleep_podcast = Časovač vypnutí podcastu
  quickpanel_sleep_no_length = Nejdřív zvolte délku tohoto časovače vypnutí.
@@ -1792,7 +1816,7 @@ index 09c3fb9..211cd6d 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -96,6 +121,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
+@@ -96,6 +122,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
  bootlogo_working = Příprava loga...
  bootlogo_changed = Logo při spuštění změněno
  bootlogo_failed = Tento obrázek nelze použít
@@ -1807,7 +1831,7 @@ index 09c3fb9..211cd6d 100644
  
  ; --- browser.c
  reading = Načítání...
-@@ -972,6 +1005,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +1006,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1815,7 +1839,7 @@ index 09c3fb9..211cd6d 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1395,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1396,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -1932,7 +1956,7 @@ index 6c4c300..e229df7 100755
  	// first playlist can be made.
  	lv_obj_t *new_row = lv_btn_create(list);
 diff --git a/sonix-player/src/gui/settings/appearance.c b/sonix-player/src/gui/settings/appearance.c
-index c38dd38..bfb1a04 100755
+index c38dd38..6502f8f 100755
 --- a/sonix-player/src/gui/settings/appearance.c
 +++ b/sonix-player/src/gui/settings/appearance.c
 @@ -1,12 +1,16 @@
@@ -1952,7 +1976,7 @@ index c38dd38..bfb1a04 100755
  #include "src/gui/shell/corners.h"
  #include "src/gui/shell/settingsrow.h"
  #include "src/gui/shell/switcher.h"
-@@ -17,11 +21,28 @@
+@@ -17,11 +21,29 @@
  
  lv_obj_t *appearance_screen;
  
@@ -1963,6 +1987,7 @@ index c38dd38..bfb1a04 100755
 -static lv_obj_t *btn_accent[THEME_ACCENT_COUNT]; // the coloured circles
 +static lv_obj_t *accent_slider; // the hue slider
  static lv_obj_t *tint_toggle;
++static lv_obj_t *auto_theme_toggle;
 +// The tint's own options, shown only while the tint is on.
 +static lv_obj_t *tint_strength_card;
 +static lv_obj_t *tint_strength_slider;
@@ -1984,7 +2009,7 @@ index c38dd38..bfb1a04 100755
  static lv_obj_t *battery_percent_toggle;
  static lv_obj_t *statusbar_always_toggle;
  static lv_obj_t *rounded_corners_toggle;
-@@ -49,11 +70,131 @@ static void rounded_corners_cb(lv_event_t *e) {
+@@ -49,11 +71,131 @@ static void rounded_corners_cb(lv_event_t *e) {
  	corners_set_enabled(lv_obj_has_state(rounded_corners_toggle, LV_STATE_CHECKED));
  }
  
@@ -2116,7 +2141,7 @@ index c38dd38..bfb1a04 100755
  }
  
  static void refresh_text_size_pills(void) {
-@@ -80,51 +221,144 @@ static void text_size_cb(lv_event_t *e) {
+@@ -80,51 +222,144 @@ static void text_size_cb(lv_event_t *e) {
  // Paints the pair: the active choice is the filled accent button, the other a
  // quiet neutral, like libadwaita's suggested-action beside a regular button.
  static void refresh_buttons(void) {
@@ -2154,7 +2179,9 @@ index c38dd38..bfb1a04 100755
 +	if (!layer) {
 +		return;
 +	}
-+
+ 
+-	lv_obj_t *on = dark ? btn_dark : btn_light;
+-	lv_obj_t *off = dark ? btn_light : btn_dark;
 +	lv_area_t area;
 +	lv_obj_get_coords(obj, &area);
 +	int w = (int)lv_area_get_width(&area);
@@ -2163,8 +2190,8 @@ index c38dd38..bfb1a04 100755
 +		return;
 +	}
  
--	lv_obj_t *on = dark ? btn_dark : btn_light;
--	lv_obj_t *off = dark ? btn_light : btn_dark;
+-	lv_obj_set_style_bg_color(on, theme()->accent, 0);
+-	lv_obj_set_style_text_color(lv_obj_get_child(on, 0), lv_color_white(), 0);
 +	if (!hue_pixels || w != hue_w || h != hue_h) {
 +		free(hue_pixels);
 +		hue_pixels = malloc((size_t)w * (size_t)h * sizeof(uint16_t));
@@ -2185,24 +2212,13 @@ index c38dd38..bfb1a04 100755
 +		lv_image_cache_drop(&hue_dsc);
 +	}
  
--	lv_obj_set_style_bg_color(on, theme()->accent, 0);
--	lv_obj_set_style_text_color(lv_obj_get_child(on, 0), lv_color_white(), 0);
+-	lv_obj_set_style_bg_color(off, theme()->surface_pressed, 0);
+-	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
 +	lv_draw_image_dsc_t dsc;
 +	lv_draw_image_dsc_init(&dsc);
 +	dsc.src = &hue_dsc;
 +	dsc.clip_radius = h / 2; // round ends
 +	lv_draw_image(layer, &dsc, &area);
-+}
- 
--	lv_obj_set_style_bg_color(off, theme()->surface_pressed, 0);
--	lv_obj_set_style_text_color(lv_obj_get_child(off, 0), theme()->text_primary, 0);
-+// The knob takes the accent's colour; called again after every theme or accent
-+// change, because these pages are built once at startup.
-+static void refresh_accent_slider(void) {
-+	if (!accent_slider) {
-+		return;
-+	}
-+	lv_obj_set_style_bg_color(accent_slider, theme()->accent, LV_PART_KNOB);
  }
  
 -// The active circle wears a ring in the text colour; the rest sit flat.
@@ -2211,6 +2227,15 @@ index c38dd38..bfb1a04 100755
 -	for (int i = 0; i < THEME_ACCENT_COUNT; i++) {
 -		if (!btn_accent[i]) {
 -			continue;
++// The knob takes the accent's colour; called again after every theme or accent
++// change, because these pages are built once at startup.
++static void refresh_accent_slider(void) {
++	if (!accent_slider) {
++		return;
++	}
++	lv_obj_set_style_bg_color(accent_slider, theme()->accent, LV_PART_KNOB);
++}
++
 +// How soon after one repaint the next may start while the knob is moving. A
 +// change repaints the page in front, and a drag can deliver a value per pixel.
 +#define HUE_DRAG_REPAINT_MS 50
@@ -2295,7 +2320,7 @@ index c38dd38..bfb1a04 100755
  }
  
  // Paints the clock-position pills the same way: accent on the active one.
-@@ -169,20 +403,59 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
+@@ -169,20 +404,71 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
  	return btn;
  }
  
@@ -2334,9 +2359,21 @@ index c38dd38..bfb1a04 100755
 +	} else {
 +		lv_obj_remove_state(tint_toggle, LV_STATE_CHECKED);
 +	}
++	if (auto_theme_toggle) {
++		if (theme_get_auto()) {
++			lv_obj_add_state(auto_theme_toggle, LV_STATE_CHECKED);
++		} else {
++			lv_obj_remove_state(auto_theme_toggle, LV_STATE_CHECKED);
++		}
++	}
 +	refresh_tint_options();
 +	refresh_backdrop_pills();
 +	refresh_backdrop_options();
++}
++
++static void auto_theme_cb(lv_event_t *e) {
++	(void)e;
++	theme_set_auto(lv_obj_has_state(auto_theme_toggle, LV_STATE_CHECKED));
 +}
 +
  static void pick_cb(lv_event_t *e) {
@@ -2360,7 +2397,7 @@ index c38dd38..bfb1a04 100755
  
  	lv_obj_t *label = lv_label_create(btn);
  	lv_label_set_text(label, tr(text));
-@@ -221,11 +494,14 @@ void appearance_init(gui_config_t *cfg) {
+@@ -221,11 +507,20 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_pad_all(row, 0, 0);
  	lv_obj_set_style_pad_gap(row, 14, 0);
  	lv_obj_set_scrollable(row, false);
@@ -2375,10 +2412,16 @@ index c38dd38..bfb1a04 100755
 +	btn_theme[THEME_MODE_DARK] = make_choice(row, "appearance_dark", THEME_MODE_DARK);
 +	btn_theme[THEME_MODE_BALANCE] = make_choice(row, "appearance_balance", THEME_MODE_BALANCE);
 +	btn_theme[THEME_MODE_LIGHT] = make_choice(row, "appearance_light", THEME_MODE_LIGHT);
++
++	// Follows the clock instead of the choice above.
++	settingsrow_toggle(container, "appearance_auto_theme", &auto_theme_toggle, auto_theme_cb);
++	if (theme_get_auto()) {
++		lv_obj_add_state(auto_theme_toggle, LV_STATE_CHECKED);
++	}
  
  	// A second card: where the clock sits in the status bar.
  	lv_obj_t *clock_card = lv_obj_create(container);
-@@ -265,7 +541,7 @@ void appearance_init(gui_config_t *cfg) {
+@@ -265,7 +560,7 @@ void appearance_init(gui_config_t *cfg) {
  	btn_clock[TOPBAR_CLOCK_RIGHT] = make_clock_choice(clock_row, "right", TOPBAR_CLOCK_RIGHT);
  	btn_clock[TOPBAR_CLOCK_HIDDEN] = make_clock_choice(clock_row, "hide", TOPBAR_CLOCK_HIDDEN);
  
@@ -2387,7 +2430,7 @@ index c38dd38..bfb1a04 100755
  	lv_obj_t *accent_card = lv_obj_create(container);
  	lv_obj_set_width(accent_card, lv_pct(100));
  	lv_obj_set_height(accent_card, LV_SIZE_CONTENT);
-@@ -285,19 +561,9 @@ void appearance_init(gui_config_t *cfg) {
+@@ -285,19 +580,9 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_add_style(accent_name, &theme_style_text, 0);
  	lv_obj_set_style_text_font(accent_name, &font_ui_24, 0);
  
@@ -2410,7 +2453,7 @@ index c38dd38..bfb1a04 100755
  
  	// Straight under the accent, because it is what the tint is made from: the
  	// same hue carried across the backgrounds, the cards and the status bar.
-@@ -313,6 +579,67 @@ void appearance_init(gui_config_t *cfg) {
+@@ -313,6 +598,67 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_text_font(tint_note, &font_ui_22, 0);
  	lv_label_set_text(tint_note, tr("appearance_dynamic_tint_note"));
  
@@ -2478,7 +2521,7 @@ index c38dd38..bfb1a04 100755
  	// The picture shown while the player boots, which follows the theme and
  	// the accent unless one of the user's own is chosen.
  	settingsrow_add(container, "bootlogo", NULL, switch_screen_cb, bootlogopage_screen);
-@@ -354,10 +681,13 @@ void appearance_init(gui_config_t *cfg) {
+@@ -354,10 +700,13 @@ void appearance_init(gui_config_t *cfg) {
  
  	refresh_buttons();
  	refresh_clock_buttons();
@@ -80566,13 +80609,14 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..1957a70 100755
+index 14d244e..c9488d9 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
-@@ -1,10 +1,15 @@
+@@ -1,10 +1,17 @@
  #include "theme.h"
  
  #include "src/system/device/bootlogo.h"
++#include "src/system/device/clock.h"
 +#include "src/system/device/wallpaper.h"
  #include "src/system/core/config.h"
  
@@ -80582,10 +80626,11 @@ index 14d244e..1957a70 100755
  #include <stdio.h>
  #include <stdlib.h>
 +#include <string.h>
++#include <time.h>
  
  lv_style_t theme_style_screen;
  lv_style_t theme_style_panel;
-@@ -17,20 +22,26 @@ lv_style_t theme_style_switch;		   // switch track, off state
+@@ -17,20 +24,26 @@ lv_style_t theme_style_switch;		   // switch track, off state
  lv_style_t theme_style_switch_checked; // switch indicator, on state
  lv_style_t theme_style_accent_bg;	   // anything that must follow the accent
  lv_style_t theme_style_slider_track;   // a slider's unfilled part
@@ -80619,17 +80664,13 @@ index 14d244e..1957a70 100755
  };
  
  // Adwaita light: window #fafafa, cards white, pressed = black at 8%%, text
-@@ -48,18 +59,87 @@ static theme_palette_t palette_light = {
+@@ -48,18 +61,90 @@ static theme_palette_t palette_light = {
  	.text_secondary = LV_COLOR_MAKE(115, 115, 115),
  	.accent = LV_COLOR_MAKE(53, 132, 228),
  	.dark = false,
 +	.rim = 0, // white cards: a white rim would not show
- };
- 
--// Whether the dark preset is the chosen one, kept apart from `active` because
--// with the dynamic tint on `active` points at a derived copy rather than at
--// either preset.
--static bool dark_selected = true;
++};
++
 +// Balance: between the two. The window is a mid grey, a little under the light
 +// theme's, the cards a step lighter than it (as in the light theme) and the
 +// status bar lighter again; text is black. About 12:1 for the text on a card and
@@ -80646,11 +80687,18 @@ index 14d244e..1957a70 100755
 +	.accent = LV_COLOR_MAKE(53, 132, 228),
 +	.dark = false,
 +	.rim = 110,
-+};
-+
+ };
+ 
+-// Whether the dark preset is the chosen one, kept apart from `active` because
+-// with the dynamic tint on `active` points at a derived copy rather than at
+-// either preset.
+-static bool dark_selected = true;
 +// Which preset is the chosen one, kept apart from `active` because with the
 +// dynamic tint on `active` points at a derived copy rather than at any preset.
 +static int theme_mode = THEME_MODE_DARK;
++static bool auto_theme; // follows the clock, see "Automatic theme" below
++static lv_timer_t *auto_timer;
++static void auto_tick_cb(lv_timer_t *timer);
  
  // The dynamic tint: the neutral colours -- backgrounds, cards, the status bar
  // -- borrow the accent's hue, the way Material You colours a system from one
@@ -80711,7 +80759,7 @@ index 14d244e..1957a70 100755
  // The tinted copy of whichever preset is chosen. Rebuilt on every theme,
  // accent or tint change; `active` points here while the tint is on.
  static theme_palette_t tinted;
-@@ -76,8 +156,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
+@@ -76,8 +161,135 @@ static const lv_color_t ACCENT_COLORS[THEME_ACCENT_COUNT] = {
  	LV_COLOR_MAKE(145, 65, 172), // purple (#9141ac)
  	LV_COLOR_MAKE(213, 97, 153), // pink (#d56199)
  };
@@ -80847,7 +80895,7 @@ index 14d244e..1957a70 100755
  lv_color_t theme_accent_preset(int index) {
  	if (index < 0 || index >= THEME_ACCENT_COUNT) {
  		index = 0;
-@@ -146,18 +353,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
+@@ -146,18 +358,25 @@ static lv_color_t tint_with(lv_color_t c, lv_color_t accent, float strength) {
  
  // Points `active` at the chosen preset, or at a tinted copy of it.
  static void rebuild_active(void) {
@@ -80877,7 +80925,7 @@ index 14d244e..1957a70 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +380,617 @@ static void rebuild_active(void) {
+@@ -166,15 +385,644 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -80981,6 +81029,7 @@ index 14d244e..1957a70 100755
 +
 +#define AURORA_STYLE_HORIZON 1
 +#define AURORA_STYLE_RIBBONS 2
++#define AURORA_STYLE_SPOTLIGHT 3
 +#define AURORA_RIBBONS 6
 +static const aurora_ribbon_t AURORA_RIBBON_BANDS[AURORA_RIBBONS] = {
 +	{-0.40f, 0.16f, -0.50f, 0.20f, 2, 0.55f}, // a far veil, the cooler colour
@@ -81023,23 +81072,48 @@ index 14d244e..1957a70 100755
 +	// Ribbons: bands of light waving from the top right to the bottom left, see
 +	// AURORA_RIBBON_BANDS. No blobs.
 +	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
-+	// Spotlight: soft out-of-focus discs of light, big and small, scattered over
-+	// the page, no outlines.
-+	{{0.25f, 0.29f, 0.19f, 0.19f, 0, 0, 0.90f, 0},
-+	 {0.79f, 0.17f, 0.11f, 0.11f, 0, 1, 0.80f, 0},
-+	 {0.63f, 0.46f, 0.16f, 0.16f, 0, 2, 0.85f, 0},
-+	 {0.13f, 0.71f, 0.09f, 0.09f, 0, 1, 0.75f, 0},
-+	 {0.44f, 0.81f, 0.22f, 0.22f, 0, 1, 0.70f, 0},
-+	 {0.85f, 0.75f, 0.125f, 0.125f, 0, 0, 0.80f, 0},
-+	 {0.29f, 1.10f, 0.14f, 0.14f, 0, 2, 0.80f, 0},
-+	 {0.69f, 1.15f, 0.18f, 0.18f, 0, 1, 0.75f, 0},
-+	 {0.90f, 1.38f, 0.09f, 0.09f, 0, 1, 0.80f, 0},
-+	 {0.10f, 1.40f, 0.115f, 0.115f, 0, 0, 0.80f, 0},
-+	 {0.50f, 1.40f, 0.065f, 0.065f, 0, 1, 0.70f, 0},
-+	 {0.49f, 0.17f, 0.06f, 0.06f, 0, 2, 0.80f, 0},
-+	 {0.94f, 0.46f, 0.06f, 0.06f, 0, 1, 0.70f, 0},
-+	 {0.06f, 0.44f, 0.05f, 0.05f, 0, 1, 0.70f, 0}},
++	// Spotlight: a pattern made up anew each time it is chosen, see
++	// shuffle_spotlight(). No fixed blobs.
++	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
 +};
++
++// The spotlight style's blobs: big soft shapes of every size and slant, in
++// random places, never the same twice. Tapping the style again makes a new one,
++// and the seed is kept so that a pattern stays put until then.
++static aurora_blob_t spotlight_blobs[AURORA_MAX_BLOBS];
++static uint32_t spotlight_seed = 1;
++
++static uint32_t spotlight_rand(uint32_t *state) {
++	uint32_t x = *state;
++	x ^= x << 13;
++	x ^= x >> 17;
++	x ^= x << 5;
++	*state = x;
++	return x;
++}
++
++static float spotlight_unit(uint32_t *state) { return (float)(spotlight_rand(state) & 0xffffu) / 65535.0f; }
++
++static void shuffle_spotlight(uint32_t seed) {
++	uint32_t st = seed ? seed : 1u;
++	for (int i = 0; i < 4; i++) {
++		spotlight_rand(&st); // the first few numbers of a small seed are alike
++	}
++	memset(spotlight_blobs, 0, sizeof(spotlight_blobs));
++	int count = 7 + (int)(spotlight_rand(&st) % 3u); // 7 to 9
++	for (int k = 0; k < count; k++) {
++		aurora_blob_t *bl = &spotlight_blobs[k];
++		float rx = (k == 0 ? 0.60f : 0.30f) + spotlight_unit(&st) * (k == 0 ? 0.35f : 0.60f);
++		bl->rx = rx;
++		bl->ry = rx * (0.40f + spotlight_unit(&st) * 0.60f);
++		bl->angle = spotlight_unit(&st) * 180.0f;
++		// Spread over the page's height, in bands, so no part is left empty.
++		bl->cx = -0.10f + spotlight_unit(&st) * 1.20f;
++		bl->cy = -0.10f + 1.70f * ((float)k + spotlight_unit(&st)) / (float)count;
++		bl->colour = k == 0 ? 0 : (uint8_t)(spotlight_rand(&st) % 3u);
++		bl->strength = k == 0 ? 1.0f : 0.45f + spotlight_unit(&st) * 0.55f;
++	}
++}
 +
 +static float lum2(float r, float g, float b) { return 0.2126f * r * r + 0.7152f * g * g + 0.0722f * b * b; }
 +static float lum2c(lv_color_t c) { return lum2((float)c.red / 255.0f, (float)c.green / 255.0f, (float)c.blue / 255.0f); }
@@ -81113,10 +81187,11 @@ index 14d244e..1957a70 100755
 +	float br = (float)base.red / 255.0f, bg = (float)base.green / 255.0f, bb = (float)base.blue / 255.0f;
 +
 +	// Each blob's turn, worked out once rather than for every cell.
++	const aurora_blob_t *blobs = style == AURORA_STYLE_SPOTLIGHT ? spotlight_blobs : AURORA_BLOBS[style];
 +	float blob_cos[AURORA_MAX_BLOBS], blob_sin[AURORA_MAX_BLOBS];
 +	for (int k = 0; k < AURORA_MAX_BLOBS; k++) {
-+		blob_cos[k] = cosf(AURORA_BLOBS[style][k].angle * 0.01745329f);
-+		blob_sin[k] = sinf(AURORA_BLOBS[style][k].angle * 0.01745329f);
++		blob_cos[k] = cosf(blobs[k].angle * 0.01745329f);
++		blob_sin[k] = sinf(blobs[k].angle * 0.01745329f);
 +	}
 +	// The ribbons' diagonal: its unit direction, the unit direction across it, its length.
 +	float rib_ax = RIBBON_X1 - RIBBON_X0, rib_ay = RIBBON_Y1 - RIBBON_Y0;
@@ -81139,7 +81214,7 @@ index 14d244e..1957a70 100755
 +			float y = (float)(j * cell) / (float)w;
 +			float r = br, g = bg, b = bb;
 +			for (int k = 0; k < AURORA_MAX_BLOBS; k++) {
-+				const aurora_blob_t *bl = &AURORA_BLOBS[style][k];
++				const aurora_blob_t *bl = &blobs[k];
 +				if (bl->strength <= 0.0f) {
 +					continue;
 +				}
@@ -81498,7 +81573,7 @@ index 14d244e..1957a70 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +1001,7 @@ static void apply_palette(void) {
+@@ -185,6 +1033,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -81506,7 +81581,7 @@ index 14d244e..1957a70 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +1022,14 @@ void theme_init(void) {
+@@ -205,6 +1054,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -81521,7 +81596,7 @@ index 14d244e..1957a70 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,17 +1048,57 @@ void theme_init(void) {
+@@ -223,23 +1080,75 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -81579,10 +81654,28 @@ index 14d244e..1957a70 100755
 +	if (wallpaper_brightness < 0 || wallpaper_brightness >= THEME_WALLPAPER_STEPS) {
 +		wallpaper_brightness = WALLPAPER_BRIGHTNESS_DEFAULT;
 +	}
++
++	spotlight_seed = (uint32_t)config_get_int("ui", "spotlight_seed", 0);
++	if (spotlight_seed == 0) {
++		spotlight_seed = ((uint32_t)time(NULL) * 2654435761u) ^ lv_tick_get() ^ 1u;
++		config_set_int("ui", "spotlight_seed", (long)(int32_t)spotlight_seed);
++	}
++	shuffle_spotlight(spotlight_seed);
  
  	rebuild_active();
  	apply_palette();
-@@ -278,12 +1143,7 @@ const theme_palette_t *theme(void) { return active; }
+ 
+ 	// The marker on the flash may be missing or older than these settings.
+ 	bootlogo_follow(active->dark, accent_index);
++
++	// The automatic theme: the clock is looked at now and every so often after.
++	auto_theme = config_get_bool("ui", "auto_theme", false);
++	auto_timer = lv_timer_create(auto_tick_cb, 20000, NULL);
++	auto_tick_cb(NULL);
+ }
+ 
+ void theme_apply_slider_knob(lv_obj_t *slider) {
+@@ -278,12 +1187,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -81596,7 +81689,7 @@ index 14d244e..1957a70 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1234,136 @@ static void refresh_all(void) {
+@@ -374,31 +1278,200 @@ static void refresh_all(void) {
  	}
  }
  
@@ -81686,7 +81779,71 @@ index 14d244e..1957a70 100755
 +	config_set_int("ui", "wallpaper_brightness", wallpaper_brightness);
 +}
 +
++// ---- Automatic theme
++//
++// With it on, the theme follows the player's clock: light from 5 in the morning,
++// balance from 2 in the afternoon, dark from 9 at night. Choosing a theme by hand
++// turns it off again, so that what is shown is what was chosen.
++// The theme for the time of day, or -1 when the clock has not been set.
++static int mode_for_clock(void) {
++	if (!clock_is_set()) {
++		return -1;
++	}
++	time_t now = time(NULL);
++	struct tm local;
++	if (!localtime_r(&now, &local)) {
++		return -1;
++	}
++	int minutes = local.tm_hour * 60 + local.tm_min;
++	if (minutes >= 5 * 60 && minutes < 14 * 60) {
++		return THEME_MODE_LIGHT;
++	}
++	if (minutes >= 14 * 60 && minutes < 21 * 60) {
++		return THEME_MODE_BALANCE;
++	}
++	return THEME_MODE_DARK;
++}
++
++static void switch_mode(int mode);
++
++static void auto_tick_cb(lv_timer_t *timer) {
++	(void)timer;
++	if (!auto_theme) {
++		return;
++	}
++	int mode = mode_for_clock();
++	if (mode >= 0 && mode != theme_mode) {
++		switch_mode(mode);
++	}
++}
++
++bool theme_get_auto(void) { return auto_theme; }
++
++void theme_set_auto(bool on) {
++	if (on == auto_theme) {
++		return;
++	}
++	auto_theme = on;
++	config_set_bool("ui", "auto_theme", on);
++	config_save();
++	auto_tick_cb(NULL);
++	refresh_all();
++}
++
 +void theme_set_mode(int mode) {
++	if (mode < 0 || mode >= THEME_MODE_COUNT) {
++		return;
++	}
++	if (auto_theme) {
++		auto_theme = false;
++		config_set_bool("ui", "auto_theme", false);
++		config_save();
++		refresh_all(); // the toggle on the Appearance page follows
++	}
++	switch_mode(mode);
++}
++
++static void switch_mode(int mode) {
 +	if (mode < 0 || mode >= THEME_MODE_COUNT || mode == theme_mode) {
 +		return;
 +	}
@@ -81737,7 +81894,7 @@ index 14d244e..1957a70 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1371,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1479,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -81779,7 +81936,7 @@ index 14d244e..1957a70 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1421,102 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1529,109 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -81819,6 +81976,13 @@ index 14d244e..1957a70 100755
 +void theme_set_backdrop(int style) {
 +	if (style < 0 || style >= THEME_BACKDROP_COUNT) {
 +		style = 0;
++	}
++	if (style == BACKDROP_AURORA_FIRST + AURORA_STYLE_SPOTLIGHT) {
++		// Every choice of it, the same one again too, is a new pattern.
++		uint32_t seed = spotlight_seed * 1664525u + 1013904223u + lv_tick_get();
++		spotlight_seed = seed ? seed : 1u;
++		shuffle_spotlight(spotlight_seed);
++		config_set_int("ui", "spotlight_seed", (long)(int32_t)spotlight_seed);
 +	}
 +	backdrop = style;
 +	apply_palette();
@@ -81883,7 +82047,7 @@ index 14d244e..1957a70 100755
 +	refresh_all();
 +}
 diff --git a/sonix-player/src/gui/shell/theme.h b/sonix-player/src/gui/shell/theme.h
-index 1beaa2d..79c4690 100755
+index 1beaa2d..e0bf72d 100755
 --- a/sonix-player/src/gui/shell/theme.h
 +++ b/sonix-player/src/gui/shell/theme.h
 @@ -5,8 +5,9 @@
@@ -81921,7 +82085,7 @@ index 1beaa2d..79c4690 100755
  // The unfilled part of a slider's track: the secondary text colour at low
  // opacity, which reads as a quiet groove on both palettes.
  extern lv_style_t theme_style_slider_track;
-@@ -67,9 +75,21 @@ void theme_notify_screen_shown(lv_obj_t *screen);
+@@ -67,9 +75,27 @@ void theme_notify_screen_shown(lv_obj_t *screen);
  const theme_palette_t *theme(void);
  bool theme_is_dark(void);
  
@@ -81939,12 +82103,18 @@ index 1beaa2d..79c4690 100755
 +#define THEME_MODE_LIGHT 2
 +#define THEME_MODE_COUNT 3
 +int theme_get_mode(void);
++
++// The automatic theme: on, the theme follows the clock (light 5:00-14:00, balance
++// 14:00-21:00, dark 21:00-5:00); choosing a theme with theme_set_mode() turns it
++// off again.
++bool theme_get_auto(void);
++void theme_set_auto(bool on);
 +void theme_set_mode(int mode);
 +
  // The accent colour, chosen from a fixed set of presets (Appearance > Accent
  // colour): 0 blue (default), 1 orange, 2 yellow, 3 green, 4 purple, 5 pink.
  // Applies to both dark and light palettes, persists in the config.
-@@ -78,7 +98,29 @@ lv_color_t theme_accent_preset(int index);
+@@ -78,7 +104,29 @@ lv_color_t theme_accent_preset(int index);
  int theme_get_accent(void);
  void theme_set_accent(int index);
  
@@ -81974,7 +82144,7 @@ index 1beaa2d..79c4690 100755
  void theme_set_dark(bool dark);
  
  // The dynamic tint (Appearance > Dynamic tint): the neutral colours --
-@@ -90,4 +132,51 @@ void theme_set_dark(bool dark);
+@@ -90,4 +138,51 @@ void theme_set_dark(bool dark);
  bool theme_dynamic_tint(void);
  void theme_set_dynamic_tint(bool on);
  
