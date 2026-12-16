@@ -80609,7 +80609,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..c9488d9 100755
+index 14d244e..aadc6f0 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -1,10 +1,17 @@
@@ -80925,7 +80925,7 @@ index 14d244e..c9488d9 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +385,644 @@ static void rebuild_active(void) {
+@@ -166,15 +385,710 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -81014,30 +81014,48 @@ index 14d244e..c9488d9 100755
 +	int8_t clip;	 // 0 whole, 1 only above its centre line, -1 only below it (a sun cut off at the horizon)
 +} aurora_blob_t;
 +
-+// The ribbons style is not blobs but long soft bands that wave across the page
-+// from its top right to its bottom left, like the silk of a PlayStation Portable's
-+// menu. A band's middle line wanders across the page's diagonal in a slow S,
-+// and the band swells in the middle and thins at its ends.
++// The ribbons style is not blobs but silk: a few broad soft veils of light and,
++// over them, many hair-thin glowing strands, all following one slow wave across
++// the page from its top right to its bottom left, like the waves of the
++// PlayStation 3's menu. The strands gather to a point at each end and fan out
++// in the middle, crossing each other as they go, and their colour runs along
++// them: one hue at the top right, the accent in the middle, the other hue at
++// the bottom left.
 +typedef struct {
-+	float off;		// where the band lies across the diagonal, in page widths
++	float off;		// where the veil lies across the diagonal, in page widths
 +	float amp;		// how far its middle line wanders to either side
-+	float phase;	// where in its S the band starts, radians
++	float phase;	// where in its S the veil starts, radians
 +	float width;	// half its width at the widest, in page widths
-+	uint8_t colour; // as for a blob
-+	float strength; // as for a blob
++	uint8_t colour; // 0 accent, 1 turned one way, 2 turned the other
++	float strength; // 0..1
 +} aurora_ribbon_t;
++
++typedef struct {
++	float spread;	// where the strand lies in the fan: -1 one edge, +1 the other
++	float weave;	// where it is in its own slow weave, radians; it makes the strands cross
++	float width;	// half its width, in page widths
++	float strength; // 0..1
++} aurora_strand_t;
 +
 +#define AURORA_STYLE_HORIZON 1
 +#define AURORA_STYLE_RIBBONS 2
 +#define AURORA_STYLE_SPOTLIGHT 3
-+#define AURORA_RIBBONS 6
++#define AURORA_RIBBONS 3
 +static const aurora_ribbon_t AURORA_RIBBON_BANDS[AURORA_RIBBONS] = {
-+	{-0.40f, 0.16f, -0.50f, 0.20f, 2, 0.55f}, // a far veil, the cooler colour
-+	{-0.20f, 0.16f, 0.00f, 0.27f, 0, 0.90f},  // the wide veils
-+	{0.02f, 0.18f, 0.70f, 0.30f, 1, 0.80f},
-+	{0.26f, 0.15f, 1.40f, 0.22f, 2, 0.70f},
-+	{-0.05f, 0.17f, 0.35f, 0.06f, 1, 0.90f}, // two thin glints of light along the folds
-+	{0.14f, 0.16f, 1.05f, 0.05f, 0, 0.80f},
++	{-0.04f, 0.17f, 0.60f, 0.20f, 0, 0.55f},
++	{0.12f, 0.17f, 0.60f, 0.24f, 1, 0.38f},
++	{-0.22f, 0.17f, 0.60f, 0.22f, 2, 0.34f},
++};
++#define RIBBON_WAVE_AMP 0.17f // the wave all of it follows ...
++#define RIBBON_WAVE_PHASE 0.60f // ... sin(2 pi s + phase), s from 0 at the top right to 1
++#define RIBBON_FAN 0.24f		// half the fan's width where it is widest
++#define AURORA_STRANDS 14
++static const aurora_strand_t AURORA_STRAND_LINES[AURORA_STRANDS] = {
++	{-1.00f, 0.0f, 0.0075f, 0.80f}, {-0.86f, 1.1f, 0.0055f, 0.95f}, {-0.72f, 2.0f, 0.0095f, 0.70f},
++	{-0.56f, 0.6f, 0.0055f, 0.95f}, {-0.40f, 2.7f, 0.0080f, 0.80f}, {-0.25f, 1.6f, 0.0050f, 1.00f},
++	{-0.10f, 3.3f, 0.0090f, 0.80f}, {0.05f, 0.3f, 0.0055f, 0.95f},	{0.20f, 2.2f, 0.0080f, 0.80f},
++	{0.35f, 1.2f, 0.0050f, 1.00f},	{0.50f, 3.0f, 0.0095f, 0.70f},	{0.65f, 0.9f, 0.0055f, 0.95f},
++	{0.82f, 2.5f, 0.0080f, 0.80f},	{1.00f, 1.8f, 0.0070f, 0.80f},
 +};
 +// The diagonal the ribbons follow: from just past the top right to just past
 +// the bottom left, in page widths from the top left.
@@ -81069,9 +81087,11 @@ index 14d244e..c9488d9 100755
 +	 {0.50f, HORIZON_Y, 0.40f, 0.36f, 0, 1, 0.90f, 1},
 +	 {0.50f, HORIZON_Y, 1.15f, 0.07f, 0, 1, 0.60f, 0},
 +	 {0.50f, -0.10f, 1.00f, 0.50f, 0, 2, 0.45f, 0}},
-+	// Ribbons: bands of light waving from the top right to the bottom left, see
-+	// AURORA_RIBBON_BANDS. No blobs.
-+	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
++	// Ribbons: veils and strands waving from the top right to the bottom left, see
++	// AURORA_RIBBON_BANDS. The blobs are the glow where the strands gather at
++	// each end.
++	{{0.95f, 0.10f, 0.50f, 0.40f, 40, 1, 0.80f, 0},
++	 {0.05f, 1.40f, 0.50f, 0.40f, 40, 2, 0.80f, 0}},
 +	// Spotlight: a pattern made up anew each time it is chosen, see
 +	// shuffle_spotlight(). No fixed blobs.
 +	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
@@ -81166,6 +81186,12 @@ index 14d244e..c9488d9 100755
 +	} else {
 +		lo = 7.0f * (l1 + 0.05f) - 0.05f;
 +		float l2lo = 4.5f * (l2 + 0.05f) - 0.05f;
++		if (l2lo > lb) {
++			// The page itself is already under 4.5:1 for the secondary text (the
++			// light theme), which would leave no room at all and the pattern
++			// invisible; settle for 2.5:1 so that it can show.
++			l2lo = 2.5f * (l2 + 0.05f) - 0.05f;
++		}
 +		lo = lo > l2lo ? lo : l2lo;
 +		hi = 1.0f;
 +	}
@@ -81175,7 +81201,14 @@ index 14d244e..c9488d9 100755
 +	// The blobs' colours at the brightness that suits the theme: a little above
 +	// the page's, most of the way to the limit on the dark theme, a fifth of the
 +	// way to white on the others.
-+	float target = dark ? lb + (hi - lb) * 0.9f : lb + (1.0f - lb) * 0.2f;
++	// On a pale page there is more room towards dark than towards white, and the
++	// colours go that way: pastels a step under the page, not white on white.
++	float room_up = 1.0f - lb, room_down = lb - lo;
++	bool darker = !dark && room_down > room_up;
++	float target = dark ? lb + (hi - lb) * 0.9f : (darker ? lb - room_down * 0.9f : lb + room_up * 0.2f);
++	if (darker) {
++		amount *= 1.5f; // little room for colour, so what there is is used
++	}
 +	lv_color_t cols[3] = {accent, rotate_hue(accent, turn), rotate_hue(accent, -40)};
 +	float cr[3], cg[3], cb[3];
 +	for (int i = 0; i < 3; i++) {
@@ -81199,10 +81232,17 @@ index 14d244e..c9488d9 100755
 +	rib_ax /= rib_len;
 +	rib_ay /= rib_len;
 +	float rib_nx = rib_ay, rib_ny = -rib_ax; // turned a quarter, so that q grows towards the page's lower right
++	float rib_wcos = cosf(RIBBON_WAVE_PHASE), rib_wsin = sinf(RIBBON_WAVE_PHASE);
++	float strand_wcos[AURORA_STRANDS], strand_wsin[AURORA_STRANDS];
++	for (int k = 0; k < AURORA_STRANDS; k++) {
++		strand_wcos[k] = cosf(AURORA_STRAND_LINES[k].weave);
++		strand_wsin[k] = sinf(AURORA_STRAND_LINES[k].weave);
++	}
 +
 +	// The picture is smooth, so it is worked out on a grid of 5-pixel cells and
 +	// stretched up to the full size afterwards.
-+	const int cell = 5;
++	// Hair-thin strands need a finer grid than the soft blobs do.
++	const int cell = style == AURORA_STYLE_RIBBONS ? 3 : 5;
 +	int gw = w / cell + 2, gh = h / cell + 2;
 +	uint16_t *grid = malloc((size_t)gw * (size_t)gh * 3u * sizeof(uint16_t));
 +	if (!grid) {
@@ -81239,16 +81279,27 @@ index 14d244e..c9488d9 100755
 +			}
 +
 +			if (style == AURORA_STYLE_RIBBONS) {
-+				// Where the point lies along the diagonal (s, 0 to 1) and across it (q).
++				// Where the point lies along the diagonal (s_along, 0 to 1) and across it (q).
 +				float rx0 = x - RIBBON_X0, ry0 = y - RIBBON_Y0;
 +				float s_along = (rx0 * rib_ax + ry0 * rib_ay) / rib_len;
 +				float q = rx0 * rib_nx + ry0 * rib_ny;
-+				float swell = sinf(3.14159265f * (s_along < 0.0f ? 0.0f : (s_along > 1.0f ? 1.0f : s_along)));
++				float sc = s_along < 0.0f ? 0.0f : (s_along > 1.0f ? 1.0f : s_along);
++				float swell = sinf(3.14159265f * sc);
++				float sin1 = sinf(6.2831853f * s_along), cos1 = cosf(6.2831853f * s_along);
++				float sin3 = sinf(9.4247780f * s_along), cos3 = cosf(9.4247780f * s_along);
++				float wave = RIBBON_WAVE_AMP * (sin1 * rib_wcos + cos1 * rib_wsin);
++				// The strands' colour runs along them.
++				float cr_s, cg_s, cb_s;
++				{
++					int c0 = sc < 0.5f ? 1 : 0, c1 = sc < 0.5f ? 0 : 2;
++					float f = sc < 0.5f ? sc * 2.0f : (sc - 0.5f) * 2.0f;
++					cr_s = cr[c0] + (cr[c1] - cr[c0]) * f;
++					cg_s = cg[c0] + (cg[c1] - cg[c0]) * f;
++					cb_s = cb[c0] + (cb[c1] - cb[c0]) * f;
++				}
 +				for (int k = 0; k < AURORA_RIBBONS; k++) {
 +					const aurora_ribbon_t *rb = &AURORA_RIBBON_BANDS[k];
-+					float centre = rb->off + rb->amp * sinf(6.2831853f * s_along + rb->phase);
-+					float half = rb->width * (0.55f + 0.45f * swell);
-+					float d = (q - centre) / half;
++					float d = (q - (rb->off + wave * (rb->amp / RIBBON_WAVE_AMP))) / (rb->width * (0.55f + 0.45f * swell));
 +					if (d <= -1.0f || d >= 1.0f) {
 +						continue;
 +					}
@@ -81258,6 +81309,21 @@ index 14d244e..c9488d9 100755
 +					r += (cr[rb->colour] - r) * a;
 +					g += (cg[rb->colour] - g) * a;
 +					b += (cb[rb->colour] - b) * a;
++				}
++				for (int k = 0; k < AURORA_STRANDS; k++) {
++					const aurora_strand_t *sd = &AURORA_STRAND_LINES[k];
++					float weave = 1.0f + 0.35f * (sin3 * strand_wcos[k] + cos3 * strand_wsin[k]);
++					float centre = wave + sd->spread * RIBBON_FAN * (0.12f + 0.88f * swell) * weave;
++					float d = (q - centre) / (sd->width * (0.55f + 0.45f * swell));
++					if (d <= -1.0f || d >= 1.0f) {
++						continue;
++					}
++					float t = 1.0f - d * d;
++					float a = t * t * sd->strength * amount * 1.4f;
++					a = a > 1.0f ? 1.0f : a;
++					r += (cr_s - r) * a;
++					g += (cg_s - g) * a;
++					b += (cb_s - b) * a;
 +				}
 +			} else if (style == AURORA_STYLE_HORIZON && y > HORIZON_Y) {
 +				// The road, running from the sun towards the viewer, opening out as it comes.
@@ -81573,7 +81639,7 @@ index 14d244e..c9488d9 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +1033,7 @@ static void apply_palette(void) {
+@@ -185,6 +1099,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -81581,7 +81647,7 @@ index 14d244e..c9488d9 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +1054,14 @@ void theme_init(void) {
+@@ -205,6 +1120,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -81596,7 +81662,7 @@ index 14d244e..c9488d9 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,23 +1080,75 @@ void theme_init(void) {
+@@ -223,23 +1146,75 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -81675,7 +81741,7 @@ index 14d244e..c9488d9 100755
  }
  
  void theme_apply_slider_knob(lv_obj_t *slider) {
-@@ -278,12 +1187,7 @@ const theme_palette_t *theme(void) { return active; }
+@@ -278,12 +1253,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -81689,7 +81755,7 @@ index 14d244e..c9488d9 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1278,200 @@ static void refresh_all(void) {
+@@ -374,31 +1344,200 @@ static void refresh_all(void) {
  	}
  }
  
@@ -81894,7 +81960,7 @@ index 14d244e..c9488d9 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1479,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1545,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -81936,7 +82002,7 @@ index 14d244e..c9488d9 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1529,109 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1595,109 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
