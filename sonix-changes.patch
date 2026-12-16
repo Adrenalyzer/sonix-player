@@ -80566,7 +80566,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..eb8ee37 100755
+index 14d244e..1957a70 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -1,10 +1,15 @@
@@ -80877,7 +80877,7 @@ index 14d244e..eb8ee37 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +380,504 @@ static void rebuild_active(void) {
+@@ -166,15 +380,617 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -80963,9 +80963,47 @@ index 14d244e..eb8ee37 100755
 +	float angle;	 // turn of that axis, degrees
 +	uint8_t colour;	 // 0 accent, 1 turned one way, 2 turned the other
 +	float strength;	 // 0..1, how much of its colour it can bring
++	int8_t clip;	 // 0 whole, 1 only above its centre line, -1 only below it (a sun cut off at the horizon)
 +} aurora_blob_t;
 +
-+#define AURORA_MAX_BLOBS 4
++// The ribbons style is not blobs but long soft bands that wave across the page
++// from its top right to its bottom left, like the silk of a PlayStation Portable's
++// menu. A band's middle line wanders across the page's diagonal in a slow S,
++// and the band swells in the middle and thins at its ends.
++typedef struct {
++	float off;		// where the band lies across the diagonal, in page widths
++	float amp;		// how far its middle line wanders to either side
++	float phase;	// where in its S the band starts, radians
++	float width;	// half its width at the widest, in page widths
++	uint8_t colour; // as for a blob
++	float strength; // as for a blob
++} aurora_ribbon_t;
++
++#define AURORA_STYLE_HORIZON 1
++#define AURORA_STYLE_RIBBONS 2
++#define AURORA_RIBBONS 6
++static const aurora_ribbon_t AURORA_RIBBON_BANDS[AURORA_RIBBONS] = {
++	{-0.40f, 0.16f, -0.50f, 0.20f, 2, 0.55f}, // a far veil, the cooler colour
++	{-0.20f, 0.16f, 0.00f, 0.27f, 0, 0.90f},  // the wide veils
++	{0.02f, 0.18f, 0.70f, 0.30f, 1, 0.80f},
++	{0.26f, 0.15f, 1.40f, 0.22f, 2, 0.70f},
++	{-0.05f, 0.17f, 0.35f, 0.06f, 1, 0.90f}, // two thin glints of light along the folds
++	{0.14f, 0.16f, 1.05f, 0.05f, 0, 0.80f},
++};
++// The diagonal the ribbons follow: from just past the top right to just past
++// the bottom left, in page widths from the top left.
++#define RIBBON_X0 1.12f
++#define RIBBON_Y0 (-0.10f)
++#define RIBBON_X1 (-0.12f)
++#define RIBBON_Y1 1.60f
++
++// The horizon style's line, half way down the page (the page is 1.5 high), and
++// how fast its road opens out towards the foot: half the road's width for each
++// page width the road comes towards the viewer.
++#define HORIZON_Y 0.75f
++#define ROAD_SLOPE 0.55f
++
++#define AURORA_MAX_BLOBS 16
 +#define AURORA_STYLES 4
 +static const aurora_blob_t AURORA_BLOBS[AURORA_STYLES][AURORA_MAX_BLOBS] = {
 +	// Drift: broad pools of colour in opposite corners, with a smaller one between.
@@ -80973,21 +81011,34 @@ index 14d244e..eb8ee37 100755
 +	 {0.95f, 1.30f, 1.00f, 0.85f, 0, 1, 0.90f},
 +	 {0.05f, 0.85f, 0.55f, 0.55f, 0, 2, 0.55f},
 +	 {0.85f, 0.45f, 0.45f, 0.45f, 0, 1, 0.35f}},
-+	// Horizon: light coming up from the foot of the page, a cooler wash at the top.
-+	{{0.50f, 1.62f, 1.25f, 0.75f, 0, 0, 1.00f},
-+	 {0.50f, 1.62f, 0.80f, 0.50f, 0, 1, 0.60f},
-+	 {0.50f, -0.10f, 1.00f, 0.35f, 0, 1, 0.70f},
-+	 {0.50f, 0.90f, 1.10f, 0.12f, 0, 2, 0.25f}},
-+	// Ribbons: long soft bands lying across the page on a slant.
-+	{{0.35f, 0.45f, 1.15f, 0.16f, -28, 0, 1.00f},
-+	 {0.70f, 0.85f, 1.10f, 0.14f, -28, 1, 0.90f},
-+	 {0.40f, 1.20f, 1.00f, 0.12f, -28, 2, 0.70f},
-+	 {0.80f, 0.12f, 0.60f, 0.10f, -28, 1, 0.50f}},
-+	// Spotlight: one big pool in the middle of the page, a second at its foot.
-+	{{0.50f, 0.55f, 0.90f, 0.90f, 0, 0, 1.00f},
-+	 {0.50f, 1.50f, 1.20f, 0.45f, 0, 1, 0.50f},
-+	 {0.00f, 0.00f, 0.60f, 0.60f, 0, 2, 0.40f},
-+	 {0.00f, 0.00f, 0.00f, 0.00f, 0, 0, 0.00f}},
++	// Horizon: a big sun rising at the middle of the page, only its upper half
++	// there, with a haze along the line it comes up over and a cool wash above.
++	// The road running to it is drawn in render_aurora().
++	{{0.50f, HORIZON_Y, 1.50f, 1.00f, 0, 1, 0.60f, 1},
++	 {0.50f, HORIZON_Y, 0.95f, 0.70f, 0, 0, 1.00f, 1},
++	 {0.50f, HORIZON_Y, 0.62f, 0.52f, 0, 0, 1.00f, 1},
++	 {0.50f, HORIZON_Y, 0.40f, 0.36f, 0, 1, 0.90f, 1},
++	 {0.50f, HORIZON_Y, 1.15f, 0.07f, 0, 1, 0.60f, 0},
++	 {0.50f, -0.10f, 1.00f, 0.50f, 0, 2, 0.45f, 0}},
++	// Ribbons: bands of light waving from the top right to the bottom left, see
++	// AURORA_RIBBON_BANDS. No blobs.
++	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
++	// Spotlight: soft out-of-focus discs of light, big and small, scattered over
++	// the page, no outlines.
++	{{0.25f, 0.29f, 0.19f, 0.19f, 0, 0, 0.90f, 0},
++	 {0.79f, 0.17f, 0.11f, 0.11f, 0, 1, 0.80f, 0},
++	 {0.63f, 0.46f, 0.16f, 0.16f, 0, 2, 0.85f, 0},
++	 {0.13f, 0.71f, 0.09f, 0.09f, 0, 1, 0.75f, 0},
++	 {0.44f, 0.81f, 0.22f, 0.22f, 0, 1, 0.70f, 0},
++	 {0.85f, 0.75f, 0.125f, 0.125f, 0, 0, 0.80f, 0},
++	 {0.29f, 1.10f, 0.14f, 0.14f, 0, 2, 0.80f, 0},
++	 {0.69f, 1.15f, 0.18f, 0.18f, 0, 1, 0.75f, 0},
++	 {0.90f, 1.38f, 0.09f, 0.09f, 0, 1, 0.80f, 0},
++	 {0.10f, 1.40f, 0.115f, 0.115f, 0, 0, 0.80f, 0},
++	 {0.50f, 1.40f, 0.065f, 0.065f, 0, 1, 0.70f, 0},
++	 {0.49f, 0.17f, 0.06f, 0.06f, 0, 2, 0.80f, 0},
++	 {0.94f, 0.46f, 0.06f, 0.06f, 0, 1, 0.70f, 0},
++	 {0.06f, 0.44f, 0.05f, 0.05f, 0, 1, 0.70f, 0}},
 +};
 +
 +static float lum2(float r, float g, float b) { return 0.2126f * r * r + 0.7152f * g * g + 0.0722f * b * b; }
@@ -81061,6 +81112,19 @@ index 14d244e..eb8ee37 100755
 +	}
 +	float br = (float)base.red / 255.0f, bg = (float)base.green / 255.0f, bb = (float)base.blue / 255.0f;
 +
++	// Each blob's turn, worked out once rather than for every cell.
++	float blob_cos[AURORA_MAX_BLOBS], blob_sin[AURORA_MAX_BLOBS];
++	for (int k = 0; k < AURORA_MAX_BLOBS; k++) {
++		blob_cos[k] = cosf(AURORA_BLOBS[style][k].angle * 0.01745329f);
++		blob_sin[k] = sinf(AURORA_BLOBS[style][k].angle * 0.01745329f);
++	}
++	// The ribbons' diagonal: its unit direction, the unit direction across it, its length.
++	float rib_ax = RIBBON_X1 - RIBBON_X0, rib_ay = RIBBON_Y1 - RIBBON_Y0;
++	float rib_len = sqrtf(rib_ax * rib_ax + rib_ay * rib_ay);
++	rib_ax /= rib_len;
++	rib_ay /= rib_len;
++	float rib_nx = rib_ay, rib_ny = -rib_ax; // turned a quarter, so that q grows towards the page's lower right
++
 +	// The picture is smooth, so it is worked out on a grid of 5-pixel cells and
 +	// stretched up to the full size afterwards.
 +	const int cell = 5;
@@ -81080,19 +81144,68 @@ index 14d244e..eb8ee37 100755
 +					continue;
 +				}
 +				float dx = x - bl->cx, dy = y - bl->cy;
-+				float ca = cosf(bl->angle * 0.01745329f), sa = sinf(bl->angle * 0.01745329f);
-+				float u = (dx * ca + dy * sa) / bl->rx;
-+				float v = (-dx * sa + dy * ca) / bl->ry;
++				float u = (dx * blob_cos[k] + dy * blob_sin[k]) / bl->rx;
++				float v = (-dx * blob_sin[k] + dy * blob_cos[k]) / bl->ry;
 +				float d2 = u * u + v * v;
 +				if (d2 >= 1.0f) {
 +					continue;
 +				}
 +				float wgt = (1.0f - d2) * (1.0f - d2);
++				if (bl->clip) {
++					// Cut off at the blob's centre line, with an edge just soft enough not to be harsh.
++					float e = (bl->clip > 0 ? -dy : dy) / 0.012f;
++					wgt *= e <= 0.0f ? 0.0f : (e >= 1.0f ? 1.0f : e * e * (3.0f - 2.0f * e));
++				}
 +				float a = wgt * bl->strength * amount;
 +				a = a > 1.0f ? 1.0f : a;
 +				r += (cr[bl->colour] - r) * a;
 +				g += (cg[bl->colour] - g) * a;
 +				b += (cb[bl->colour] - b) * a;
++			}
++
++			if (style == AURORA_STYLE_RIBBONS) {
++				// Where the point lies along the diagonal (s, 0 to 1) and across it (q).
++				float rx0 = x - RIBBON_X0, ry0 = y - RIBBON_Y0;
++				float s_along = (rx0 * rib_ax + ry0 * rib_ay) / rib_len;
++				float q = rx0 * rib_nx + ry0 * rib_ny;
++				float swell = sinf(3.14159265f * (s_along < 0.0f ? 0.0f : (s_along > 1.0f ? 1.0f : s_along)));
++				for (int k = 0; k < AURORA_RIBBONS; k++) {
++					const aurora_ribbon_t *rb = &AURORA_RIBBON_BANDS[k];
++					float centre = rb->off + rb->amp * sinf(6.2831853f * s_along + rb->phase);
++					float half = rb->width * (0.55f + 0.45f * swell);
++					float d = (q - centre) / half;
++					if (d <= -1.0f || d >= 1.0f) {
++						continue;
++					}
++					float t = 1.0f - d * d;
++					float a = t * t * rb->strength * amount;
++					a = a > 1.0f ? 1.0f : a;
++					r += (cr[rb->colour] - r) * a;
++					g += (cg[rb->colour] - g) * a;
++					b += (cb[rb->colour] - b) * a;
++				}
++			} else if (style == AURORA_STYLE_HORIZON && y > HORIZON_Y) {
++				// The road, running from the sun towards the viewer, opening out as it comes.
++				float t = (y - HORIZON_Y) / (1.5f - HORIZON_Y); // 0 at the horizon, 1 at the foot
++				float half = ROAD_SLOPE * (y - HORIZON_Y);
++				float off = fabsf(x - 0.5f);
++				float soft = 0.025f + 0.10f * t;
++				float fill = (half - off) / soft * 0.5f + 0.5f;
++				fill = fill < 0.0f ? 0.0f : (fill > 1.0f ? 1.0f : fill);
++				fill = fill * fill * (3.0f - 2.0f * fill);
++				float fade = 1.0f - 0.65f * t; // lit most where the sun is
++				float a = 0.70f * fill * fade * amount;
++				a = a > 1.0f ? 1.0f : a;
++				r += (cr[0] - r) * a;
++				g += (cg[0] - g) * a;
++				b += (cb[0] - b) * a;
++				float en = (off - half) / soft;
++				float edge = expf(-en * en);
++				a = 0.75f * edge * fade * amount;
++				a = a > 1.0f ? 1.0f : a;
++				r += (cr[1] - r) * a;
++				g += (cg[1] - g) * a;
++				b += (cb[1] - b) * a;
 +			}
 +			// Where the mix has left the allowed brightness, pull it back towards the page colour.
 +			float l = lum2(r, g, b);
@@ -81385,7 +81498,7 @@ index 14d244e..eb8ee37 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +888,7 @@ static void apply_palette(void) {
+@@ -185,6 +1001,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -81393,7 +81506,7 @@ index 14d244e..eb8ee37 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +909,14 @@ void theme_init(void) {
+@@ -205,6 +1022,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -81408,7 +81521,7 @@ index 14d244e..eb8ee37 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,17 +935,57 @@ void theme_init(void) {
+@@ -223,17 +1048,57 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -81469,7 +81582,7 @@ index 14d244e..eb8ee37 100755
  
  	rebuild_active();
  	apply_palette();
-@@ -278,12 +1030,7 @@ const theme_palette_t *theme(void) { return active; }
+@@ -278,12 +1143,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -81483,7 +81596,7 @@ index 14d244e..eb8ee37 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1121,136 @@ static void refresh_all(void) {
+@@ -374,31 +1234,136 @@ static void refresh_all(void) {
  	}
  }
  
@@ -81624,7 +81737,7 @@ index 14d244e..eb8ee37 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1258,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1371,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -81666,7 +81779,7 @@ index 14d244e..eb8ee37 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1308,102 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1421,102 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
