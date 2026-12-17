@@ -80609,7 +80609,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..aadc6f0 100755
+index 14d244e..5d87d12 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -1,10 +1,17 @@
@@ -80925,7 +80925,7 @@ index 14d244e..aadc6f0 100755
  	tinted.panel = tint_with(base->panel, base->accent, strength);
  	tinted.cover_bg = tint_with(base->cover_bg, base->accent, strength);
  	// Text keeps the plain colours: the monochrome icons are recoloured with
-@@ -166,15 +385,710 @@ static void rebuild_active(void) {
+@@ -166,15 +385,886 @@ static void rebuild_active(void) {
  }
  
  // Pushes the active palette into the shared styles.
@@ -81041,16 +81041,19 @@ index 14d244e..aadc6f0 100755
 +#define AURORA_STYLE_RIBBONS 2
 +#define AURORA_STYLE_SPOTLIGHT 3
 +#define AURORA_RIBBONS 3
-+static const aurora_ribbon_t AURORA_RIBBON_BANDS[AURORA_RIBBONS] = {
++static aurora_ribbon_t ribbon_bands[AURORA_RIBBONS] = {
 +	{-0.04f, 0.17f, 0.60f, 0.20f, 0, 0.55f},
 +	{0.12f, 0.17f, 0.60f, 0.24f, 1, 0.38f},
 +	{-0.22f, 0.17f, 0.60f, 0.22f, 2, 0.34f},
 +};
-+#define RIBBON_WAVE_AMP 0.17f // the wave all of it follows ...
-+#define RIBBON_WAVE_PHASE 0.60f // ... sin(2 pi s + phase), s from 0 at the top right to 1
-+#define RIBBON_FAN 0.24f		// half the fan's width where it is widest
++// The wave all of it follows, sin(2 pi s + phase) times the amplitude, s from 0
++// at the top right to 1 at the bottom left, and half the fan's width where the
++// fan is widest. Made new by shuffle_ribbons().
++static float ribbon_wave_amp = 0.17f;
++static float ribbon_wave_phase = 0.60f;
++static float ribbon_fan = 0.24f;
 +#define AURORA_STRANDS 14
-+static const aurora_strand_t AURORA_STRAND_LINES[AURORA_STRANDS] = {
++static aurora_strand_t ribbon_strands[AURORA_STRANDS] = {
 +	{-1.00f, 0.0f, 0.0075f, 0.80f}, {-0.86f, 1.1f, 0.0055f, 0.95f}, {-0.72f, 2.0f, 0.0095f, 0.70f},
 +	{-0.56f, 0.6f, 0.0055f, 0.95f}, {-0.40f, 2.7f, 0.0080f, 0.80f}, {-0.25f, 1.6f, 0.0050f, 1.00f},
 +	{-0.10f, 3.3f, 0.0090f, 0.80f}, {0.05f, 0.3f, 0.0055f, 0.95f},	{0.20f, 2.2f, 0.0080f, 0.80f},
@@ -81064,11 +81067,23 @@ index 14d244e..aadc6f0 100755
 +#define RIBBON_X1 (-0.12f)
 +#define RIBBON_Y1 1.60f
 +
-+// The horizon style's line, half way down the page (the page is 1.5 high), and
-+// how fast its road opens out towards the foot: half the road's width for each
-+// page width the road comes towards the viewer.
-+#define HORIZON_Y 0.75f
-+#define ROAD_SLOPE 0.55f
++// The horizon style: a big striped sun going down behind a ridge of mountains,
++// over a neon grid in perspective. Its numbers are made new by shuffle_horizon().
++#define HORIZON_PEAKS 11
++typedef struct {
++	float hy;		   // the horizon's height on the page
++	float sun_x, sun_y, sun_r;
++	int stripes;	   // gaps cut across the sun's lower half
++	float grid_side;   // spacing of the grid's lines running away from the viewer
++	float grid_depth;  // how many lines run across, the higher the denser
++	float peak_x[HORIZON_PEAKS], peak_h[HORIZON_PEAKS], peak_s[HORIZON_PEAKS];
++} horizon_params_t;
++static horizon_params_t horizon_p = {
++	0.92f, 0.50f, 0.74f, 0.34f, 6, 0.24f, 1.7f,
++	{0.04f, 0.15f, 0.27f, 0.38f, 0.47f, 0.56f, 0.66f, 0.76f, 0.86f, 0.95f, 0.50f},
++	{0.08f, 0.12f, 0.07f, 0.11f, 0.16f, 0.10f, 0.13f, 0.08f, 0.11f, 0.07f, 0.05f},
++	{0.9f, 0.8f, 0.9f, 0.8f, 0.9f, 0.8f, 0.9f, 0.8f, 0.9f, 0.8f, 0.9f},
++};
 +
 +#define AURORA_MAX_BLOBS 16
 +#define AURORA_STYLES 4
@@ -81078,15 +81093,8 @@ index 14d244e..aadc6f0 100755
 +	 {0.95f, 1.30f, 1.00f, 0.85f, 0, 1, 0.90f},
 +	 {0.05f, 0.85f, 0.55f, 0.55f, 0, 2, 0.55f},
 +	 {0.85f, 0.45f, 0.45f, 0.45f, 0, 1, 0.35f}},
-+	// Horizon: a big sun rising at the middle of the page, only its upper half
-+	// there, with a haze along the line it comes up over and a cool wash above.
-+	// The road running to it is drawn in render_aurora().
-+	{{0.50f, HORIZON_Y, 1.50f, 1.00f, 0, 1, 0.60f, 1},
-+	 {0.50f, HORIZON_Y, 0.95f, 0.70f, 0, 0, 1.00f, 1},
-+	 {0.50f, HORIZON_Y, 0.62f, 0.52f, 0, 0, 1.00f, 1},
-+	 {0.50f, HORIZON_Y, 0.40f, 0.36f, 0, 1, 0.90f, 1},
-+	 {0.50f, HORIZON_Y, 1.15f, 0.07f, 0, 1, 0.60f, 0},
-+	 {0.50f, -0.10f, 1.00f, 0.50f, 0, 2, 0.45f, 0}},
++	// Horizon: a synthwave sunset, see horizon_p and render_aurora(). No blobs.
++	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
 +	// Ribbons: veils and strands waving from the top right to the bottom left, see
 +	// AURORA_RIBBON_BANDS. The blobs are the glow where the strands gather at
 +	// each end.
@@ -81097,11 +81105,14 @@ index 14d244e..aadc6f0 100755
 +	{{0.0f, 0.0f, 1.0f, 1.0f, 0, 0, 0.0f, 0}},
 +};
 +
-+// The spotlight style's blobs: big soft shapes of every size and slant, in
-+// random places, never the same twice. Tapping the style again makes a new one,
-+// and the seed is kept so that a pattern stays put until then.
++// The styles that are made new each time they are chosen: big soft shapes for the
++// spotlight, a fan of strands for the ribbons, a landscape for the horizon.
++// Drift never changes. Tapping a style again makes a new one, and its seed is
++// kept so that the pattern stays put until then. The same small generator
++// (xorshift) serves them all.
 +static aurora_blob_t spotlight_blobs[AURORA_MAX_BLOBS];
-+static uint32_t spotlight_seed = 1;
++static uint32_t aurora_seed[AURORA_STYLES] = {1, 1, 1, 1};
++static const char *const AURORA_SEED_KEYS[AURORA_STYLES] = {NULL, "horizon_seed", "ribbons_seed", "spotlight_seed"};
 +
 +static uint32_t spotlight_rand(uint32_t *state) {
 +	uint32_t x = *state;
@@ -81114,11 +81125,16 @@ index 14d244e..aadc6f0 100755
 +
 +static float spotlight_unit(uint32_t *state) { return (float)(spotlight_rand(state) & 0xffffu) / 65535.0f; }
 +
-+static void shuffle_spotlight(uint32_t seed) {
++static uint32_t seed_start(uint32_t seed) {
 +	uint32_t st = seed ? seed : 1u;
 +	for (int i = 0; i < 4; i++) {
 +		spotlight_rand(&st); // the first few numbers of a small seed are alike
 +	}
++	return st;
++}
++
++static void shuffle_spotlight(uint32_t seed) {
++	uint32_t st = seed_start(seed);
 +	memset(spotlight_blobs, 0, sizeof(spotlight_blobs));
 +	int count = 7 + (int)(spotlight_rand(&st) % 3u); // 7 to 9
 +	for (int k = 0; k < count; k++) {
@@ -81132,6 +81148,72 @@ index 14d244e..aadc6f0 100755
 +		bl->cy = -0.10f + 1.70f * ((float)k + spotlight_unit(&st)) / (float)count;
 +		bl->colour = k == 0 ? 0 : (uint8_t)(spotlight_rand(&st) % 3u);
 +		bl->strength = k == 0 ? 1.0f : 0.45f + spotlight_unit(&st) * 0.55f;
++	}
++}
++
++// The ribbons: how the wave bends and how wide the fan is, which strands there
++// are and how they weave.
++static void shuffle_ribbons(uint32_t seed) {
++	uint32_t st = seed_start(seed);
++	ribbon_wave_amp = 0.10f + spotlight_unit(&st) * 0.14f;
++	ribbon_wave_phase = spotlight_unit(&st) * 6.2831853f;
++	ribbon_fan = 0.18f + spotlight_unit(&st) * 0.16f;
++	static const float OFFSETS[AURORA_RIBBONS] = {-0.04f, 0.12f, -0.22f};
++	static const float WIDTHS[AURORA_RIBBONS] = {0.20f, 0.24f, 0.22f};
++	for (int k = 0; k < AURORA_RIBBONS; k++) {
++		ribbon_bands[k].off = OFFSETS[k] + (spotlight_unit(&st) - 0.5f) * 0.12f;
++		ribbon_bands[k].amp = ribbon_wave_amp;
++		ribbon_bands[k].phase = ribbon_wave_phase;
++		ribbon_bands[k].width = WIDTHS[k] * (0.8f + spotlight_unit(&st) * 0.4f);
++	}
++	int count = 11 + (int)(spotlight_rand(&st) % 4u); // 11 to 14 strands
++	for (int k = 0; k < AURORA_STRANDS; k++) {
++		aurora_strand_t *sd = &ribbon_strands[k];
++		// Spread evenly across the fan, each a little off its place.
++		sd->spread = -1.0f + 2.0f * ((float)k + spotlight_unit(&st)) / (float)AURORA_STRANDS;
++		sd->weave = spotlight_unit(&st) * 6.2831853f;
++		sd->width = 0.005f + spotlight_unit(&st) * 0.005f;
++		sd->strength = k < count ? 0.70f + spotlight_unit(&st) * 0.30f : 0.0f;
++	}
++	// Which strands are left out is random too.
++	for (int k = AURORA_STRANDS - 1; k > 0; k--) {
++		int j = (int)(spotlight_rand(&st) % (uint32_t)(k + 1));
++		float t = ribbon_strands[k].strength;
++		ribbon_strands[k].strength = ribbon_strands[j].strength;
++		ribbon_strands[j].strength = t;
++	}
++}
++
++// The horizon: where the horizon lies, how big the sun is and where, how many
++// stripes it has, how the grid is spaced, and the ridge of mountains.
++static void shuffle_horizon(uint32_t seed) {
++	uint32_t st = seed_start(seed);
++	horizon_params_t *h = &horizon_p;
++	h->hy = 0.84f + spotlight_unit(&st) * 0.14f;
++	h->sun_r = 0.30f + spotlight_unit(&st) * 0.12f;
++	h->sun_x = 0.40f + spotlight_unit(&st) * 0.20f;
++	h->sun_y = h->hy - h->sun_r * (0.40f + spotlight_unit(&st) * 0.30f);
++	h->stripes = 4 + (int)(spotlight_rand(&st) % 4u); // 4 to 7
++	h->grid_side = 0.20f + spotlight_unit(&st) * 0.12f;
++	h->grid_depth = 1.4f + spotlight_unit(&st) * 0.7f;
++	for (int k = 0; k < HORIZON_PEAKS; k++) {
++		h->peak_x[k] = ((float)k + spotlight_unit(&st)) / (float)HORIZON_PEAKS;
++		h->peak_h[k] = 0.04f + spotlight_unit(&st) * 0.13f;
++		h->peak_s[k] = 0.55f + spotlight_unit(&st) * 0.65f;
++	}
++}
++
++static void shuffle_style(int style, uint32_t seed) {
++	if (style < 0 || style >= AURORA_STYLES) {
++		return;
++	}
++	aurora_seed[style] = seed ? seed : 1u;
++	if (style == AURORA_STYLE_HORIZON) {
++		shuffle_horizon(seed);
++	} else if (style == AURORA_STYLE_RIBBONS) {
++		shuffle_ribbons(seed);
++	} else if (style == AURORA_STYLE_SPOTLIGHT) {
++		shuffle_spotlight(seed);
 +	}
 +}
 +
@@ -81232,17 +81314,17 @@ index 14d244e..aadc6f0 100755
 +	rib_ax /= rib_len;
 +	rib_ay /= rib_len;
 +	float rib_nx = rib_ay, rib_ny = -rib_ax; // turned a quarter, so that q grows towards the page's lower right
-+	float rib_wcos = cosf(RIBBON_WAVE_PHASE), rib_wsin = sinf(RIBBON_WAVE_PHASE);
++	float rib_wcos = cosf(ribbon_wave_phase), rib_wsin = sinf(ribbon_wave_phase);
 +	float strand_wcos[AURORA_STRANDS], strand_wsin[AURORA_STRANDS];
 +	for (int k = 0; k < AURORA_STRANDS; k++) {
-+		strand_wcos[k] = cosf(AURORA_STRAND_LINES[k].weave);
-+		strand_wsin[k] = sinf(AURORA_STRAND_LINES[k].weave);
++		strand_wcos[k] = cosf(ribbon_strands[k].weave);
++		strand_wsin[k] = sinf(ribbon_strands[k].weave);
 +	}
 +
 +	// The picture is smooth, so it is worked out on a grid of 5-pixel cells and
 +	// stretched up to the full size afterwards.
 +	// Hair-thin strands need a finer grid than the soft blobs do.
-+	const int cell = style == AURORA_STYLE_RIBBONS ? 3 : 5;
++	const int cell = (style == AURORA_STYLE_RIBBONS || style == AURORA_STYLE_HORIZON) ? 3 : 5;
 +	int gw = w / cell + 2, gh = h / cell + 2;
 +	uint16_t *grid = malloc((size_t)gw * (size_t)gh * 3u * sizeof(uint16_t));
 +	if (!grid) {
@@ -81287,7 +81369,7 @@ index 14d244e..aadc6f0 100755
 +				float swell = sinf(3.14159265f * sc);
 +				float sin1 = sinf(6.2831853f * s_along), cos1 = cosf(6.2831853f * s_along);
 +				float sin3 = sinf(9.4247780f * s_along), cos3 = cosf(9.4247780f * s_along);
-+				float wave = RIBBON_WAVE_AMP * (sin1 * rib_wcos + cos1 * rib_wsin);
++				float wave = ribbon_wave_amp * (sin1 * rib_wcos + cos1 * rib_wsin);
 +				// The strands' colour runs along them.
 +				float cr_s, cg_s, cb_s;
 +				{
@@ -81298,8 +81380,8 @@ index 14d244e..aadc6f0 100755
 +					cb_s = cb[c0] + (cb[c1] - cb[c0]) * f;
 +				}
 +				for (int k = 0; k < AURORA_RIBBONS; k++) {
-+					const aurora_ribbon_t *rb = &AURORA_RIBBON_BANDS[k];
-+					float d = (q - (rb->off + wave * (rb->amp / RIBBON_WAVE_AMP))) / (rb->width * (0.55f + 0.45f * swell));
++					const aurora_ribbon_t *rb = &ribbon_bands[k];
++					float d = (q - (rb->off + wave)) / (rb->width * (0.55f + 0.45f * swell));
 +					if (d <= -1.0f || d >= 1.0f) {
 +						continue;
 +					}
@@ -81311,9 +81393,12 @@ index 14d244e..aadc6f0 100755
 +					b += (cb[rb->colour] - b) * a;
 +				}
 +				for (int k = 0; k < AURORA_STRANDS; k++) {
-+					const aurora_strand_t *sd = &AURORA_STRAND_LINES[k];
++					const aurora_strand_t *sd = &ribbon_strands[k];
++					if (sd->strength <= 0.0f) {
++						continue;
++					}
 +					float weave = 1.0f + 0.35f * (sin3 * strand_wcos[k] + cos3 * strand_wsin[k]);
-+					float centre = wave + sd->spread * RIBBON_FAN * (0.12f + 0.88f * swell) * weave;
++					float centre = wave + sd->spread * ribbon_fan * (0.12f + 0.88f * swell) * weave;
 +					float d = (q - centre) / (sd->width * (0.55f + 0.45f * swell));
 +					if (d <= -1.0f || d >= 1.0f) {
 +						continue;
@@ -81325,29 +81410,120 @@ index 14d244e..aadc6f0 100755
 +					g += (cg_s - g) * a;
 +					b += (cb_s - b) * a;
 +				}
-+			} else if (style == AURORA_STYLE_HORIZON && y > HORIZON_Y) {
-+				// The road, running from the sun towards the viewer, opening out as it comes.
-+				float t = (y - HORIZON_Y) / (1.5f - HORIZON_Y); // 0 at the horizon, 1 at the foot
-+				float half = ROAD_SLOPE * (y - HORIZON_Y);
-+				float off = fabsf(x - 0.5f);
-+				float soft = 0.025f + 0.10f * t;
-+				float fill = (half - off) / soft * 0.5f + 0.5f;
-+				fill = fill < 0.0f ? 0.0f : (fill > 1.0f ? 1.0f : fill);
-+				fill = fill * fill * (3.0f - 2.0f * fill);
-+				float fade = 1.0f - 0.65f * t; // lit most where the sun is
-+				float a = 0.70f * fill * fade * amount;
-+				a = a > 1.0f ? 1.0f : a;
-+				r += (cr[0] - r) * a;
-+				g += (cg[0] - g) * a;
-+				b += (cb[0] - b) * a;
-+				float en = (off - half) / soft;
-+				float edge = expf(-en * en);
-+				a = 0.75f * edge * fade * amount;
-+				a = a > 1.0f ? 1.0f : a;
-+				r += (cr[1] - r) * a;
-+				g += (cg[1] - g) * a;
-+				b += (cb[1] - b) * a;
++			} else if (style == AURORA_STYLE_HORIZON) {
++				const horizon_params_t *hp = &horizon_p;
++				float hy = hp->hy;
++				if (y < hy) {
++					// The sky: cool at the top, warming towards the horizon.
++					float ts = y / hy;
++					float a = (1.0f - ts) * 0.9f * amount;
++					r += (cr[2] - r) * a;
++					g += (cg[2] - g) * a;
++					b += (cb[2] - b) * a;
++					a = ts * ts * 0.9f * amount;
++					r += (cr[1] - r) * a;
++					g += (cg[1] - g) * a;
++					b += (cb[1] - b) * a;
++				}
++				// The sun, with a glow round it.
++				float sdx = x - hp->sun_x, sdy = y - hp->sun_y;
++				float sd = sqrtf(sdx * sdx + sdy * sdy);
++				if (y < hy && sd > hp->sun_r) {
++					float f = 1.0f - (sd - hp->sun_r) / 0.40f;
++					if (f > 0.0f) {
++						float a = f * f * 0.85f * amount;
++						a = a > 1.0f ? 1.0f : a;
++						r += (cr[1] - r) * a;
++						g += (cg[1] - g) * a;
++						b += (cb[1] - b) * a;
++					}
++				}
++				if (sd < hp->sun_r + 0.01f) {
++					float inside = 1.0f - (sd - (hp->sun_r - 0.008f)) / 0.016f;
++					inside = inside < 0.0f ? 0.0f : (inside > 1.0f ? 1.0f : inside);
++					float mask = 1.0f;
++					if (sdy > 0.0f) {
++						// Gaps cut across the lower half, thicker towards the bottom.
++						float u = sdy / hp->sun_r;
++						float v = u * (float)hp->stripes;
++						float f = v - floorf(v);
++						float gap = 0.10f + 0.55f * u;
++						mask = (f - (gap - 0.03f)) / 0.06f;
++						mask = mask < 0.0f ? 0.0f : (mask > 1.0f ? 1.0f : mask);
++					}
++					float ts = (sdy + hp->sun_r) / (2.0f * hp->sun_r);
++					ts = ts < 0.0f ? 0.0f : (ts > 1.0f ? 1.0f : ts);
++					float sr = cr[1] + (cr[0] - cr[1]) * ts, sg = cg[1] + (cg[0] - cg[1]) * ts,
++						  sb = cb[1] + (cb[0] - cb[1]) * ts;
++					float a = inside * mask * 1.5f * amount;
++					a = a > 1.0f ? 1.0f : a;
++					r += (sr - r) * a;
++					g += (sg - g) * a;
++					b += (sb - b) * a;
++				}
++				// The ridge of mountains in front of the sun, a dark shape with a lit edge.
++				float ridge = 0.0f;
++				for (int k = 0; k < HORIZON_PEAKS; k++) {
++					float hh = hp->peak_h[k] - fabsf(x - hp->peak_x[k]) * hp->peak_s[k] * 1.6f;
++					ridge = hh > ridge ? hh : ridge;
++				}
++				float top = hy - ridge;
++				if (y >= top && y <= hy + 0.004f) {
++					float edge_in = (y - top) / 0.006f;
++					edge_in = edge_in > 1.0f ? 1.0f : edge_in;
++					float a = edge_in * 0.93f;
++					r += (br - r) * a;
++					g += (bg - g) * a;
++					b += (bb - b) * a;
++				}
++				{
++					float dist = fabsf(y - top);
++					if (ridge > 0.003f && dist < 0.010f && y <= hy) {
++						float a = (1.0f - dist / 0.010f) * 0.8f * amount * 1.5f;
++						a = a > 1.0f ? 1.0f : a;
++						r += (cr[2] - r) * a;
++						g += (cg[2] - g) * a;
++						b += (cb[2] - b) * a;
++					}
++				}
++				// A bright line along the horizon.
++				{
++					float dh = fabsf(y - hy) / 0.014f;
++					if (dh < 1.0f) {
++						float a = (1.0f - dh) * (1.0f - dh) * 0.8f * amount * 1.5f;
++						a = a > 1.0f ? 1.0f : a;
++						r += (cr[0] - r) * a;
++						g += (cg[0] - g) * a;
++						b += (cb[0] - b) * a;
++					}
++				}
++				if (y > hy) {
++					// The floor: a neon grid running away to the horizon.
++					float t = y - hy;
++					float fade = t / 0.08f;
++					fade = fade > 1.0f ? 1.0f : fade;
++					float a = (0.30f - 0.18f * (t / (1.5f - hy))) * amount;
++					r += (cr[2] - r) * a;
++					g += (cg[2] - g) * a;
++					b += (cb[2] - b) * a;
++					float z = hp->grid_depth / t;
++					float dz = fabsf(z - roundf(z));
++					float dist_t = dz * t * t / hp->grid_depth;
++					float line_h = 1.0f - dist_t / 0.010f;
++					float lat = (x - 0.5f) / t / hp->grid_side;
++					float dist_x = fabsf(lat - roundf(lat)) * hp->grid_side * t;
++					float line_v = 1.0f - dist_x / 0.010f;
++					float line = line_h > line_v ? line_h : line_v;
++					if (line > 0.0f) {
++						a = line * line * fade * 1.4f * amount * 1.5f;
++						a = a > 1.0f ? 1.0f : a;
++						r += (cr[0] - r) * a;
++						g += (cg[0] - g) * a;
++						b += (cb[0] - b) * a;
++					}
++				}
 +			}
++
 +			// Where the mix has left the allowed brightness, pull it back towards the page colour.
 +			float l = lum2(r, g, b);
 +			if (l < lo || l > hi) {
@@ -81639,7 +81815,7 @@ index 14d244e..aadc6f0 100755
  
  	lv_style_set_text_color(&theme_style_text, active->text_primary);
  	lv_style_set_text_color(&theme_style_text_dim, active->text_secondary);
-@@ -185,6 +1099,7 @@ static void apply_palette(void) {
+@@ -185,6 +1275,7 @@ static void apply_palette(void) {
  	lv_style_set_bg_color(&theme_style_switch_checked, active->accent);
  
  	lv_style_set_bg_color(&theme_style_accent_bg, active->accent);
@@ -81647,7 +81823,7 @@ index 14d244e..aadc6f0 100755
  	lv_style_set_bg_color(&theme_style_slider_track, active->text_secondary);
  }
  
-@@ -205,6 +1120,14 @@ void theme_init(void) {
+@@ -205,6 +1296,14 @@ void theme_init(void) {
  	lv_style_set_transform_width(&theme_style_card_pressed, 0);
  	lv_style_set_transform_height(&theme_style_card_pressed, 0);
  
@@ -81662,7 +81838,7 @@ index 14d244e..aadc6f0 100755
  	lv_style_init(&theme_style_text);
  	lv_style_init(&theme_style_text_dim);
  
-@@ -223,23 +1146,75 @@ void theme_init(void) {
+@@ -223,23 +1322,77 @@ void theme_init(void) {
  	lv_style_set_radius(&theme_style_slider_track, LV_RADIUS_CIRCLE);
  
  	// Whatever was chosen last time. Dark is the default for a first boot.
@@ -81721,12 +81897,14 @@ index 14d244e..aadc6f0 100755
 +		wallpaper_brightness = WALLPAPER_BRIGHTNESS_DEFAULT;
 +	}
 +
-+	spotlight_seed = (uint32_t)config_get_int("ui", "spotlight_seed", 0);
-+	if (spotlight_seed == 0) {
-+		spotlight_seed = ((uint32_t)time(NULL) * 2654435761u) ^ lv_tick_get() ^ 1u;
-+		config_set_int("ui", "spotlight_seed", (long)(int32_t)spotlight_seed);
++	for (int st = 1; st < AURORA_STYLES; st++) {
++		uint32_t seed = (uint32_t)config_get_int("ui", AURORA_SEED_KEYS[st], 0);
++		if (seed == 0) {
++			seed = (((uint32_t)time(NULL) * 2654435761u) ^ lv_tick_get() ^ (uint32_t)(st * 40503)) | 1u;
++			config_set_int("ui", AURORA_SEED_KEYS[st], (long)(int32_t)seed);
++		}
++		shuffle_style(st, seed);
 +	}
-+	shuffle_spotlight(spotlight_seed);
  
  	rebuild_active();
  	apply_palette();
@@ -81741,7 +81919,7 @@ index 14d244e..aadc6f0 100755
  }
  
  void theme_apply_slider_knob(lv_obj_t *slider) {
-@@ -278,12 +1253,7 @@ const theme_palette_t *theme(void) { return active; }
+@@ -278,12 +1431,7 @@ const theme_palette_t *theme(void) { return active; }
  
  bool theme_is_dark(void) { return active->dark; }
  
@@ -81755,7 +81933,7 @@ index 14d244e..aadc6f0 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1344,200 @@ static void refresh_all(void) {
+@@ -374,31 +1522,200 @@ static void refresh_all(void) {
  	}
  }
  
@@ -81960,7 +82138,7 @@ index 14d244e..aadc6f0 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1545,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1723,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -82002,7 +82180,7 @@ index 14d244e..aadc6f0 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1595,109 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1773,109 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -82043,12 +82221,12 @@ index 14d244e..aadc6f0 100755
 +	if (style < 0 || style >= THEME_BACKDROP_COUNT) {
 +		style = 0;
 +	}
-+	if (style == BACKDROP_AURORA_FIRST + AURORA_STYLE_SPOTLIGHT) {
-+		// Every choice of it, the same one again too, is a new pattern.
-+		uint32_t seed = spotlight_seed * 1664525u + 1013904223u + lv_tick_get();
-+		spotlight_seed = seed ? seed : 1u;
-+		shuffle_spotlight(spotlight_seed);
-+		config_set_int("ui", "spotlight_seed", (long)(int32_t)spotlight_seed);
++	int made_new = style - BACKDROP_AURORA_FIRST;
++	if (made_new > 0 && made_new < AURORA_STYLES) {
++		// Every choice of one of these, the same one again too, is a new pattern.
++		uint32_t seed = aurora_seed[made_new] * 1664525u + 1013904223u + lv_tick_get();
++		shuffle_style(made_new, seed ? seed : 1u);
++		config_set_int("ui", AURORA_SEED_KEYS[made_new], (long)(int32_t)aurora_seed[made_new]);
 +	}
 +	backdrop = style;
 +	apply_palette();
