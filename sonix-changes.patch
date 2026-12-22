@@ -37,7 +37,7 @@ index cfd8f8e..0cca94f 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..8e467bb 100644
+index 82395c2..5452e35 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -98,7 +98,36 @@ index 82395c2..8e467bb 100644
  
  ; --- browser.c
  reading = 正在读取…
-@@ -972,6 +1006,7 @@ keymap_previous_track = 上一曲
+@@ -322,6 +356,28 @@ musicsettings_fade_note = 曲目的最后几秒淡出至静音，下一首的前
+ musicsettings_soundstage_note = 设置立体声声场的宽度：1.00 保持曲目原样，0.00 合并为单声道，2.00 加宽声场。仅适用于立体声曲目。
+ musicsettings_balance_note = 通过降低另一声道的音量把声音移向一侧，而不是提升所选声道：这样已达满电平的曲目不会失真。仅适用于立体声曲目。
+ musicsettings_eq_note = 每个频段 -12 至 +12 dB。EQ 作用于解码后的信号。
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = ReplayGain
+ track = 曲目
+ track_when_shuffled = 乱序播放时使用单曲增益
+@@ -972,6 +1028,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -106,13 +135,13 @@ index 82395c2..8e467bb 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1396,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..3e2e4f5 100644
+index a2548bd..3158aa2 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -173,7 +202,36 @@ index a2548bd..3e2e4f5 100644
  
  ; --- browser.c
  reading = Wird gelesen...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Die letzten Sekunden eines Titels blenden ins Nichts a
+ musicsettings_soundstage_note = Legt die Breite des Stereobilds fest: 1.00 lässt den Titel unverändert, 0.00 macht ihn mono und 2.00 verbreitert die Bühne. Nur für Stereotitel.
+ musicsettings_balance_note = Verschiebt den Klang zu einem Ohr, indem der andere Kanal leiser wird, nie der gewählte lauter: So kann ein bereits voll ausgesteuerter Titel nicht verzerren. Nur für Stereotitel.
+ musicsettings_eq_note = Von -12 bis +12 dB pro Band. Der EQ wirkt auf das dekodierte Signal.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Titel
+ track_when_shuffled = Titellautstärke beim Mischen
+@@ -972,6 +1028,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -181,13 +239,13 @@ index a2548bd..3e2e4f5 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1418,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..7e502d5 100644
+index 3dc3870..d8cc426 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,28 @@ right = Right
@@ -248,7 +306,36 @@ index 3dc3870..7e502d5 100644
  
  ; --- browser.c
  reading = Reading...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Previous track
+@@ -322,6 +356,28 @@ musicsettings_fade_note = The last seconds of a track fade down to silence, and
+ musicsettings_soundstage_note = Sets how wide the stereo image is: 1.00 leaves the track alone, 0.00 folds it to mono and 2.00 widens the stage. Stereo tracks only.
+ musicsettings_balance_note = Moves the sound towards one ear by turning the other channel down, never by turning the chosen one up: that way a track already at full level cannot distort. Stereo tracks only.
+ musicsettings_eq_note = From -12 to +12 dB per band. The EQ works on the decoded signal.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Track
+ track_when_shuffled = Track when shuffled
+@@ -972,6 +1028,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -256,13 +343,13 @@ index 3dc3870..7e502d5 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..cf44130 100644
+index d5ed2d9..92e3357 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,28 @@ right = Derecha
@@ -323,7 +410,36 @@ index d5ed2d9..cf44130 100644
  
  ; --- browser.c
  reading = Leyendo...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Pista anterior
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Los últimos segundos de una canción se funden en sil
+ musicsettings_soundstage_note = Ajusta la amplitud de la imagen estéreo: 1.00 deja la canción como está, 0.00 la lleva a mono y 2.00 ensancha la escena. Solo vale para las pistas estéreo.
+ musicsettings_balance_note = Desplaza el sonido hacia un oído bajando el otro canal, nunca subiendo el elegido: así una canción ya al máximo no puede distorsionar. Solo vale para las pistas estéreo.
+ musicsettings_eq_note = De -12 a +12 dB por banda. El EQ actúa sobre la señal decodificada.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Pista
+ track_when_shuffled = Unificación de volumen de pistas en modo aleatori
+@@ -972,6 +1028,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -331,13 +447,13 @@ index d5ed2d9..cf44130 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..919b59b 100644
+index 47402bc..251111f 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,28 @@ right = Droite
@@ -398,7 +514,36 @@ index 47402bc..919b59b 100644
  
  ; --- browser.c
  reading = Lecture du dossier...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Piste précédente
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Les dernières secondes d'un morceau s'effacent dans l
+ musicsettings_soundstage_note = Règle la largeur de l'image stéréo : 1.00 laisse le morceau tel quel, 0.00 le ramène en mono et 2.00 élargit la scène. Uniquement pour les pistes stéréo.
+ musicsettings_balance_note = Déplace le son vers une oreille en baissant l'autre canal, jamais en montant celui choisi : ainsi un morceau déjà au maximum ne peut pas saturer. Uniquement pour les pistes stéréo.
+ musicsettings_eq_note = De -12 à +12 dB par bande. L'EQ agit sur le signal décodé.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Piste
+ track_when_shuffled = Gain par piste en lecture aléatoire
+@@ -972,6 +1028,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -406,13 +551,13 @@ index 47402bc..919b59b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..509f233 100644
+index 6ffc941..c66f13b 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,28 @@ right = Destra
@@ -473,7 +618,36 @@ index 6ffc941..509f233 100644
  
  ; --- browser.c
  reading = Lettura in corso...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Brano precedente
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Gli ultimi secondi di un brano sfumano in silenzio e i
+ musicsettings_soundstage_note = Regola l'ampiezza dell'immagine stereo: 1.00 lascia il brano com'è, 0.00 lo porta al mono e 2.00 allarga la scena. Vale solo per le tracce stereo.
+ musicsettings_balance_note = Sposta il suono verso un orecchio abbassando l'altro canale, mai alzando quello scelto: così un brano già al massimo non può distorcere. Vale solo per le tracce stereo.
+ musicsettings_eq_note = Da -12 a +12 dB per banda. L'EQ agisce sul segnale decodificato.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Traccia
+ track_when_shuffled = Guadagno traccia se casuale
+@@ -972,6 +1028,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -481,13 +655,13 @@ index 6ffc941..509f233 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..8d95a77 100644
+index 9261005..19e756a 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -548,7 +722,36 @@ index 9261005..8d95a77 100644
  
  ; --- browser.c
  reading = 読み込み中…
-@@ -972,6 +1006,7 @@ keymap_previous_track = 前の曲へ
+@@ -322,6 +356,28 @@ musicsettings_fade_note = 曲の最後の数秒が無音までフェードアウ
+ musicsettings_soundstage_note = ステレオイメージの広さを設定します。1.00は曲をそのまま、0.00はモノラルにまとめ、2.00は音場を広げます。ステレオの曲のみ。
+ musicsettings_balance_note = 片方のチャンネルの音量を下げることで、音を片方の耳に寄せます。決して、選択したチャンネルの音量を上げることはしません。これにより、すでに最大音量になっている曲が歪むのを防ぐことができます。ステレオの曲のみ。
+ musicsettings_eq_note = 各バンド -12〜+12dB。イコライザーはデコード後の信号に働きます。
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = リプレイゲイン
+ track = 曲
+ track_when_shuffled = シャッフル時は曲
+@@ -972,6 +1028,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -556,13 +759,13 @@ index 9261005..8d95a77 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1396,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1418,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..62a6b0c 100644
+index 3d34378..845e454 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -623,7 +826,36 @@ index 3d34378..62a6b0c 100644
  
  ; --- browser.c
  reading = Lezen...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Vorige track
+@@ -322,6 +356,28 @@ musicsettings_fade_note = De laatste seconden van een track vervagen naar stilte
+ musicsettings_soundstage_note = Bepaalt hoe breed het stereobeeld is: 1.00 laat de track ongemoeid, 0.00 vouwt hem samen naar mono en 2.00 verbreedt het geluidsbeeld. Alleen stereotracks.
+ musicsettings_balance_note = Verplaatst het geluid naar één oor door het andere kanaal zachter te zetten, nooit door het gekozen kanaal harder te zetten: zo kan een track die al op vol niveau staat niet vervormen. Alleen stereotracks.
+ musicsettings_eq_note = Van -12 tot +12 dB per band. De EQ werkt op het gedecodeerde signaal.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay Gain
+ track = Track
+ track_when_shuffled = Track bij willekeurig afspelen
+@@ -972,6 +1028,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -631,13 +863,13 @@ index 3d34378..62a6b0c 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..b19f980 100644
+index 72f0671..e49735a 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,28 @@ right = Prawo
@@ -698,7 +930,36 @@ index 72f0671..b19f980 100644
  
  ; --- browser.c
  reading = Odczytywanie...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Ostatnie sekundy utworu cichną, a z nich wyłaniają
+ musicsettings_soundstage_note = Określa szerokość obrazu stereo: 1.00 pozostawia utwór bez zmian, 0.00 sprowadza go do mono, a 2.00 poszerza scenę. Tylko dla utworów stereo.
+ musicsettings_balance_note = Przesuwa dźwięk w kierunku jednego ucha, ściszając drugi kanał, nigdy nie pogłaśniając wybranego: dzięki temu utwór na pełnym poziomie głośności nie ulegnie przesterowaniu. Tylko dla utworów stereo.
+ musicsettings_eq_note = Od -12 do +12 dB na pasmo. EQ działa na odkodowanym sygnale.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = ReplayGain
+ track = Utwór
+ track_when_shuffled = Utwór przy losowym
+@@ -972,6 +1028,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -706,13 +967,13 @@ index 72f0671..b19f980 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..6a7a257 100644
+index ee7c34f..fed87cc 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,28 @@ right = Direita
@@ -773,7 +1034,36 @@ index ee7c34f..6a7a257 100644
  
  ; --- browser.c
  reading = Lendo...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Faixa anterior
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Os últimos segundos de uma faixa esvanecem até o sil
+ musicsettings_soundstage_note = Define a largura da imagem estéreo: 1.00 mantém a faixa original, 0.00 converte para mono e 2.00 alarga o palco sonoro. Apenas para faixas estéreo.
+ musicsettings_balance_note = Move o som em direção a um ouvido reduzindo o outro canal, nunca aumentando o escolhido: assim uma faixa que já está no nível máximo não distorce. Apenas para faixas estéreo.
+ musicsettings_eq_note = De -12 a +12 dB por banda. O equalizador funciona no sinal decodificado.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = ReplayGain
+ track = Faixa
+ track_when_shuffled = Faixa ao aleatorizar
+@@ -972,6 +1028,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -781,13 +1071,13 @@ index ee7c34f..6a7a257 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..4d2add1 100644
+index d6a454d..867dbad 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
@@ -852,7 +1142,36 @@ index d6a454d..4d2add1 100644
  
  ; --- browser.c
  reading = Чтение...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Предыдущий трек
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Последние секунды трека зати
+ musicsettings_soundstage_note = Задаёт ширину стереообраза: 1.00 - без изменений, 0.00 - в моно, 2.00 - расширяет сцену. Только для стереотреков.
+ musicsettings_balance_note = Сдвигает звук к одному уху, уменьшая уровень другого канала, никогда не повышая выбранный: так трек на полной громкости не будет искажаться. Только для стереотреков.
+ musicsettings_eq_note = От −12 до +12 дБ на полосу. Эквалайзер работает с декодированным сигналом.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay Gain
+ track = Трек
+ track_when_shuffled = Усиление трека при случайном воспр.
+@@ -972,6 +1028,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -860,13 +1179,13 @@ index d6a454d..4d2add1 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..9d384e8 100644
+index 7946970..4363a20 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,28 @@ right = Vpravo
@@ -927,7 +1246,36 @@ index 7946970..9d384e8 100644
  
  ; --- browser.c
  reading = Načítání...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Předchozí skladba
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Posledních pár sekund skladby se ztlumí do ticha a
+ musicsettings_soundstage_note = Nastavuje šířku stereo obrazu: 1,00 skladbu nemění, 0,00 ji sloučí do mono a 2,00 scénu rozšíří. Jen pro stereo skladby.
+ musicsettings_balance_note = Přesouvá zvuk k jednomu uchu ztlumením druhého kanálu, nikdy zesílením vybraného: skladba, která už je na plné úrovni, tak nemůže zkreslit. Jen pro stereo skladby.
+ musicsettings_eq_note = Od -12 do +12 dB na pásmo. EQ pracuje s dekódovaným signálem.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay Gain
+ track = Skladba
+ track_when_shuffled = Skladba při náhodném pořadí
+@@ -972,6 +1028,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -935,13 +1283,13 @@ index 7946970..9d384e8 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..f95259f 100644
+index 50fd6f0..a6f9932 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -1002,7 +1350,36 @@ index 50fd6f0..f95259f 100644
  
  ; --- browser.c
  reading = 正在读取…
-@@ -972,6 +1006,7 @@ keymap_previous_track = 上一曲
+@@ -322,6 +356,28 @@ musicsettings_fade_note = 曲目的最后几秒淡出至静音，下一首的前
+ musicsettings_soundstage_note = 设置立体声声场的宽度：1.00 保持曲目原样，0.00 合并为单声道，2.00 加宽声场。仅适用于立体声曲目。
+ musicsettings_balance_note = 通过降低另一声道的音量把声音移向一侧，而不是提升所选声道：这样已达满电平的曲目不会失真。仅适用于立体声曲目。
+ musicsettings_eq_note = 每个频段 -12 至 +12 dB。EQ 作用于解码后的信号。
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = ReplayGain
+ track = 曲目
+ track_when_shuffled = 乱序播放时使用单曲增益
+@@ -972,6 +1028,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -1010,13 +1387,13 @@ index 50fd6f0..f95259f 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1396,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..7d81774 100644
+index 469035d..83a1b9e 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -1077,7 +1454,36 @@ index 469035d..7d81774 100644
  
  ; --- browser.c
  reading = Wird gelesen...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Die letzten Sekunden eines Titels blenden ins Nichts a
+ musicsettings_soundstage_note = Legt die Breite des Stereobilds fest: 1.00 lässt den Titel unverändert, 0.00 macht ihn mono und 2.00 verbreitert die Bühne. Nur für Stereotitel.
+ musicsettings_balance_note = Verschiebt den Klang zu einem Ohr, indem der andere Kanal leiser wird, nie der gewählte lauter: So kann ein bereits voll ausgesteuerter Titel nicht verzerren. Nur für Stereotitel.
+ musicsettings_eq_note = Von -12 bis +12 dB pro Band. Der EQ wirkt auf das dekodierte Signal.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Titel
+ track_when_shuffled = Titellautstärke beim Mischen
+@@ -972,6 +1028,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -1085,13 +1491,13 @@ index 469035d..7d81774 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1418,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..7dd615d 100644
+index 32636ac..a475547 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,28 @@ right = Right
@@ -1152,7 +1558,36 @@ index 32636ac..7dd615d 100644
  
  ; --- browser.c
  reading = Reading...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Previous track
+@@ -322,6 +356,28 @@ musicsettings_fade_note = The last seconds of a track fade down to silence, and
+ musicsettings_soundstage_note = Sets how wide the stereo image is: 1.00 leaves the track alone, 0.00 folds it to mono and 2.00 widens the stage. Stereo tracks only.
+ musicsettings_balance_note = Moves the sound towards one ear by turning the other channel down, never by turning the chosen one up: that way a track already at full level cannot distort. Stereo tracks only.
+ musicsettings_eq_note = From -12 to +12 dB per band. The EQ works on the decoded signal.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Track
+ track_when_shuffled = Track when shuffled
+@@ -972,6 +1028,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -1160,13 +1595,13 @@ index 32636ac..7dd615d 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..e16f477 100644
+index e42f294..622fbc3 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,28 @@ right = Derecha
@@ -1227,7 +1662,36 @@ index e42f294..e16f477 100644
  
  ; --- browser.c
  reading = Leyendo...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Pista anterior
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Los últimos segundos de una canción se funden en sil
+ musicsettings_soundstage_note = Ajusta la amplitud de la imagen estéreo: 1.00 deja la canción como está, 0.00 la lleva a mono y 2.00 ensancha la escena. Solo vale para las pistas estéreo.
+ musicsettings_balance_note = Desplaza el sonido hacia un oído bajando el otro canal, nunca subiendo el elegido: así una canción ya al máximo no puede distorsionar. Solo vale para las pistas estéreo.
+ musicsettings_eq_note = De -12 a +12 dB por banda. El EQ actúa sobre la señal decodificada.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Pista
+ track_when_shuffled = Unificación de volumen de pistas en modo aleatori
+@@ -972,6 +1028,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -1235,13 +1699,13 @@ index e42f294..e16f477 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..184c721 100644
+index fd06ab6..49ec506 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,28 @@ right = Droite
@@ -1302,7 +1766,36 @@ index fd06ab6..184c721 100644
  
  ; --- browser.c
  reading = Lecture du dossier...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Piste précédente
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Les dernières secondes d'un morceau s'effacent dans l
+ musicsettings_soundstage_note = Règle la largeur de l'image stéréo : 1.00 laisse le morceau tel quel, 0.00 le ramène en mono et 2.00 élargit la scène. Uniquement pour les pistes stéréo.
+ musicsettings_balance_note = Déplace le son vers une oreille en baissant l'autre canal, jamais en montant celui choisi : ainsi un morceau déjà au maximum ne peut pas saturer. Uniquement pour les pistes stéréo.
+ musicsettings_eq_note = De -12 à +12 dB par bande. L'EQ agit sur le signal décodé.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Piste
+ track_when_shuffled = Gain par piste en lecture aléatoire
+@@ -972,6 +1028,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -1310,13 +1803,13 @@ index fd06ab6..184c721 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..18ede41 100644
+index 2d79a0a..b608d86 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,28 @@ right = Destra
@@ -1377,7 +1870,36 @@ index 2d79a0a..18ede41 100644
  
  ; --- browser.c
  reading = Lettura in corso...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Brano precedente
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Gli ultimi secondi di un brano sfumano in silenzio e i
+ musicsettings_soundstage_note = Regola l'ampiezza dell'immagine stereo: 1.00 lascia il brano com'è, 0.00 lo porta al mono e 2.00 allarga la scena. Vale solo per le tracce stereo.
+ musicsettings_balance_note = Sposta il suono verso un orecchio abbassando l'altro canale, mai alzando quello scelto: così un brano già al massimo non può distorcere. Vale solo per le tracce stereo.
+ musicsettings_eq_note = Da -12 a +12 dB per banda. L'EQ agisce sul segnale decodificato.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay gain
+ track = Traccia
+ track_when_shuffled = Guadagno traccia se casuale
+@@ -972,6 +1028,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -1385,13 +1907,13 @@ index 2d79a0a..18ede41 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..071eda2 100644
+index b2f5662..115822d 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -1452,7 +1974,36 @@ index b2f5662..071eda2 100644
  
  ; --- browser.c
  reading = 読み込み中…
-@@ -972,6 +1006,7 @@ keymap_previous_track = 前の曲へ
+@@ -322,6 +356,28 @@ musicsettings_fade_note = 曲の最後の数秒が無音までフェードアウ
+ musicsettings_soundstage_note = ステレオイメージの広さを設定します。1.00は曲をそのまま、0.00はモノラルにまとめ、2.00は音場を広げます。ステレオの曲のみ。
+ musicsettings_balance_note = 片方のチャンネルの音量を下げることで、音を片方の耳に寄せます。決して、選択したチャンネルの音量を上げることはしません。これにより、すでに最大音量になっている曲が歪むのを防ぐことができます。ステレオの曲のみ。
+ musicsettings_eq_note = 各バンド -12〜+12dB。イコライザーはデコード後の信号に働きます。
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = リプレイゲイン
+ track = 曲
+ track_when_shuffled = シャッフル時は曲
+@@ -972,6 +1028,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -1460,13 +2011,13 @@ index b2f5662..071eda2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1396,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1418,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..ccd40ac 100644
+index b08b489..6b9a980 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -1527,7 +2078,36 @@ index b08b489..ccd40ac 100644
  
  ; --- browser.c
  reading = Lezen...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Vorige track
+@@ -322,6 +356,28 @@ musicsettings_fade_note = De laatste seconden van een track vervagen naar stilte
+ musicsettings_soundstage_note = Bepaalt hoe breed het stereobeeld is: 1.00 laat de track ongemoeid, 0.00 vouwt hem samen naar mono en 2.00 verbreedt het geluidsbeeld. Alleen stereotracks.
+ musicsettings_balance_note = Verplaatst het geluid naar één oor door het andere kanaal zachter te zetten, nooit door het gekozen kanaal harder te zetten: zo kan een track die al op vol niveau staat niet vervormen. Alleen stereotracks.
+ musicsettings_eq_note = Van -12 tot +12 dB per band. De EQ werkt op het gedecodeerde signaal.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay Gain
+ track = Track
+ track_when_shuffled = Track bij willekeurig afspelen
+@@ -972,6 +1028,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -1535,13 +2115,13 @@ index b08b489..ccd40ac 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..11b6a74 100644
+index 9768b6e..1f6f792 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,28 @@ right = Prawo
@@ -1602,7 +2182,36 @@ index 9768b6e..11b6a74 100644
  
  ; --- browser.c
  reading = Odczytywanie...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Ostatnie sekundy utworu cichną, a z nich wyłaniają
+ musicsettings_soundstage_note = Określa szerokość obrazu stereo: 1.00 pozostawia utwór bez zmian, 0.00 sprowadza go do mono, a 2.00 poszerza scenę. Tylko dla utworów stereo.
+ musicsettings_balance_note = Przesuwa dźwięk w kierunku jednego ucha, ściszając drugi kanał, nigdy nie pogłaśniając wybranego: dzięki temu utwór na pełnym poziomie głośności nie ulegnie przesterowaniu. Tylko dla utworów stereo.
+ musicsettings_eq_note = Od -12 do +12 dB na pasmo. EQ działa na odkodowanym sygnale.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = ReplayGain
+ track = Utwór
+ track_when_shuffled = Utwór przy losowym
+@@ -972,6 +1028,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -1610,13 +2219,13 @@ index 9768b6e..11b6a74 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..eddac56 100644
+index b7afe1e..67cda16 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,28 @@ right = Direita
@@ -1677,7 +2286,36 @@ index b7afe1e..eddac56 100644
  
  ; --- browser.c
  reading = Lendo...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Faixa anterior
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Os últimos segundos de uma faixa esvanecem até o sil
+ musicsettings_soundstage_note = Define a largura da imagem estéreo: 1.00 mantém a faixa original, 0.00 converte para mono e 2.00 alarga o palco sonoro. Apenas para faixas estéreo.
+ musicsettings_balance_note = Move o som em direção a um ouvido reduzindo o outro canal, nunca aumentando o escolhido: assim uma faixa que já está no nível máximo não distorce. Apenas para faixas estéreo.
+ musicsettings_eq_note = De -12 a +12 dB por banda. O equalizador funciona no sinal decodificado.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = ReplayGain
+ track = Faixa
+ track_when_shuffled = Faixa ao aleatorizar
+@@ -972,6 +1028,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1685,13 +2323,13 @@ index b7afe1e..eddac56 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..42000ed 100644
+index d12591e..6594d13 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
@@ -1756,7 +2394,36 @@ index d12591e..42000ed 100644
  
  ; --- browser.c
  reading = Чтение...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Предыдущий трек
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Последние секунды трека зати
+ musicsettings_soundstage_note = Задаёт ширину стереообраза: 1.00 - без изменений, 0.00 - в моно, 2.00 - расширяет сцену. Только для стереотреков.
+ musicsettings_balance_note = Сдвигает звук к одному уху, уменьшая уровень другого канала, никогда не повышая выбранный: так трек на полной громкости не будет искажаться. Только для стереотреков.
+ musicsettings_eq_note = От −12 до +12 дБ на полосу. Эквалайзер работает с декодированным сигналом.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay Gain
+ track = Трек
+ track_when_shuffled = Усиление трека при случайном воспр.
+@@ -972,6 +1028,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1764,13 +2431,13 @@ index d12591e..42000ed 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..1c7de8e 100644
+index 09c3fb9..83a2d41 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,28 @@ right = Vpravo
@@ -1831,7 +2498,36 @@ index 09c3fb9..1c7de8e 100644
  
  ; --- browser.c
  reading = Načítání...
-@@ -972,6 +1006,7 @@ keymap_previous_track = Předchozí skladba
+@@ -322,6 +356,28 @@ musicsettings_fade_note = Posledních pár sekund skladby se ztlumí do ticha a
+ musicsettings_soundstage_note = Nastavuje šířku stereo obrazu: 1,00 skladbu nemění, 0,00 ji sloučí do mono a 2,00 scénu rozšíří. Jen pro stereo skladby.
+ musicsettings_balance_note = Přesouvá zvuk k jednomu uchu ztlumením druhého kanálu, nikdy zesílením vybraného: skladba, která už je na plné úrovni, tak nemůže zkreslit. Jen pro stereo skladby.
+ musicsettings_eq_note = Od -12 do +12 dB na pásmo. EQ pracuje s dekódovaným signálem.
++; --- equaliser band names
++eq_band_name_0 = Sub bass
++eq_band_name_1 = Punch
++eq_band_name_2 = Bass body
++eq_band_name_3 = Warmth
++eq_band_name_4 = Boxiness
++eq_band_name_5 = Vocal body
++eq_band_name_6 = Presence
++eq_band_name_7 = Detail
++eq_band_name_8 = Sparkle
++eq_band_name_9 = Air
++eq_band_short_0 = Sub
++eq_band_short_1 = Kick
++eq_band_short_2 = Bass
++eq_band_short_3 = Warm
++eq_band_short_4 = Mud
++eq_band_short_5 = Vox
++eq_band_short_6 = Pres
++eq_band_short_7 = Bite
++eq_band_short_8 = Sizz
++eq_band_short_9 = Air
++eq_band_hint = Touch a band to see what it does
+ musicsettings_replay_gain = Replay Gain
+ track = Skladba
+ track_when_shuffled = Skladba při náhodném pořadí
+@@ -972,6 +1028,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1839,7 +2535,7 @@ index 09c3fb9..1c7de8e 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1396,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1418,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -1885,6 +2581,30 @@ index 0000000..77bade6
 +  <line x1="12" x2="15" y1="14" y2="11" />
 +  <circle cx="12" cy="14" r="8" />
 +</svg>
+diff --git a/sonix-player/src/gui/audio/peqpage.c b/sonix-player/src/gui/audio/peqpage.c
+index f1b0430..65ad798 100644
+--- a/sonix-player/src/gui/audio/peqpage.c
++++ b/sonix-player/src/gui/audio/peqpage.c
+@@ -817,15 +817,17 @@ static void band_summary(const peq_band_t *b, char *out, size_t size) {
+ 
+ 	char freq[24];
+ 	freq_text(b->freq, freq, sizeof(freq));
++	// Where it acts, in words: the octave of the spectrum its frequency lies in.
++	const char *range = tr(eq_band_name_key[eq_range_index(b->freq)]);
+ 
+ 	if (!type_has_gain(b->type)) {
+-		snprintf(out, size, "%s  %s", type_label(b->type), freq);
++		snprintf(out, size, "%s  %s  %s", type_label(b->type), range, freq);
+ 		return;
+ 	}
+ 
+ 	char gain[24];
+ 	gain_text(b->gain_tenths, gain, sizeof(gain));
+-	snprintf(out, size, "%s  %s", freq, gain);
++	snprintf(out, size, "%s  %s  %s", range, freq, gain);
+ }
+ 
+ static void refresh_main_rows(void) {
 diff --git a/sonix-player/src/gui/library/browser.c b/sonix-player/src/gui/library/browser.c
 index 0d34dd4..c786d73 100755
 --- a/sonix-player/src/gui/library/browser.c
@@ -2538,7 +3258,7 @@ index c38dd38..6502f8f 100755
 +	theme_register_refresh(sync_controls);
  }
 diff --git a/sonix-player/src/gui/settings/musicsettings.c b/sonix-player/src/gui/settings/musicsettings.c
-index 7289816..a551ec2 100755
+index 7289816..2c05e31 100755
 --- a/sonix-player/src/gui/settings/musicsettings.c
 +++ b/sonix-player/src/gui/settings/musicsettings.c
 @@ -26,6 +26,7 @@
@@ -2841,7 +3561,73 @@ index 7289816..a551ec2 100755
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		lv_obj_set_style_opa(mseb_sliders[i], LV_OPA_40, LV_STATE_DISABLED);
  	}
-@@ -1201,13 +1188,12 @@ void musicsettings_set_mseb_enabled(bool enabled) {
+@@ -976,6 +963,7 @@ static void remember_volume_cb(lv_event_t *e) {
+ static lv_obj_t *eq_screen;
+ static lv_obj_t *eq_enable_switch;
+ static lv_obj_t *eq_sliders[EQ_BANDS];
++static lv_obj_t *eq_caption; // what the band under the finger does
+ 
+ // Puts every equalizer slider where the engine's gains are, after a reset.
+ static void refresh_eq_sliders_values(void) {
+@@ -1007,10 +995,28 @@ static void eq_enable_cb(lv_event_t *e) {
+ 	reset_button_enabled(eq_reset_btn, on);
+ }
+ 
++// "Warmth - 250 Hz - +3 dB": the band being moved, said in words.
++static void eq_show_caption(int band) {
++	if (!eq_caption || band < 0 || band >= EQ_BANDS || !eq_sliders[band]) {
++		return;
++	}
++	int hz = eq_band_freq[band];
++	char text[96];
++	if (hz >= 1000) {
++		snprintf(text, sizeof(text), "%s  -  %d kHz  -  %+d dB", tr(eq_band_name_key[band]), hz / 1000,
++				 (int)lv_slider_get_value(eq_sliders[band]));
++	} else {
++		snprintf(text, sizeof(text), "%s  -  %d Hz  -  %+d dB", tr(eq_band_name_key[band]), hz,
++				 (int)lv_slider_get_value(eq_sliders[band]));
++	}
++	lv_label_set_text(eq_caption, text);
++}
++
+ static void eq_slider_cb(lv_event_t *e) {
+ 	int band = (int)(intptr_t)lv_event_get_user_data(e);
+ 	if (band >= 0 && band < EQ_BANDS && eq_sliders[band]) {
+ 		eq_set_band(band, (int)lv_slider_get_value(eq_sliders[band]));
++		eq_show_caption(band);
+ 	}
+ }
+ 
+@@ -1044,6 +1050,15 @@ static void build_eq_page(gui_config_t *cfg) {
+ 		lv_obj_add_state(eq_enable_switch, LV_STATE_CHECKED);
+ 	}
+ 
++	// What the band being moved does, in words, over the card.
++	eq_caption = lv_label_create(container);
++	lv_obj_set_width(eq_caption, lv_pct(100));
++	lv_label_set_long_mode(eq_caption, LV_LABEL_LONG_DOT);
++	lv_obj_add_style(eq_caption, &theme_style_text, 0);
++	lv_obj_set_style_text_font(eq_caption, &font_ui_24, 0);
++	lv_obj_set_style_text_align(eq_caption, LV_TEXT_ALIGN_CENTER, 0);
++	lv_label_set_text(eq_caption, tr("eq_band_hint"));
++
+ 	// The band card: ten vertical sliders side by side, frequency underneath.
+ 	lv_obj_t *card = lv_obj_create(container);
+ 	lv_obj_set_width(card, lv_pct(100));
+@@ -1098,6 +1113,12 @@ static void build_eq_page(gui_config_t *cfg) {
+ 		lv_label_set_text(label, text);
+ 		lv_obj_add_style(label, &theme_style_text_dim, 0);
+ 		lv_obj_set_style_text_font(label, &font_ui_18, 0);
++
++		// And what the band is for, four letters at most so that it fits the column.
++		lv_obj_t *what = lv_label_create(column);
++		lv_label_set_text(what, tr(eq_band_short_key[i]));
++		lv_obj_add_style(what, &theme_style_text, 0);
++		lv_obj_set_style_text_font(what, &font_ui_18, 0);
+ 	}
+ 
+ 	// A dead slider looks dead: half opacity while the EQ is off.
+@@ -1201,13 +1222,12 @@ void musicsettings_set_mseb_enabled(bool enabled) {
  // The rows whose chevron says whether what lies behind it is on. Every row
  // that can be switched off, not a selection of them: a green chevron on MSEB
  // and a grey one on an enabled fade is not a nuance, it is a lie.
@@ -2856,7 +3642,7 @@ index 7289816..a551ec2 100755
  	settingsrow_chevron_active(crossfeed_row, crossfeed_get_enabled());
  	settingsrow_chevron_active(fade_row, musicsettings_fade_enabled());
  	settingsrow_chevron_active(balance_row, balance_get_enabled());
-@@ -1799,6 +1785,72 @@ static void sleep_wheel_cb(lv_event_t *e) {
+@@ -1799,6 +1819,72 @@ static void sleep_wheel_cb(lv_event_t *e) {
  	sleeptimer_set_minutes(SLEEPTIMER_MUSIC, settingsrow_duration_minutes(&sleep_row));
  }
  
@@ -2929,7 +3715,7 @@ index 7289816..a551ec2 100755
  // The control centre switches the same timer from outside this page, so the
  // switch and the wheels are read again every time the page comes up.
  static void playback_loaded_cb(lv_event_t *e) {
-@@ -1895,6 +1947,11 @@ static void build_playback_page(gui_config_t *cfg) {
+@@ -1895,6 +1981,11 @@ static void build_playback_page(gui_config_t *cfg) {
  	// is the one under it.
  	lv_obj_add_event_cb(playback_screen, playback_loaded_cb, LV_EVENT_REFRESH, NULL);
  
@@ -2941,7 +3727,7 @@ index 7289816..a551ec2 100755
  	// One record into the next, instead of the queue simply running out.
  	settingsrow_toggle(container, "musicsettings_play_albums_back_to_back", &album_chain_switch, album_chain_cb);
  	// What "back to back" means here, since the answer is not obvious: the next
-@@ -1939,20 +1996,19 @@ void musicsettings_init(gui_config_t *cfg) {
+@@ -1939,20 +2030,19 @@ void musicsettings_init(gui_config_t *cfg) {
  	// and Last.fm, which only reports what was played. Then the sound, from the
  	// widest tool to the narrowest, and the DAC's own switches at the end.
  	artistexceptions_init(cfg, organize_touched);
@@ -2964,7 +3750,7 @@ index 7289816..a551ec2 100755
  
  	build_eq_page(cfg);
  	eq_row = settingsrow_add(container, "equaliser", NULL, switch_screen_cb, eq_screen);
-@@ -1966,12 +2022,9 @@ void musicsettings_init(gui_config_t *cfg) {
+@@ -1966,12 +2056,9 @@ void musicsettings_init(gui_config_t *cfg) {
  	build_mseb_page(cfg);
  	mseb_row = settingsrow_add(container, "mseb", NULL, switch_screen_cb, mseb_screen);
  
@@ -80609,7 +81395,7 @@ index 33ab2da..e0c0056 100755
 +
  #endif /* SETTINGSROW_H */
 diff --git a/sonix-player/src/gui/shell/theme.c b/sonix-player/src/gui/shell/theme.c
-index 14d244e..5d87d12 100755
+index 14d244e..eb86aa1 100755
 --- a/sonix-player/src/gui/shell/theme.c
 +++ b/sonix-player/src/gui/shell/theme.c
 @@ -1,10 +1,17 @@
@@ -81933,7 +82719,7 @@ index 14d244e..5d87d12 100755
  
  // Which palette the pages on screen were last walked for.
  //
-@@ -374,31 +1522,200 @@ static void refresh_all(void) {
+@@ -374,31 +1522,217 @@ static void refresh_all(void) {
  	}
  }
  
@@ -81975,6 +82761,11 @@ index 14d244e..5d87d12 100755
 +	profile_put(mode, "backdrop_strength", backdrop_strength);
 +	profile_put(mode, "tile_glass", tile_glass);
 +	profile_put(mode, "wallpaper_brightness", wallpaper_brightness);
++	// The patterns of the made-new styles are part of the look: each theme keeps
++	// the ones it had, so that choosing it brings back the same arrangement.
++	profile_put(mode, "seed_horizon", (long)(int32_t)aurora_seed[AURORA_STYLE_HORIZON]);
++	profile_put(mode, "seed_ribbons", (long)(int32_t)aurora_seed[AURORA_STYLE_RIBBONS]);
++	profile_put(mode, "seed_spotlight", (long)(int32_t)aurora_seed[AURORA_STYLE_SPOTLIGHT]);
 +	profile_put(mode, "saved", 1);
 +}
 +
@@ -82007,6 +82798,15 @@ index 14d244e..5d87d12 100755
 +	tile_glass = clamp_or(profile_get(mode, "tile_glass", 0), TILE_GLASS_STEPS, 0);
 +	wallpaper_brightness = clamp_or(profile_get(mode, "wallpaper_brightness", WALLPAPER_BRIGHTNESS_DEFAULT),
 +									THEME_WALLPAPER_STEPS, WALLPAPER_BRIGHTNESS_DEFAULT);
++	// A theme filed away before its patterns were kept has none: it takes on the
++	// ones on screen, as it did before.
++	static const char *const SEED_NAMES[AURORA_STYLES] = {NULL, "seed_horizon", "seed_ribbons", "seed_spotlight"};
++	for (int st = 1; st < AURORA_STYLES; st++) {
++		uint32_t seed = (uint32_t)(int32_t)profile_get(mode, SEED_NAMES[st], 0);
++		if (seed != 0 && seed != aurora_seed[st]) {
++			shuffle_style(st, seed);
++		}
++	}
 +	return true;
 +}
 +
@@ -82021,6 +82821,9 @@ index 14d244e..5d87d12 100755
 +	config_set_int("ui", "backdrop_strength", backdrop_strength);
 +	config_set_int("ui", "tile_glass", tile_glass);
 +	config_set_int("ui", "wallpaper_brightness", wallpaper_brightness);
++	for (int st = 1; st < AURORA_STYLES; st++) {
++		config_set_int("ui", AURORA_SEED_KEYS[st], (long)(int32_t)aurora_seed[st]);
++	}
 +}
 +
 +// ---- Automatic theme
@@ -82138,7 +82941,7 @@ index 14d244e..5d87d12 100755
  	config_save();
  
  	bootlogo_follow(active->dark, accent_index);
-@@ -406,6 +1723,41 @@ void theme_set_accent(int index) {
+@@ -406,6 +1740,41 @@ void theme_set_accent(int index) {
  	refresh_all();
  }
  
@@ -82180,7 +82983,7 @@ index 14d244e..5d87d12 100755
  bool theme_dynamic_tint(void) { return dynamic_tint; }
  
  void theme_set_dynamic_tint(bool on) {
-@@ -421,3 +1773,109 @@ void theme_set_dynamic_tint(bool on) {
+@@ -421,3 +1790,109 @@ void theme_set_dynamic_tint(bool on) {
  
  	refresh_all();
  }
@@ -82909,10 +83712,42 @@ index 0000000..fd29ee3
 +
 +#endif /* CUE_H */
 diff --git a/sonix-player/src/system/audio/eq.c b/sonix-player/src/system/audio/eq.c
-index d73d1fb..9c8c74d 100755
+index d73d1fb..e1d8408 100755
 --- a/sonix-player/src/system/audio/eq.c
 +++ b/sonix-player/src/system/audio/eq.c
-@@ -53,10 +53,9 @@ static char peq_preset_dir[512];
+@@ -17,6 +17,31 @@
+ // bands the stock player's geq carries).
+ const int eq_band_freq[EQ_BANDS] = {31, 63, 125, 250, 500, 1000, 2000, 4000, 8000, 16000};
+ 
++// What each band does, as language keys: the full name, and a short one (four
++// letters at most) that fits under a slider. The names are the usual ones for
++// what lives in each octave of the spectrum.
++const char *const eq_band_name_key[EQ_BANDS] = {
++	"eq_band_name_0", "eq_band_name_1", "eq_band_name_2", "eq_band_name_3", "eq_band_name_4",
++	"eq_band_name_5", "eq_band_name_6", "eq_band_name_7", "eq_band_name_8", "eq_band_name_9",
++};
++const char *const eq_band_short_key[EQ_BANDS] = {
++	"eq_band_short_0", "eq_band_short_1", "eq_band_short_2", "eq_band_short_3", "eq_band_short_4",
++	"eq_band_short_5", "eq_band_short_6", "eq_band_short_7", "eq_band_short_8", "eq_band_short_9",
++};
++
++// The graphic band whose octave holds `hz`: the limits are the geometric means
++// between neighbouring centres, which is where one band's octave ends and the
++// next begins.
++int eq_range_index(int hz) {
++	static const int LIMITS[EQ_BANDS - 1] = {44, 89, 177, 354, 707, 1414, 2828, 5657, 11314};
++	for (int i = 0; i < EQ_BANDS - 1; i++) {
++		if (hz < LIMITS[i]) {
++			return i;
++		}
++	}
++	return EQ_BANDS - 1;
++}
++
+ // Peaking filters one octave wide read as the natural "graphic EQ" shape.
+ #define EQ_BAND_Q 1.1f
+ 
+@@ -53,10 +78,9 @@ static char peq_preset_dir[512];
  static volatile int mseb_enabled;
  static volatile unsigned settings_version = 1;
  
@@ -82926,7 +83761,7 @@ index d73d1fb..9c8c74d 100755
  static volatile int sf_width = SOUNDFIELD_WIDTH_DEFAULT;
  
  // ---------------------------------------------------------------------------
-@@ -253,7 +252,6 @@ void eq_init(void) {
+@@ -253,7 +277,6 @@ void eq_init(void) {
  		}
  		band_gain_db[i] = (int)g;
  	}
@@ -82934,7 +83769,7 @@ index d73d1fb..9c8c74d 100755
  	sf_width = clamp_width((int)config_get_int("soundfield", "width", SOUNDFIELD_WIDTH_DEFAULT));
  
  	bal_enabled = (int)config_get_int("balance", "enabled", 0);
-@@ -1068,6 +1066,7 @@ void mseb_reset(void) {
+@@ -1068,6 +1091,7 @@ void mseb_reset(void) {
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		mseb_value[i] = 0;
  	}
@@ -82942,7 +83777,7 @@ index d73d1fb..9c8c74d 100755
  	settings_version++;
  	mseb_save();
  }
-@@ -1110,7 +1109,7 @@ bool mseb_preset_save(const char *name) {
+@@ -1110,7 +1134,7 @@ bool mseb_preset_save(const char *name) {
  		fprintf(stderr, "mseb: cannot write '%s': %s\n", path, strerror(errno));
  		return false;
  	}
@@ -82951,7 +83786,7 @@ index d73d1fb..9c8c74d 100755
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		fprintf(f, "v%d=%d\n", i, mseb_value[i]);
  	}
-@@ -1131,11 +1130,14 @@ bool mseb_preset_load(const char *name) {
+@@ -1131,11 +1155,14 @@ bool mseb_preset_load(const char *name) {
  
  	int values[MSEB_BANDS] = {0};
  	int range = mseb_range;
@@ -82966,7 +83801,7 @@ index d73d1fb..9c8c74d 100755
  		} else if (sscanf(line, "v%d=%d", &index, &value) == 2 && index >= 0 && index < MSEB_BANDS) {
  			values[index] = value;
  		}
-@@ -1146,6 +1148,9 @@ bool mseb_preset_load(const char *name) {
+@@ -1146,6 +1173,9 @@ bool mseb_preset_load(const char *name) {
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		mseb_set_value(i, values[i]);
  	}
@@ -82976,7 +83811,7 @@ index d73d1fb..9c8c74d 100755
  	mseb_save();
  	return true;
  }
-@@ -1192,6 +1197,7 @@ void mseb_save(void) {
+@@ -1192,6 +1222,7 @@ void mseb_save(void) {
  		snprintf(key, sizeof(key), "v%d", i);
  		config_set_int("mseb", key, mseb_value[i]);
  	}
@@ -82984,7 +83819,7 @@ index d73d1fb..9c8c74d 100755
  	config_save();
  }
  
-@@ -2053,18 +2059,11 @@ void eq_process_s32(int32_t *frames, int frame_count, int channels, int sample_r
+@@ -2053,18 +2084,11 @@ void eq_process_s32(int32_t *frames, int frame_count, int channels, int sample_r
  // the bottom bit is worse than no module at all.
  // ---------------------------------------------------------------------------
  
@@ -83006,7 +83841,7 @@ index d73d1fb..9c8c74d 100755
  }
  
  int soundfield_get_width(void) { return sf_width; }
-@@ -2148,8 +2147,9 @@ void mono_process_s32(int32_t *frames, int frame_count, int channels) {
+@@ -2148,8 +2172,9 @@ void mono_process_s32(int32_t *frames, int frame_count, int channels) {
  void soundfield_process(short *frames, int frame_count, int channels) {
  	int w = sf_width;
  	// Stereo only, exactly as the original: there is no width to speak of in a
@@ -83018,7 +83853,7 @@ index d73d1fb..9c8c74d 100755
  		return;
  	}
  
-@@ -2180,7 +2180,7 @@ void soundfield_process(short *frames, int frame_count, int channels) {
+@@ -2180,7 +2205,7 @@ void soundfield_process(short *frames, int frame_count, int channels) {
  
  void soundfield_process_s32(int32_t *frames, int frame_count, int channels) {
  	int w = sf_width;
@@ -83028,10 +83863,24 @@ index d73d1fb..9c8c74d 100755
  	}
  
 diff --git a/sonix-player/src/system/audio/eq.h b/sonix-player/src/system/audio/eq.h
-index 49148b8..99610aa 100755
+index 49148b8..38221e5 100755
 --- a/sonix-player/src/system/audio/eq.h
 +++ b/sonix-player/src/system/audio/eq.h
-@@ -202,7 +202,7 @@ void mseb_set_enabled(bool enabled); // saved to config
+@@ -50,6 +50,13 @@ int eq_preset_for_each(eq_preset_name_cb_t cb, void *user);
+ // The band centre frequencies, for the UI's labels.
+ extern const int eq_band_freq[EQ_BANDS];
+ 
++// Language keys for what each band does ("Warmth", "Presence", "Air"...), full
++// and short, and the band whose octave holds a frequency, so that a parametric
++// band can be named by where it acts.
++extern const char *const eq_band_name_key[EQ_BANDS];
++extern const char *const eq_band_short_key[EQ_BANDS];
++int eq_range_index(int hz);
++
+ // ---------------------------------------------------------------------------
+ // PEQ -- the parametric equalizer
+ //
+@@ -202,7 +209,7 @@ void mseb_set_enabled(bool enabled); // saved to config
  bool mseb_get_enabled(void);
  void mseb_set_value(int band, int value); // clamped; NOT saved (see mseb_save)
  int mseb_get_value(int band);
@@ -83040,7 +83889,7 @@ index 49148b8..99610aa 100755
  
  // The slider travel: 20 (the stock player's own), 40 or 100. Saved, and it
  // clamps whatever no longer fits when it narrows.
-@@ -242,16 +242,19 @@ int mseb_preset_for_each(mseb_preset_cb_t cb, void *user);
+@@ -242,16 +249,19 @@ int mseb_preset_for_each(mseb_preset_cb_t cb, void *user);
  // way to the samples.
  #define SOUNDFIELD_WIDTH_MIN 0
  #define SOUNDFIELD_WIDTH_MAX 200
