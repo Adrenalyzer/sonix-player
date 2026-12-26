@@ -3190,10 +3190,10 @@ index 6c4c300..e229df7 100755
  	// first playlist can be made.
  	lv_obj_t *new_row = lv_btn_create(list);
 diff --git a/sonix-player/src/gui/nowplaying/player.c b/sonix-player/src/gui/nowplaying/player.c
-index 90bf938..7005c4a 100755
+index 90bf938..4306989 100755
 --- a/sonix-player/src/gui/nowplaying/player.c
 +++ b/sonix-player/src/gui/nowplaying/player.c
-@@ -69,6 +69,14 @@ static lv_obj_t *song_artist_label;
+@@ -69,6 +69,11 @@ static lv_obj_t *song_artist_label;
  static lv_obj_t *format_label; // "16/44.1 FLAC", right of the artist line
  static lv_obj_t *fav_btn_obj;  // the button it sits on, hidden on a book
  static lv_obj_t *controls_row; // transport row: where the ellipsis lives, and the star in Studio
@@ -3201,14 +3201,11 @@ index 90bf938..7005c4a 100755
 +// The transport row stands this far off the bottom edge, so it is not cramped
 +// against it.
 +#define CONTROLS_LIFT 11
-+// The play button, and the ring round it: three pixels of line, a pixel off the button.
 +#define PLAY_BTN_SIZE 84
-+#define RING_WIDTH 3
-+#define RING_GAP 1
  static lv_obj_t *fav_btn_icon; // the star above it
  
  static void update_fav_button(void);
-@@ -85,10 +93,9 @@ static lv_color_t chrome_accent(void);
+@@ -85,10 +90,6 @@ static lv_color_t chrome_accent(void);
  static lv_obj_t *progress_slider;
  static lv_obj_t *elapsed_label; // start of the track, under the left end of the bar
  static lv_obj_t *remaining_label; // end of the track, under the right end
@@ -3216,31 +3213,20 @@ index 90bf938..7005c4a 100755
 -// bar had an empty middle and the question -- how much of this is left -- is the
 -// same one the clocks answer.
 -static lv_obj_t *queue_position_label;
-+// The line round the play button, in the accent colour, that fills as the track
-+// plays: a ring that starts at twelve o'clock and closes when the track ends.
-+static lv_obj_t *progress_ring;
  static lv_obj_t *repeat_btn_icon;
  static lv_obj_t *prev_icon; // static so the over-cover recolor can reach them
  static lv_obj_t *next_icon;
-@@ -404,7 +411,7 @@ static void apply_live_mode(bool live) {
+@@ -403,8 +404,7 @@ static void apply_live_mode(bool live) {
+ 	// Previous and next go away on a stream, playing or stopped: they would
  	// start a local track in place of the station. On a station started from a
  	// list -- radio.txt, a country, a search, the starred -- they stay and move
- 	// along that list, and the bearing under the bar says where in it the
+-	// along that list, and the bearing under the bar says where in it the
 -	// station is (see update_queue_position()).
-+	// station is.
++	// along that list.
  	bool custom_nav = live && radio_can_step();
  	bool transport_hidden = live && !custom_nav;
  
-@@ -424,7 +431,7 @@ static void apply_live_mode(bool live) {
- 	// queue, so a tap there would silently change what happens to the music
- 	// the radio interrupted.
- 	lv_obj_t *const hidden_when_live[] = {more_btn_obj, repeat_btn_obj, progress_slider, elapsed_label,
--										  remaining_label};
-+										  remaining_label, progress_ring};
- 	for (size_t i = 0; i < sizeof(hidden_when_live) / sizeof(hidden_when_live[0]); i++) {
- 		if (!hidden_when_live[i]) {
- 			continue;
-@@ -435,10 +442,9 @@ static void apply_live_mode(bool live) {
+@@ -435,10 +435,9 @@ static void apply_live_mode(bool live) {
  			lv_obj_set_hidden(hidden_when_live[i], false);
  		}
  	}
@@ -3253,7 +3239,7 @@ index 90bf938..7005c4a 100755
  			lv_obj_set_hidden(below_slider_obj, true);
  		} else {
  			lv_obj_set_hidden(below_slider_obj, false);
-@@ -796,33 +802,6 @@ bool player_queue_position(int *position, int *count) {
+@@ -796,33 +795,6 @@ bool player_queue_position(int *position, int *count) {
  	return true;
  }
  
@@ -3287,29 +3273,7 @@ index 90bf938..7005c4a 100755
  // Works out view_start and view_length for playback at `position` in a file
  // `total` seconds long. Asked on every poll rather than at a chapter change:
  // a seek, a skip or the book simply playing on moves into another chapter, and
-@@ -867,6 +846,13 @@ static int view_value(double position) {
- // The other way round: the second of the file that slider value `value` is.
- static double view_seconds(int value) { return view_start + view_length * value / 1000.0; }
- 
-+// The ring round the play button shows what the bar shows.
-+static void ring_follow(void) {
-+	if (progress_ring && progress_slider) {
-+		lv_arc_set_value(progress_ring, lv_slider_get_value(progress_slider));
-+	}
-+}
-+
- // Writes the two clocks that sit under the ends of the progress bar: elapsed
- // on the left, total length on the right -- both of the file, or both of the
- // chapter (see view_start).
-@@ -875,6 +861,7 @@ static void set_progress_label(double current_secs, double total_secs) {
- 	double shown = 0;
- 	if (view_length > 0) {
- 		lv_slider_set_value(progress_slider, view_value(current_secs), LV_ANIM_OFF);
-+		ring_follow();
- 		shown = current_secs - view_start;
- 		if (shown < 0) {
- 			shown = 0;
-@@ -886,10 +873,6 @@ static void set_progress_label(double current_secs, double total_secs) {
+@@ -886,10 +858,6 @@ static void set_progress_label(double current_secs, double total_secs) {
  
  	formatDoubleSeconds(view_length, progress_label_text, sizeof(progress_label_text));
  	lv_label_set_text(remaining_label, progress_label_text);
@@ -3320,7 +3284,7 @@ index 90bf938..7005c4a 100755
  }
  
  // True while a decode is in flight at the worker.
-@@ -958,7 +941,7 @@ static void set_over_cover(bool on) {
+@@ -958,7 +926,7 @@ static void set_over_cover(bool on) {
  	chrome_over_cover = on;
  
  	lv_obj_t *const text_objs[] = {song_title_label, elapsed_label, remaining_label};
@@ -3329,34 +3293,7 @@ index 90bf938..7005c4a 100755
  	lv_obj_t *const icon_objs[] = {prev_icon, next_icon};
  
  	for (size_t i = 0; i < sizeof(text_objs) / sizeof(text_objs[0]); i++) {
-@@ -1125,6 +1108,10 @@ static void paint_transport_tint(void) {
- 		lv_obj_set_style_image_recolor(play_btn_icon, chrome_accent(), 0);
- 		lv_obj_set_style_image_recolor_opa(play_btn_icon, LV_OPA_COVER, 0);
- 	}
-+	if (progress_ring) {
-+		lv_obj_set_style_arc_color(progress_ring, chrome_accent(), LV_PART_MAIN);
-+		lv_obj_set_style_arc_color(progress_ring, chrome_accent(), LV_PART_INDICATOR);
-+	}
- 	if (repeat_btn_icon) {
- 		update_repeat_button();
- 	}
-@@ -3541,6 +3528,7 @@ static void refresh_now_playing(void) {
- 	// Wind the progress display back to the start straight away, so the bar
- 	// never sits at the previous track's position while the new one loads.
- 	lv_slider_set_value(progress_slider, 0, LV_ANIM_OFF);
-+	ring_follow();
- 	set_progress_label(0, 0);
- 
- 	device_state_t state;
-@@ -4563,6 +4551,7 @@ static void smooth_timer_cb(lv_timer_t *timer) {
- 	int value = view_value(seconds);
- 	if (value != lv_slider_get_value(progress_slider)) {
- 		lv_slider_set_value(progress_slider, value, LV_ANIM_OFF);
-+		ring_follow();
- 	}
- 	wave_preview(seconds);
- 	lyrics_follow(seconds);
-@@ -5322,17 +5311,6 @@ void player_init(gui_config_t *cfg) {
+@@ -5322,17 +5290,6 @@ void player_init(gui_config_t *cfg) {
  	lv_obj_set_style_text_font(remaining_label, &font_ui_22, 0);
  	lv_obj_set_align(remaining_label, LV_ALIGN_RIGHT_MID);
  
@@ -3374,21 +3311,19 @@ index 90bf938..7005c4a 100755
  	// Transport: prev, play/pause, next -- with the repeat toggle parked on
  	// the left, out of the way of the transport controls.
  	lv_obj_t *player_controls_buttons = lv_obj_create(player_menu);
-@@ -5344,8 +5322,11 @@ void player_init(gui_config_t *cfg) {
+@@ -5344,8 +5301,9 @@ void player_init(gui_config_t *cfg) {
  	lv_obj_set_style_pad_all(player_controls_buttons, 0, 0);
  	lv_obj_set_flex_flow(player_controls_buttons, LV_FLEX_FLOW_ROW);
  	lv_obj_set_flex_align(player_controls_buttons, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER, LV_FLEX_ALIGN_CENTER);
 -	// Lifted a touch off the screen edge.
 -	lv_obj_set_style_translate_y(player_controls_buttons, -8, 0);
 +	// Lifted off the screen edge: the repeat mode, the transport, and the star
-+	// and the ellipsis where they sit in this row move with it. Overflow is let
-+	// show because the progress ring round the play button reaches past the row.
++	// and the ellipsis where they sit in this row move with it.
 +	lv_obj_set_style_translate_y(player_controls_buttons, -CONTROLS_LIFT, 0);
-+	lv_obj_set_overflow_visible(player_controls_buttons, true);
  
  	// The repeat/shuffle button, kept out of the flex row so the transport
  	// stays centred on the screen.
-@@ -5422,7 +5403,7 @@ void player_init(gui_config_t *cfg) {
+@@ -5422,7 +5380,7 @@ void player_init(gui_config_t *cfg) {
  
  	// Play/pause: a white disc, with the glyph carrying the colour.
  	play_btn = lv_btn_create(player_controls_buttons);
@@ -3397,34 +3332,10 @@ index 90bf938..7005c4a 100755
  	lv_obj_set_style_radius(play_btn, LV_RADIUS_CIRCLE, 0);
  	lv_obj_set_style_bg_color(play_btn, lv_color_white(), 0); // repainted by set_over_cover
  	lv_obj_set_style_bg_opa(play_btn, LV_OPA_COVER, 0);
-@@ -5432,6 +5413,31 @@ void player_init(gui_config_t *cfg) {
+@@ -5432,6 +5390,7 @@ void player_init(gui_config_t *cfg) {
  
  	play_btn_icon = lv_image_create(play_btn);
  	lv_obj_center(play_btn_icon);
-+
-+	// The progress ring: a line round the button, a pixel off it, from twelve
-+	// o'clock clockwise. Only drawn, never touched: seeking is the bar's job.
-+	lv_obj_set_overflow_visible(play_btn, true);
-+	progress_ring = lv_arc_create(play_btn);
-+	lv_obj_remove_style(progress_ring, NULL, LV_PART_KNOB);
-+	lv_obj_set_clickable(progress_ring, false);
-+	lv_obj_set_size(progress_ring, PLAY_BTN_SIZE + 2 * (RING_GAP + RING_WIDTH), PLAY_BTN_SIZE + 2 * (RING_GAP + RING_WIDTH));
-+	lv_obj_center(progress_ring);
-+	lv_obj_set_style_bg_opa(progress_ring, LV_OPA_TRANSP, 0);
-+	lv_obj_set_style_border_width(progress_ring, 0, 0);
-+	lv_obj_set_style_outline_width(progress_ring, 0, 0);
-+	lv_obj_set_style_shadow_width(progress_ring, 0, 0);
-+	lv_obj_set_style_pad_all(progress_ring, 0, 0);
-+	lv_arc_set_rotation(progress_ring, 270);
-+	lv_arc_set_bg_angles(progress_ring, 0, 360);
-+	lv_arc_set_range(progress_ring, 0, 1000);
-+	lv_arc_set_value(progress_ring, 0);
-+	lv_obj_set_style_arc_width(progress_ring, RING_WIDTH, LV_PART_MAIN);
-+	lv_obj_set_style_arc_width(progress_ring, RING_WIDTH, LV_PART_INDICATOR);
-+	lv_obj_set_style_arc_rounded(progress_ring, false, LV_PART_MAIN);
-+	lv_obj_set_style_arc_rounded(progress_ring, true, LV_PART_INDICATOR);
-+	lv_obj_set_style_arc_opa(progress_ring, LV_OPA_20, LV_PART_MAIN);
-+	paint_transport_tint(); // its colour is the accent of the moment
 +
  	apply_playback_status(AUDIO_STATUS_STOPPED); // start on the play glyph
  
