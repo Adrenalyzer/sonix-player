@@ -2781,6 +2781,18 @@ index 0000000..77bade6
 +  <line x1="12" x2="15" y1="14" y2="11" />
 +  <circle cx="12" cy="14" r="8" />
 +</svg>
+diff --git a/sonix-player/rockboxdev/rockboxdev.sh b/sonix-player/rockboxdev/rockboxdev.sh
+index cdfa786..c090394 100755
+--- a/sonix-player/rockboxdev/rockboxdev.sh
++++ b/sonix-player/rockboxdev/rockboxdev.sh
+@@ -439,6 +439,7 @@ build_hiby_toolchain() {
+ 
+     # 8. zlib (skip --disable-docs because it's unsupported)
+     getfile_ex "zlib-$zlib_ver.tar.gz" "zlib-$zlib_ver.tar.gz" \
++        "https://github.com/madler/zlib/releases/download/v$zlib_ver" \
+         "https://www.zlib.net/fossils"
+     extract "zlib-$zlib_ver"
+     CHOST=$target prefix="/usr" \
 diff --git a/sonix-player/src/gui/audio/peqpage.c b/sonix-player/src/gui/audio/peqpage.c
 index f1b0430..65ad798 100644
 --- a/sonix-player/src/gui/audio/peqpage.c
