@@ -1,5 +1,5 @@
 diff --git a/FEATURES.md b/FEATURES.md
-index cfd8f8e..0351d84 100644
+index cfd8f8e..0cca94f 100644
 --- a/FEATURES.md
 +++ b/FEATURES.md
 @@ -54,6 +54,7 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
@@ -36,16 +36,8 @@ index cfd8f8e..0351d84 100644
  - **Double click** - two quick presses of a button do the action you choose.
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
-@@ -187,6 +187,7 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
- - **Screensaver** - shows the cover of what is playing, or pictures from the `Screensaver` folder.
-   > Pictures must be JPEG (not progressive), portrait, and no larger than 480x720 on the R3 Pro II or 480x800 on the R1.
- - **Boot logo** - the default one follows your theme and accent colour, or pick your own picture.
-+- **Font** - draw the interface in a typeface of your own: put `.ttf` or `.otf` files in a `Fonts` folder on the microSD and pick one. A `Name-Bold` file next to `Name` gives the bold weight. Letters it lacks come from the standard font.
-   > Put JPEG or PNG pictures in the `Bootlogo` folder. They are cropped to fill the screen.
- 
- ## Power and battery
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..a83e946 100644
+index 82395c2..4d2b39d 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -91,10 +83,11 @@ index 82395c2..a83e946 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -96,6 +122,22 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
+@@ -96,7 +122,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
  bootlogo_working = 正在准备画面…
  bootlogo_changed = 开机画面已更改
  bootlogo_failed = 无法使用此图片
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -103,18 +96,10 @@ index 82395c2..a83e946 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = 正在读取…
-@@ -322,6 +364,28 @@ musicsettings_fade_note = 曲目的最后几秒淡出至静音，下一首的前
+ browser_open_failed = 无法打开文件夹
+@@ -322,6 +355,28 @@ musicsettings_fade_note = 曲目的最后几秒淡出至静音，下一首的前
  musicsettings_soundstage_note = 设置立体声声场的宽度：1.00 保持曲目原样，0.00 合并为单声道，2.00 加宽声场。仅适用于立体声曲目。
  musicsettings_balance_note = 通过降低另一声道的音量把声音移向一侧，而不是提升所选声道：这样已达满电平的曲目不会失真。仅适用于立体声曲目。
  musicsettings_eq_note = 每个频段 -12 至 +12 dB。EQ 作用于解码后的信号。
@@ -143,7 +128,7 @@ index 82395c2..a83e946 100644
  musicsettings_replay_gain = ReplayGain
  track = 曲目
  track_when_shuffled = 乱序播放时使用单曲增益
-@@ -972,6 +1036,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +1027,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -151,13 +136,13 @@ index 82395c2..a83e946 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1426,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..738da66 100644
+index a2548bd..32328f9 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -203,10 +188,11 @@ index a2548bd..738da66 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -96,6 +122,22 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
  bootlogo_working = Logo wird vorbereitet...
  bootlogo_changed = Startlogo geändert
  bootlogo_failed = Dieses Bild kann nicht verwendet werden
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -215,18 +201,10 @@ index a2548bd..738da66 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Wird gelesen...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Die letzten Sekunden eines Titels blenden ins Nichts a
+ browser_open_failed = Ordner kann nicht geöffnet werden
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Die letzten Sekunden eines Titels blenden ins Nichts a
  musicsettings_soundstage_note = Legt die Breite des Stereobilds fest: 1.00 lässt den Titel unverändert, 0.00 macht ihn mono und 2.00 verbreitert die Bühne. Nur für Stereotitel.
  musicsettings_balance_note = Verschiebt den Klang zu einem Ohr, indem der andere Kanal leiser wird, nie der gewählte lauter: So kann ein bereits voll ausgesteuerter Titel nicht verzerren. Nur für Stereotitel.
  musicsettings_eq_note = Von -12 bis +12 dB pro Band. Der EQ wirkt auf das dekodierte Signal.
@@ -255,7 +233,7 @@ index a2548bd..738da66 100644
  musicsettings_replay_gain = Replay gain
  track = Titel
  track_when_shuffled = Titellautstärke beim Mischen
-@@ -972,6 +1036,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +1027,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -263,13 +241,13 @@ index a2548bd..738da66 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1417,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..c57a2d6 100644
+index 3dc3870..72a8b31 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,28 @@ right = Right
@@ -315,10 +293,11 @@ index 3dc3870..c57a2d6 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -96,6 +122,22 @@ bootlogo_empty = No pictures in the Bootlogo folder.
+@@ -96,7 +122,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
  bootlogo_working = Preparing the logo...
  bootlogo_changed = Boot logo changed
  bootlogo_failed = This picture cannot be used
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -327,18 +306,10 @@ index 3dc3870..c57a2d6 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Reading...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = The last seconds of a track fade down to silence, and
+ browser_open_failed = Cannot open the folder
+@@ -322,6 +355,28 @@ musicsettings_fade_note = The last seconds of a track fade down to silence, and
  musicsettings_soundstage_note = Sets how wide the stereo image is: 1.00 leaves the track alone, 0.00 folds it to mono and 2.00 widens the stage. Stereo tracks only.
  musicsettings_balance_note = Moves the sound towards one ear by turning the other channel down, never by turning the chosen one up: that way a track already at full level cannot distort. Stereo tracks only.
  musicsettings_eq_note = From -12 to +12 dB per band. The EQ works on the decoded signal.
@@ -367,7 +338,7 @@ index 3dc3870..c57a2d6 100644
  musicsettings_replay_gain = Replay gain
  track = Track
  track_when_shuffled = Track when shuffled
-@@ -972,6 +1036,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +1027,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -375,13 +346,13 @@ index 3dc3870..c57a2d6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..1efc045 100644
+index d5ed2d9..451e1b5 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,28 @@ right = Derecha
@@ -427,10 +398,11 @@ index d5ed2d9..1efc045 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -96,6 +122,22 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
  bootlogo_working = Preparando el logo...
  bootlogo_changed = Logo de inicio cambiado
  bootlogo_failed = Esta imagen no se puede usar
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -439,18 +411,10 @@ index d5ed2d9..1efc045 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Leyendo...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Los últimos segundos de una canción se funden en sil
+ browser_open_failed = No se puede abrir la carpeta
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Los últimos segundos de una canción se funden en sil
  musicsettings_soundstage_note = Ajusta la amplitud de la imagen estéreo: 1.00 deja la canción como está, 0.00 la lleva a mono y 2.00 ensancha la escena. Solo vale para las pistas estéreo.
  musicsettings_balance_note = Desplaza el sonido hacia un oído bajando el otro canal, nunca subiendo el elegido: así una canción ya al máximo no puede distorsionar. Solo vale para las pistas estéreo.
  musicsettings_eq_note = De -12 a +12 dB por banda. El EQ actúa sobre la señal decodificada.
@@ -479,7 +443,7 @@ index d5ed2d9..1efc045 100644
  musicsettings_replay_gain = Replay gain
  track = Pista
  track_when_shuffled = Unificación de volumen de pistas en modo aleatori
-@@ -972,6 +1036,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +1027,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -487,13 +451,13 @@ index d5ed2d9..1efc045 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..36b97ce 100644
+index 47402bc..900fa26 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,28 @@ right = Droite
@@ -539,10 +503,11 @@ index 47402bc..36b97ce 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -96,6 +122,22 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
  bootlogo_working = Préparation du logo...
  bootlogo_changed = Logo de démarrage modifié
  bootlogo_failed = Cette image ne peut pas être utilisée
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -551,18 +516,10 @@ index 47402bc..36b97ce 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lecture du dossier...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Les dernières secondes d'un morceau s'effacent dans l
+ browser_open_failed = Impossible d'ouvrir le dossier
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Les dernières secondes d'un morceau s'effacent dans l
  musicsettings_soundstage_note = Règle la largeur de l'image stéréo : 1.00 laisse le morceau tel quel, 0.00 le ramène en mono et 2.00 élargit la scène. Uniquement pour les pistes stéréo.
  musicsettings_balance_note = Déplace le son vers une oreille en baissant l'autre canal, jamais en montant celui choisi : ainsi un morceau déjà au maximum ne peut pas saturer. Uniquement pour les pistes stéréo.
  musicsettings_eq_note = De -12 à +12 dB par bande. L'EQ agit sur le signal décodé.
@@ -591,7 +548,7 @@ index 47402bc..36b97ce 100644
  musicsettings_replay_gain = Replay gain
  track = Piste
  track_when_shuffled = Gain par piste en lecture aléatoire
-@@ -972,6 +1036,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +1027,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -599,13 +556,13 @@ index 47402bc..36b97ce 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..57c28c2 100644
+index 6ffc941..ab0fc7f 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,28 @@ right = Destra
@@ -651,10 +608,11 @@ index 6ffc941..57c28c2 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -96,6 +122,22 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
  bootlogo_working = Preparazione del logo...
  bootlogo_changed = Logo di avvio cambiato
  bootlogo_failed = Questa immagine non si può usare
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -663,18 +621,10 @@ index 6ffc941..57c28c2 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lettura in corso...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Gli ultimi secondi di un brano sfumano in silenzio e i
+ browser_open_failed = Impossibile aprire la cartella
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Gli ultimi secondi di un brano sfumano in silenzio e i
  musicsettings_soundstage_note = Regola l'ampiezza dell'immagine stereo: 1.00 lascia il brano com'è, 0.00 lo porta al mono e 2.00 allarga la scena. Vale solo per le tracce stereo.
  musicsettings_balance_note = Sposta il suono verso un orecchio abbassando l'altro canale, mai alzando quello scelto: così un brano già al massimo non può distorcere. Vale solo per le tracce stereo.
  musicsettings_eq_note = Da -12 a +12 dB per banda. L'EQ agisce sul segnale decodificato.
@@ -703,7 +653,7 @@ index 6ffc941..57c28c2 100644
  musicsettings_replay_gain = Replay gain
  track = Traccia
  track_when_shuffled = Guadagno traccia se casuale
-@@ -972,6 +1036,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +1027,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -711,13 +661,13 @@ index 6ffc941..57c28c2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..9e6dcdb 100644
+index 9261005..bc65589 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -763,10 +713,11 @@ index 9261005..9e6dcdb 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -96,6 +122,22 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
+@@ -96,7 +122,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
  bootlogo_working = ロゴを準備中…
  bootlogo_changed = 起動ロゴを変更しました
  bootlogo_failed = この画像は使用できません
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -775,18 +726,10 @@ index 9261005..9e6dcdb 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = 読み込み中…
-@@ -322,6 +364,28 @@ musicsettings_fade_note = 曲の最後の数秒が無音までフェードアウ
+ browser_open_failed = フォルダの読み込みに失敗しました
+@@ -322,6 +355,28 @@ musicsettings_fade_note = 曲の最後の数秒が無音までフェードアウ
  musicsettings_soundstage_note = ステレオイメージの広さを設定します。1.00は曲をそのまま、0.00はモノラルにまとめ、2.00は音場を広げます。ステレオの曲のみ。
  musicsettings_balance_note = 片方のチャンネルの音量を下げることで、音を片方の耳に寄せます。決して、選択したチャンネルの音量を上げることはしません。これにより、すでに最大音量になっている曲が歪むのを防ぐことができます。ステレオの曲のみ。
  musicsettings_eq_note = 各バンド -12〜+12dB。イコライザーはデコード後の信号に働きます。
@@ -815,7 +758,7 @@ index 9261005..9e6dcdb 100644
  musicsettings_replay_gain = リプレイゲイン
  track = 曲
  track_when_shuffled = シャッフル時は曲
-@@ -972,6 +1036,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +1027,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -823,13 +766,13 @@ index 9261005..9e6dcdb 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1426,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1417,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..4301492 100644
+index 3d34378..2cafd08 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -875,10 +818,11 @@ index 3d34378..4301492 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -96,6 +122,22 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
  bootlogo_working = Logo voorbereiden...
  bootlogo_changed = Opstartlogo gewijzigd
  bootlogo_failed = Deze afbeelding kan niet worden gebruikt
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -887,18 +831,10 @@ index 3d34378..4301492 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lezen...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = De laatste seconden van een track vervagen naar stilte
+ browser_open_failed = Kan de map niet openen
+@@ -322,6 +355,28 @@ musicsettings_fade_note = De laatste seconden van een track vervagen naar stilte
  musicsettings_soundstage_note = Bepaalt hoe breed het stereobeeld is: 1.00 laat de track ongemoeid, 0.00 vouwt hem samen naar mono en 2.00 verbreedt het geluidsbeeld. Alleen stereotracks.
  musicsettings_balance_note = Verplaatst het geluid naar één oor door het andere kanaal zachter te zetten, nooit door het gekozen kanaal harder te zetten: zo kan een track die al op vol niveau staat niet vervormen. Alleen stereotracks.
  musicsettings_eq_note = Van -12 tot +12 dB per band. De EQ werkt op het gedecodeerde signaal.
@@ -927,7 +863,7 @@ index 3d34378..4301492 100644
  musicsettings_replay_gain = Replay Gain
  track = Track
  track_when_shuffled = Track bij willekeurig afspelen
-@@ -972,6 +1036,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +1027,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -935,13 +871,13 @@ index 3d34378..4301492 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..8647fba 100644
+index 72f0671..4b6e797 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,28 @@ right = Prawo
@@ -987,10 +923,11 @@ index 72f0671..8647fba 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -96,6 +122,22 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
  bootlogo_working = Przygotowywanie logo...
  bootlogo_changed = Zmieniono logo startowe
  bootlogo_failed = Tego obrazu nie można użyć
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -999,18 +936,10 @@ index 72f0671..8647fba 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Odczytywanie...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Ostatnie sekundy utworu cichną, a z nich wyłaniają
+ browser_open_failed = Nie można otworzyć folderu
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Ostatnie sekundy utworu cichną, a z nich wyłaniają
  musicsettings_soundstage_note = Określa szerokość obrazu stereo: 1.00 pozostawia utwór bez zmian, 0.00 sprowadza go do mono, a 2.00 poszerza scenę. Tylko dla utworów stereo.
  musicsettings_balance_note = Przesuwa dźwięk w kierunku jednego ucha, ściszając drugi kanał, nigdy nie pogłaśniając wybranego: dzięki temu utwór na pełnym poziomie głośności nie ulegnie przesterowaniu. Tylko dla utworów stereo.
  musicsettings_eq_note = Od -12 do +12 dB na pasmo. EQ działa na odkodowanym sygnale.
@@ -1039,7 +968,7 @@ index 72f0671..8647fba 100644
  musicsettings_replay_gain = ReplayGain
  track = Utwór
  track_when_shuffled = Utwór przy losowym
-@@ -972,6 +1036,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +1027,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -1047,13 +976,13 @@ index 72f0671..8647fba 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..e135792 100644
+index ee7c34f..036cef2 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,28 @@ right = Direita
@@ -1099,10 +1028,11 @@ index ee7c34f..e135792 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -96,6 +122,22 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
  bootlogo_working = Preparando o logo...
  bootlogo_changed = Logo de inicialização alterado
  bootlogo_failed = Esta imagem não pode ser usada
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1111,18 +1041,10 @@ index ee7c34f..e135792 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lendo...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Os últimos segundos de uma faixa esvanecem até o sil
+ browser_open_failed = Não foi possível abrir a pasta
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Os últimos segundos de uma faixa esvanecem até o sil
  musicsettings_soundstage_note = Define a largura da imagem estéreo: 1.00 mantém a faixa original, 0.00 converte para mono e 2.00 alarga o palco sonoro. Apenas para faixas estéreo.
  musicsettings_balance_note = Move o som em direção a um ouvido reduzindo o outro canal, nunca aumentando o escolhido: assim uma faixa que já está no nível máximo não distorce. Apenas para faixas estéreo.
  musicsettings_eq_note = De -12 a +12 dB por banda. O equalizador funciona no sinal decodificado.
@@ -1151,7 +1073,7 @@ index ee7c34f..e135792 100644
  musicsettings_replay_gain = ReplayGain
  track = Faixa
  track_when_shuffled = Faixa ao aleatorizar
-@@ -972,6 +1036,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +1027,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1159,13 +1081,13 @@ index ee7c34f..e135792 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..2e79244 100644
+index d6a454d..b29b643 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
@@ -1215,10 +1137,11 @@ index d6a454d..2e79244 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -96,6 +122,22 @@ bootlogo_empty = В папке Bootlogo нет изображений.
+@@ -96,7 +122,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
  bootlogo_working = Подготовка логотипа...
  bootlogo_changed = Логотип загрузки изменён
  bootlogo_failed = Это изображение нельзя использовать
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1227,18 +1150,10 @@ index d6a454d..2e79244 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Чтение...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Последние секунды трека зати
+ browser_open_failed = Не удалось открыть папку
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Последние секунды трека зати
  musicsettings_soundstage_note = Задаёт ширину стереообраза: 1.00 - без изменений, 0.00 - в моно, 2.00 - расширяет сцену. Только для стереотреков.
  musicsettings_balance_note = Сдвигает звук к одному уху, уменьшая уровень другого канала, никогда не повышая выбранный: так трек на полной громкости не будет искажаться. Только для стереотреков.
  musicsettings_eq_note = От −12 до +12 дБ на полосу. Эквалайзер работает с декодированным сигналом.
@@ -1267,7 +1182,7 @@ index d6a454d..2e79244 100644
  musicsettings_replay_gain = Replay Gain
  track = Трек
  track_when_shuffled = Усиление трека при случайном воспр.
-@@ -972,6 +1036,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +1027,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1275,13 +1190,13 @@ index d6a454d..2e79244 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..82961da 100644
+index 7946970..bbf8e59 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,28 @@ right = Vpravo
@@ -1327,10 +1242,11 @@ index 7946970..82961da 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -96,6 +122,22 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
+@@ -96,7 +122,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
  bootlogo_working = Příprava loga...
  bootlogo_changed = Logo při spuštění změněno
  bootlogo_failed = Tento obrázek nelze použít
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1339,18 +1255,10 @@ index 7946970..82961da 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Načítání...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Posledních pár sekund skladby se ztlumí do ticha a
+ browser_open_failed = Složku nelze otevřít
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Posledních pár sekund skladby se ztlumí do ticha a
  musicsettings_soundstage_note = Nastavuje šířku stereo obrazu: 1,00 skladbu nemění, 0,00 ji sloučí do mono a 2,00 scénu rozšíří. Jen pro stereo skladby.
  musicsettings_balance_note = Přesouvá zvuk k jednomu uchu ztlumením druhého kanálu, nikdy zesílením vybraného: skladba, která už je na plné úrovni, tak nemůže zkreslit. Jen pro stereo skladby.
  musicsettings_eq_note = Od -12 do +12 dB na pásmo. EQ pracuje s dekódovaným signálem.
@@ -1379,7 +1287,7 @@ index 7946970..82961da 100644
  musicsettings_replay_gain = Replay Gain
  track = Skladba
  track_when_shuffled = Skladba při náhodném pořadí
-@@ -972,6 +1036,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +1027,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1387,13 +1295,13 @@ index 7946970..82961da 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..7c60871 100644
+index 50fd6f0..1bf85b8 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -1439,10 +1347,11 @@ index 50fd6f0..7c60871 100644
  audiobook_rewind_after_pause = 暂停后回退
  back_button = 后退键
  forward_button = 前进键
-@@ -96,6 +122,22 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
+@@ -96,7 +122,14 @@ bootlogo_empty = Bootlogo 文件夹中没有图片。
  bootlogo_working = 正在准备画面…
  bootlogo_changed = 开机画面已更改
  bootlogo_failed = 无法使用此图片
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1451,18 +1360,10 @@ index 50fd6f0..7c60871 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = 正在读取…
-@@ -322,6 +364,28 @@ musicsettings_fade_note = 曲目的最后几秒淡出至静音，下一首的前
+ browser_open_failed = 无法打开文件夹
+@@ -322,6 +355,28 @@ musicsettings_fade_note = 曲目的最后几秒淡出至静音，下一首的前
  musicsettings_soundstage_note = 设置立体声声场的宽度：1.00 保持曲目原样，0.00 合并为单声道，2.00 加宽声场。仅适用于立体声曲目。
  musicsettings_balance_note = 通过降低另一声道的音量把声音移向一侧，而不是提升所选声道：这样已达满电平的曲目不会失真。仅适用于立体声曲目。
  musicsettings_eq_note = 每个频段 -12 至 +12 dB。EQ 作用于解码后的信号。
@@ -1491,7 +1392,7 @@ index 50fd6f0..7c60871 100644
  musicsettings_replay_gain = ReplayGain
  track = 曲目
  track_when_shuffled = 乱序播放时使用单曲增益
-@@ -972,6 +1036,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +1027,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -1499,13 +1400,13 @@ index 50fd6f0..7c60871 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1426,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..792c352 100644
+index 469035d..f12b097 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -1551,10 +1452,11 @@ index 469035d..792c352 100644
  audiobook_rewind_after_pause = Nach Pause zurückspulen
  back_button = Zurück-Taste
  forward_button = Vorwärts-Taste
-@@ -96,6 +122,22 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Keine Bilder im Ordner Bootlogo.
  bootlogo_working = Logo wird vorbereitet...
  bootlogo_changed = Startlogo geändert
  bootlogo_failed = Dieses Bild kann nicht verwendet werden
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1563,18 +1465,10 @@ index 469035d..792c352 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Wird gelesen...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Die letzten Sekunden eines Titels blenden ins Nichts a
+ browser_open_failed = Ordner kann nicht geöffnet werden
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Die letzten Sekunden eines Titels blenden ins Nichts a
  musicsettings_soundstage_note = Legt die Breite des Stereobilds fest: 1.00 lässt den Titel unverändert, 0.00 macht ihn mono und 2.00 verbreitert die Bühne. Nur für Stereotitel.
  musicsettings_balance_note = Verschiebt den Klang zu einem Ohr, indem der andere Kanal leiser wird, nie der gewählte lauter: So kann ein bereits voll ausgesteuerter Titel nicht verzerren. Nur für Stereotitel.
  musicsettings_eq_note = Von -12 bis +12 dB pro Band. Der EQ wirkt auf das dekodierte Signal.
@@ -1603,7 +1497,7 @@ index 469035d..792c352 100644
  musicsettings_replay_gain = Replay gain
  track = Titel
  track_when_shuffled = Titellautstärke beim Mischen
-@@ -972,6 +1036,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +1027,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -1611,13 +1505,13 @@ index 469035d..792c352 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1417,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..0e63b4b 100644
+index 32636ac..86e883c 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,28 @@ right = Right
@@ -1663,10 +1557,11 @@ index 32636ac..0e63b4b 100644
  audiobook_rewind_after_pause = Rewind after pause
  back_button = Back button
  forward_button = Forward button
-@@ -96,6 +122,22 @@ bootlogo_empty = No pictures in the Bootlogo folder.
+@@ -96,7 +122,14 @@ bootlogo_empty = No pictures in the Bootlogo folder.
  bootlogo_working = Preparing the logo...
  bootlogo_changed = Boot logo changed
  bootlogo_failed = This picture cannot be used
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1675,18 +1570,10 @@ index 32636ac..0e63b4b 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Reading...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = The last seconds of a track fade down to silence, and
+ browser_open_failed = Cannot open the folder
+@@ -322,6 +355,28 @@ musicsettings_fade_note = The last seconds of a track fade down to silence, and
  musicsettings_soundstage_note = Sets how wide the stereo image is: 1.00 leaves the track alone, 0.00 folds it to mono and 2.00 widens the stage. Stereo tracks only.
  musicsettings_balance_note = Moves the sound towards one ear by turning the other channel down, never by turning the chosen one up: that way a track already at full level cannot distort. Stereo tracks only.
  musicsettings_eq_note = From -12 to +12 dB per band. The EQ works on the decoded signal.
@@ -1715,7 +1602,7 @@ index 32636ac..0e63b4b 100644
  musicsettings_replay_gain = Replay gain
  track = Track
  track_when_shuffled = Track when shuffled
-@@ -972,6 +1036,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +1027,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -1723,13 +1610,13 @@ index 32636ac..0e63b4b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..d498b6a 100644
+index e42f294..2b162b9 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,28 @@ right = Derecha
@@ -1775,10 +1662,11 @@ index e42f294..d498b6a 100644
  audiobook_rewind_after_pause = Retroceder tras la pausa
  back_button = Botón atrás
  forward_button = Botón adelante
-@@ -96,6 +122,22 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = No hay imágenes en la carpeta Bootlogo.
  bootlogo_working = Preparando el logo...
  bootlogo_changed = Logo de inicio cambiado
  bootlogo_failed = Esta imagen no se puede usar
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1787,18 +1675,10 @@ index e42f294..d498b6a 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Leyendo...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Los últimos segundos de una canción se funden en sil
+ browser_open_failed = No se puede abrir la carpeta
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Los últimos segundos de una canción se funden en sil
  musicsettings_soundstage_note = Ajusta la amplitud de la imagen estéreo: 1.00 deja la canción como está, 0.00 la lleva a mono y 2.00 ensancha la escena. Solo vale para las pistas estéreo.
  musicsettings_balance_note = Desplaza el sonido hacia un oído bajando el otro canal, nunca subiendo el elegido: así una canción ya al máximo no puede distorsionar. Solo vale para las pistas estéreo.
  musicsettings_eq_note = De -12 a +12 dB por banda. El EQ actúa sobre la señal decodificada.
@@ -1827,7 +1707,7 @@ index e42f294..d498b6a 100644
  musicsettings_replay_gain = Replay gain
  track = Pista
  track_when_shuffled = Unificación de volumen de pistas en modo aleatori
-@@ -972,6 +1036,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +1027,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -1835,13 +1715,13 @@ index e42f294..d498b6a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..7dfb437 100644
+index fd06ab6..e5b2f4e 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,28 @@ right = Droite
@@ -1887,10 +1767,11 @@ index fd06ab6..7dfb437 100644
  audiobook_rewind_after_pause = Retour arrière après pause
  back_button = Touche retour
  forward_button = Touche avance
-@@ -96,6 +122,22 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Aucune image dans le dossier Bootlogo.
  bootlogo_working = Préparation du logo...
  bootlogo_changed = Logo de démarrage modifié
  bootlogo_failed = Cette image ne peut pas être utilisée
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -1899,18 +1780,10 @@ index fd06ab6..7dfb437 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lecture du dossier...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Les dernières secondes d'un morceau s'effacent dans l
+ browser_open_failed = Impossible d'ouvrir le dossier
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Les dernières secondes d'un morceau s'effacent dans l
  musicsettings_soundstage_note = Règle la largeur de l'image stéréo : 1.00 laisse le morceau tel quel, 0.00 le ramène en mono et 2.00 élargit la scène. Uniquement pour les pistes stéréo.
  musicsettings_balance_note = Déplace le son vers une oreille en baissant l'autre canal, jamais en montant celui choisi : ainsi un morceau déjà au maximum ne peut pas saturer. Uniquement pour les pistes stéréo.
  musicsettings_eq_note = De -12 à +12 dB par bande. L'EQ agit sur le signal décodé.
@@ -1939,7 +1812,7 @@ index fd06ab6..7dfb437 100644
  musicsettings_replay_gain = Replay gain
  track = Piste
  track_when_shuffled = Gain par piste en lecture aléatoire
-@@ -972,6 +1036,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +1027,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -1947,13 +1820,13 @@ index fd06ab6..7dfb437 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..8e2fab4 100644
+index 2d79a0a..86624a4 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,28 @@ right = Destra
@@ -1999,10 +1872,11 @@ index 2d79a0a..8e2fab4 100644
  audiobook_rewind_after_pause = Torna indietro dopo pausa
  back_button = Tasto indietro
  forward_button = Tasto avanti
-@@ -96,6 +122,22 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Nessuna immagine nella cartella Bootlogo.
  bootlogo_working = Preparazione del logo...
  bootlogo_changed = Logo di avvio cambiato
  bootlogo_failed = Questa immagine non si può usare
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2011,18 +1885,10 @@ index 2d79a0a..8e2fab4 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lettura in corso...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Gli ultimi secondi di un brano sfumano in silenzio e i
+ browser_open_failed = Impossibile aprire la cartella
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Gli ultimi secondi di un brano sfumano in silenzio e i
  musicsettings_soundstage_note = Regola l'ampiezza dell'immagine stereo: 1.00 lascia il brano com'è, 0.00 lo porta al mono e 2.00 allarga la scena. Vale solo per le tracce stereo.
  musicsettings_balance_note = Sposta il suono verso un orecchio abbassando l'altro canale, mai alzando quello scelto: così un brano già al massimo non può distorcere. Vale solo per le tracce stereo.
  musicsettings_eq_note = Da -12 a +12 dB per banda. L'EQ agisce sul segnale decodificato.
@@ -2051,7 +1917,7 @@ index 2d79a0a..8e2fab4 100644
  musicsettings_replay_gain = Replay gain
  track = Traccia
  track_when_shuffled = Guadagno traccia se casuale
-@@ -972,6 +1036,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +1027,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -2059,13 +1925,13 @@ index 2d79a0a..8e2fab4 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..b4f410b 100644
+index b2f5662..9897dc8 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -2111,10 +1977,11 @@ index b2f5662..b4f410b 100644
  audiobook_rewind_after_pause = 一時停止後に巻き戻す
  back_button = 戻るボタン
  forward_button = 進むボタン
-@@ -96,6 +122,22 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
+@@ -96,7 +122,14 @@ bootlogo_empty = 「Bootlogo」フォルダに画像がありません。
  bootlogo_working = ロゴを準備中…
  bootlogo_changed = 起動ロゴを変更しました
  bootlogo_failed = この画像は使用できません
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2123,18 +1990,10 @@ index b2f5662..b4f410b 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = 読み込み中…
-@@ -322,6 +364,28 @@ musicsettings_fade_note = 曲の最後の数秒が無音までフェードアウ
+ browser_open_failed = フォルダの読み込みに失敗しました
+@@ -322,6 +355,28 @@ musicsettings_fade_note = 曲の最後の数秒が無音までフェードアウ
  musicsettings_soundstage_note = ステレオイメージの広さを設定します。1.00は曲をそのまま、0.00はモノラルにまとめ、2.00は音場を広げます。ステレオの曲のみ。
  musicsettings_balance_note = 片方のチャンネルの音量を下げることで、音を片方の耳に寄せます。決して、選択したチャンネルの音量を上げることはしません。これにより、すでに最大音量になっている曲が歪むのを防ぐことができます。ステレオの曲のみ。
  musicsettings_eq_note = 各バンド -12〜+12dB。イコライザーはデコード後の信号に働きます。
@@ -2163,7 +2022,7 @@ index b2f5662..b4f410b 100644
  musicsettings_replay_gain = リプレイゲイン
  track = 曲
  track_when_shuffled = シャッフル時は曲
-@@ -972,6 +1036,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +1027,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -2171,13 +2030,13 @@ index b2f5662..b4f410b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1426,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1417,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..31c4b8f 100644
+index b08b489..0a78b99 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -2223,10 +2082,11 @@ index b08b489..31c4b8f 100644
  audiobook_rewind_after_pause = Terugspoelen na pauzeren
  back_button = Terugknop
  forward_button = Vooruitknop
-@@ -96,6 +122,22 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Geen afbeeldingen in de map Bootlogo.
  bootlogo_working = Logo voorbereiden...
  bootlogo_changed = Opstartlogo gewijzigd
  bootlogo_failed = Deze afbeelding kan niet worden gebruikt
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2235,18 +2095,10 @@ index b08b489..31c4b8f 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lezen...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = De laatste seconden van een track vervagen naar stilte
+ browser_open_failed = Kan de map niet openen
+@@ -322,6 +355,28 @@ musicsettings_fade_note = De laatste seconden van een track vervagen naar stilte
  musicsettings_soundstage_note = Bepaalt hoe breed het stereobeeld is: 1.00 laat de track ongemoeid, 0.00 vouwt hem samen naar mono en 2.00 verbreedt het geluidsbeeld. Alleen stereotracks.
  musicsettings_balance_note = Verplaatst het geluid naar één oor door het andere kanaal zachter te zetten, nooit door het gekozen kanaal harder te zetten: zo kan een track die al op vol niveau staat niet vervormen. Alleen stereotracks.
  musicsettings_eq_note = Van -12 tot +12 dB per band. De EQ werkt op het gedecodeerde signaal.
@@ -2275,7 +2127,7 @@ index b08b489..31c4b8f 100644
  musicsettings_replay_gain = Replay Gain
  track = Track
  track_when_shuffled = Track bij willekeurig afspelen
-@@ -972,6 +1036,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +1027,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -2283,13 +2135,13 @@ index b08b489..31c4b8f 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..6041405 100644
+index 9768b6e..260c483 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,28 @@ right = Prawo
@@ -2335,10 +2187,11 @@ index 9768b6e..6041405 100644
  audiobook_rewind_after_pause = Przewiń do tyłu po pauzie
  back_button = Przycisk wstecz
  forward_button = Przycisk dalej
-@@ -96,6 +122,22 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Brak obrazów w folderze Bootlogo.
  bootlogo_working = Przygotowywanie logo...
  bootlogo_changed = Zmieniono logo startowe
  bootlogo_failed = Tego obrazu nie można użyć
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2347,18 +2200,10 @@ index 9768b6e..6041405 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Odczytywanie...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Ostatnie sekundy utworu cichną, a z nich wyłaniają
+ browser_open_failed = Nie można otworzyć folderu
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Ostatnie sekundy utworu cichną, a z nich wyłaniają
  musicsettings_soundstage_note = Określa szerokość obrazu stereo: 1.00 pozostawia utwór bez zmian, 0.00 sprowadza go do mono, a 2.00 poszerza scenę. Tylko dla utworów stereo.
  musicsettings_balance_note = Przesuwa dźwięk w kierunku jednego ucha, ściszając drugi kanał, nigdy nie pogłaśniając wybranego: dzięki temu utwór na pełnym poziomie głośności nie ulegnie przesterowaniu. Tylko dla utworów stereo.
  musicsettings_eq_note = Od -12 do +12 dB na pasmo. EQ działa na odkodowanym sygnale.
@@ -2387,7 +2232,7 @@ index 9768b6e..6041405 100644
  musicsettings_replay_gain = ReplayGain
  track = Utwór
  track_when_shuffled = Utwór przy losowym
-@@ -972,6 +1036,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +1027,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -2395,13 +2240,13 @@ index 9768b6e..6041405 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..948e330 100644
+index b7afe1e..6bbf813 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,28 @@ right = Direita
@@ -2447,10 +2292,11 @@ index b7afe1e..948e330 100644
  audiobook_rewind_after_pause = Retroceder após pausa
  back_button = Botão voltar
  forward_button = Botão avançar
-@@ -96,6 +122,22 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
+@@ -96,7 +122,14 @@ bootlogo_empty = Nenhuma imagem na pasta Bootlogo.
  bootlogo_working = Preparando o logo...
  bootlogo_changed = Logo de inicialização alterado
  bootlogo_failed = Esta imagem não pode ser usada
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2459,18 +2305,10 @@ index b7afe1e..948e330 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Lendo...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Os últimos segundos de uma faixa esvanecem até o sil
+ browser_open_failed = Não foi possível abrir a pasta
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Os últimos segundos de uma faixa esvanecem até o sil
  musicsettings_soundstage_note = Define a largura da imagem estéreo: 1.00 mantém a faixa original, 0.00 converte para mono e 2.00 alarga o palco sonoro. Apenas para faixas estéreo.
  musicsettings_balance_note = Move o som em direção a um ouvido reduzindo o outro canal, nunca aumentando o escolhido: assim uma faixa que já está no nível máximo não distorce. Apenas para faixas estéreo.
  musicsettings_eq_note = De -12 a +12 dB por banda. O equalizador funciona no sinal decodificado.
@@ -2499,7 +2337,7 @@ index b7afe1e..948e330 100644
  musicsettings_replay_gain = ReplayGain
  track = Faixa
  track_when_shuffled = Faixa ao aleatorizar
-@@ -972,6 +1036,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +1027,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -2507,13 +2345,13 @@ index b7afe1e..948e330 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..a5b3c1e 100644
+index d12591e..72a6513 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
@@ -2563,10 +2401,11 @@ index d12591e..a5b3c1e 100644
  audiobook_rewind_after_pause = Перемотка после паузы
  back_button = Кнопка Назад
  forward_button = Кнопка Вперёд
-@@ -96,6 +122,22 @@ bootlogo_empty = В папке Bootlogo нет изображений.
+@@ -96,7 +122,14 @@ bootlogo_empty = В папке Bootlogo нет изображений.
  bootlogo_working = Подготовка логотипа...
  bootlogo_changed = Логотип загрузки изменён
  bootlogo_failed = Это изображение нельзя использовать
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2575,18 +2414,10 @@ index d12591e..a5b3c1e 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Чтение...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Последние секунды трека зати
+ browser_open_failed = Не удалось открыть папку
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Последние секунды трека зати
  musicsettings_soundstage_note = Задаёт ширину стереообраза: 1.00 - без изменений, 0.00 - в моно, 2.00 - расширяет сцену. Только для стереотреков.
  musicsettings_balance_note = Сдвигает звук к одному уху, уменьшая уровень другого канала, никогда не повышая выбранный: так трек на полной громкости не будет искажаться. Только для стереотреков.
  musicsettings_eq_note = От −12 до +12 дБ на полосу. Эквалайзер работает с декодированным сигналом.
@@ -2615,7 +2446,7 @@ index d12591e..a5b3c1e 100644
  musicsettings_replay_gain = Replay Gain
  track = Трек
  track_when_shuffled = Усиление трека при случайном воспр.
-@@ -972,6 +1036,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +1027,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -2623,13 +2454,13 @@ index d12591e..a5b3c1e 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..ab2e1a2 100644
+index 09c3fb9..faba9bf 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,28 @@ right = Vpravo
@@ -2675,10 +2506,11 @@ index 09c3fb9..ab2e1a2 100644
  audiobook_rewind_after_pause = Přetočení zpět po pauze
  back_button = Tlačítko zpět
  forward_button = Tlačítko vpřed
-@@ -96,6 +122,22 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
+@@ -96,7 +122,14 @@ bootlogo_empty = Ve složce Bootlogo nejsou žádné obrázky.
  bootlogo_working = Příprava loga...
  bootlogo_changed = Logo při spuštění změněno
  bootlogo_failed = Tento obrázek nelze použít
+-
 +; --- wallpaperpage.c
 +wallpaper = Wallpaper
 +wallpaper_default = None
@@ -2687,18 +2519,10 @@ index 09c3fb9..ab2e1a2 100644
 +wallpaper_working = Preparing the wallpaper...
 +wallpaper_changed = Wallpaper changed
 +wallpaper_failed = This picture cannot be used
-+; --- fontpage.c
-+custom_font = Font
-+custom_font_default = Default
-+custom_font_note = Put .ttf or .otf fonts in the Fonts folder on the microSD. A file called "Name-Bold" next to "Name" gives the bold weight. The font stays on the player once chosen, and letters it lacks are drawn from the standard font.
-+custom_font_empty = No fonts in the Fonts folder.
-+custom_font_working = Loading the font...
-+custom_font_changed = Font changed
-+custom_font_failed = This font cannot be used
- 
  ; --- browser.c
  reading = Načítání...
-@@ -322,6 +364,28 @@ musicsettings_fade_note = Posledních pár sekund skladby se ztlumí do ticha a
+ browser_open_failed = Složku nelze otevřít
+@@ -322,6 +355,28 @@ musicsettings_fade_note = Posledních pár sekund skladby se ztlumí do ticha a
  musicsettings_soundstage_note = Nastavuje šířku stereo obrazu: 1,00 skladbu nemění, 0,00 ji sloučí do mono a 2,00 scénu rozšíří. Jen pro stereo skladby.
  musicsettings_balance_note = Přesouvá zvuk k jednomu uchu ztlumením druhého kanálu, nikdy zesílením vybraného: skladba, která už je na plné úrovni, tak nemůže zkreslit. Jen pro stereo skladby.
  musicsettings_eq_note = Od -12 do +12 dB na pásmo. EQ pracuje s dekódovaným signálem.
@@ -2727,7 +2551,7 @@ index 09c3fb9..ab2e1a2 100644
  musicsettings_replay_gain = Replay Gain
  track = Skladba
  track_when_shuffled = Skladba při náhodném pořadí
-@@ -972,6 +1036,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +1027,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -2735,7 +2559,7 @@ index 09c3fb9..ab2e1a2 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1426,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1417,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -2817,320 +2641,6 @@ index f1b0430..65ad798 100644
  }
  
  static void refresh_main_rows(void) {
-diff --git a/sonix-player/src/gui/fonts/fonts.c b/sonix-player/src/gui/fonts/fonts.c
-index 639a24b..8467501 100755
---- a/sonix-player/src/gui/fonts/fonts.c
-+++ b/sonix-player/src/gui/fonts/fonts.c
-@@ -169,6 +169,17 @@ static bool set_built[2];
- static const char *regular_file;
- static const char *bold_file;
- 
-+// The faces the firmware ships, kept apart from the ones in use: a font of the
-+// user's own takes the place of regular_file and bold_file (see "A font of
-+// your own" below) and the stock face stays behind it for what it lacks.
-+static const char *stock_regular_file;
-+static const char *stock_bold_file;
-+static bool custom_active;
-+static char custom_regular_path[64];
-+static char custom_bold_path[64];
-+static void custom_load_config(void);
-+static void custom_revert(void);
-+
- static lv_font_t *open_face(const char *path, int size) {
- 	if (access(path, R_OK) != 0) {
- 		return NULL;
-@@ -297,6 +308,22 @@ static lv_font_t *open_chain(const ui_font_t *ui, int size) {
- 		}
- 		if (again) {
- 			tail->fallback = again;
-+			tail = again;
-+		}
-+	}
-+
-+	// A font of the user's own rarely has every letter: what it lacks is drawn
-+	// from the stock face, which has the Latin, Greek, Cyrillic and CJK, behind it.
-+	if (custom_active && stock_regular_file) {
-+		lv_font_t *stock = NULL;
-+		if (ui->bold && stock_bold_file) {
-+			stock = open_face(stock_bold_file, size);
-+		}
-+		if (!stock) {
-+			stock = open_face(stock_regular_file, size);
-+		}
-+		if (stock) {
-+			tail->fallback = stock;
- 		}
- 	}
- 	return head;
-@@ -328,6 +355,8 @@ static bool build_set(bool large) {
- bool fonts_init(void) {
- 	regular_file = first_present(FONT_DEFAULT_FILES);
- 	bold_file = first_present(FONT_BOLD_FILES);
-+	stock_regular_file = regular_file;
-+	stock_bold_file = bold_file;
- 	for (size_t i = 0; i < SCRIPT_COUNT; i++) {
- 		scripts[i].regular = first_present(scripts[i].regular_files);
- 		scripts[i].bold = first_present(scripts[i].bold_files);
-@@ -342,8 +371,18 @@ bool fonts_init(void) {
- 	}
- 
- 	large_text = config_get_int("ui", "text_size", FONTS_TEXT_NORMAL) == FONTS_TEXT_LARGE;
-+	custom_load_config();
- 	if (!build_set(large_text)) {
--		return false;
-+		if (!custom_active) {
-+			return false;
-+		}
-+		// The font of their own cannot be opened: the stock one, and no text
-+		// is better than none.
-+		fprintf(stderr, "fonts: the custom font does not open, using the stock one\n");
-+		custom_revert();
-+		if (!build_set(large_text)) {
-+			return false;
-+		}
- 	}
- 	// Fill the static objects the interface points at.
- 	for (size_t i = 0; i < UI_FONT_COUNT; i++) {
-@@ -444,14 +483,9 @@ static void rescale_labels(lv_obj_t *obj, const int32_t *old_line) {
- 	}
- }
- 
--bool fonts_set_large_text(bool large) {
--	if (large == large_text) {
--		return true;
--	}
--	if (!build_set(large)) {
--		return false;
--	}
--
-+// Draws every interface font from `sets[large]` from now on: the objects take
-+// the set, and every page is measured and laid out again.
-+static void switch_to_set(bool large) {
- 	int32_t old_line[UI_FONT_COUNT];
- 	for (size_t i = 0; i < UI_FONT_COUNT; i++) {
- 		old_line[i] = lv_font_get_line_height(ui_fonts[i].font);
-@@ -470,10 +504,197 @@ bool fonts_set_large_text(bool large) {
- 	for (int i = 0; i < change_callback_count; i++) {
- 		change_callbacks[i]();
- 	}
-+}
-+
-+bool fonts_set_large_text(bool large) {
-+	if (large == large_text) {
-+		return true;
-+	}
-+	if (!build_set(large)) {
-+		return false;
-+	}
-+	switch_to_set(large);
- 	fprintf(stderr, "fonts: %s text\n", large ? "large" : "normal");
- 	return true;
- }
- 
-+// ---------------------------------------------------------------------------
-+// A font of your own
-+//
-+// Settings -> Appearance -> Font lists the .ttf and .otf files in the Fonts
-+// folder of the microSD. The chosen one is copied to the userdata partition, so
-+// that it stays when the card is out, and draws the interface in place of the
-+// stock face; whatever letters it lacks come from the stock face behind it.
-+// It is bold where a "<name>-Bold" file stands beside it, and plain at the bold
-+// sizes where there is none.
-+//
-+// There are two places for the copy, and a new font goes into the one not in
-+// use. FreeType's cache knows a face by its path, so a new font at the old path
-+// would be served the old face.
-+// ---------------------------------------------------------------------------
-+
-+#define CUSTOM_MAX_BYTES (32L * 1024 * 1024)
-+
-+static void custom_paths(int slot, char *regular, size_t regular_size, char *bold, size_t bold_size) {
-+	snprintf(regular, regular_size, "/usr/data/custom-font-%d.ttf", slot);
-+	snprintf(bold, bold_size, "/usr/data/custom-font-%d-bold.ttf", slot);
-+}
-+
-+// Takes the chosen font (if any, and still there) into force: the config says
-+// which one.
-+static void custom_load_config(void) {
-+	custom_active = false;
-+	const char *name = config_get("ui", "custom_font", "");
-+	int slot = (int)config_get_int("ui", "custom_font_slot", 0);
-+	if (!name[0] || (slot != 0 && slot != 1)) {
-+		return;
-+	}
-+	custom_paths(slot, custom_regular_path, sizeof(custom_regular_path), custom_bold_path, sizeof(custom_bold_path));
-+	if (access(custom_regular_path, R_OK) != 0) {
-+		return;
-+	}
-+	regular_file = custom_regular_path;
-+	bold_file = access(custom_bold_path, R_OK) == 0 ? custom_bold_path : NULL;
-+	custom_active = true;
-+}
-+
-+static void custom_revert(void) {
-+	custom_active = false;
-+	regular_file = stock_regular_file;
-+	bold_file = stock_bold_file;
-+	set_built[0] = false;
-+	set_built[1] = false;
-+}
-+
-+const char *fonts_custom_name(void) { return custom_active ? config_get("ui", "custom_font", "") : ""; }
-+
-+static bool copy_file(const char *from, const char *to) {
-+	FILE *in = fopen(from, "rb");
-+	if (!in) {
-+		return false;
-+	}
-+	FILE *out = fopen(to, "wb");
-+	if (!out) {
-+		fclose(in);
-+		return false;
-+	}
-+	char buffer[16384];
-+	long total = 0;
-+	bool ok = true;
-+	size_t got;
-+	while (ok && (got = fread(buffer, 1, sizeof(buffer), in)) > 0) {
-+		total += (long)got;
-+		ok = total <= CUSTOM_MAX_BYTES && fwrite(buffer, 1, got, out) == got;
-+	}
-+	ok = ok && !ferror(in) && total > 0;
-+	fclose(in);
-+	ok = fflush(out) == 0 && ok;
-+	ok = fsync(fileno(out)) == 0 && ok;
-+	ok = fclose(out) == 0 && ok;
-+	if (!ok) {
-+		remove(to);
-+	}
-+	return ok;
-+}
-+
-+bool fonts_stage_custom(const char *regular_src, const char *bold_src) {
-+	if (!regular_src) {
-+		return false;
-+	}
-+	int slot = custom_active && strcmp(custom_regular_path, "/usr/data/custom-font-0.ttf") == 0 ? 1 : 0;
-+	char regular[64], bold[64];
-+	custom_paths(slot, regular, sizeof(regular), bold, sizeof(bold));
-+	remove(bold);
-+	if (!copy_file(regular_src, regular)) {
-+		return false;
-+	}
-+	if (bold_src && !copy_file(bold_src, bold)) {
-+		remove(regular);
-+		return false;
-+	}
-+	return true;
-+}
-+
-+// Brings the staged font into force on the running interface. False, with the
-+// font in force left as it was, when the file is not a font FreeType opens.
-+bool fonts_commit_custom(const char *name) {
-+	if (!name || !name[0]) {
-+		return false;
-+	}
-+	int slot = custom_active && strcmp(custom_regular_path, "/usr/data/custom-font-0.ttf") == 0 ? 1 : 0;
-+	char regular[64], bold[64];
-+	custom_paths(slot, regular, sizeof(regular), bold, sizeof(bold));
-+
-+	lv_font_t *probe = open_face(regular, 20);
-+	if (!probe) {
-+		remove(regular);
-+		remove(bold);
-+		return false;
-+	}
-+	lv_freetype_font_delete(probe);
-+
-+	// What is in force now, to put back and to clean up after.
-+	char old_regular[64] = "", old_bold[64] = "";
-+	bool was_custom = custom_active;
-+	if (was_custom) {
-+		snprintf(old_regular, sizeof(old_regular), "%s", custom_regular_path);
-+		snprintf(old_bold, sizeof(old_bold), "%s", custom_bold_path);
-+	}
-+
-+	snprintf(custom_regular_path, sizeof(custom_regular_path), "%s", regular);
-+	snprintf(custom_bold_path, sizeof(custom_bold_path), "%s", bold);
-+	regular_file = custom_regular_path;
-+	bold_file = access(bold, R_OK) == 0 ? custom_bold_path : NULL;
-+	custom_active = true;
-+	set_built[0] = false;
-+	set_built[1] = false;
-+	if (!build_set(large_text)) {
-+		// Does not open at the sizes: back to what was in force.
-+		remove(regular);
-+		remove(bold);
-+		if (was_custom) {
-+			snprintf(custom_regular_path, sizeof(custom_regular_path), "%s", old_regular);
-+			snprintf(custom_bold_path, sizeof(custom_bold_path), "%s", old_bold);
-+			regular_file = custom_regular_path;
-+			bold_file = access(old_bold, R_OK) == 0 ? custom_bold_path : NULL;
-+			custom_active = true;
-+		} else {
-+			custom_revert();
-+		}
-+		build_set(large_text);
-+		return false;
-+	}
-+	switch_to_set(large_text);
-+	config_set("ui", "custom_font", name);
-+	config_set_int("ui", "custom_font_slot", slot);
-+	config_save();
-+	if (was_custom) {
-+		remove(old_regular);
-+		remove(old_bold);
-+	}
-+	fprintf(stderr, "fonts: custom font %s\n", name);
-+	return true;
-+}
-+
-+// Back to the stock face.
-+void fonts_clear_custom(void) {
-+	if (!custom_active) {
-+		return;
-+	}
-+	char old_regular[64], old_bold[64];
-+	snprintf(old_regular, sizeof(old_regular), "%s", custom_regular_path);
-+	snprintf(old_bold, sizeof(old_bold), "%s", custom_bold_path);
-+	custom_revert();
-+	if (build_set(large_text)) {
-+		switch_to_set(large_text);
-+	}
-+	config_set("ui", "custom_font", "");
-+	config_save();
-+	remove(old_regular);
-+	remove(old_bold);
-+	fprintf(stderr, "fonts: stock font\n");
-+}
-+
- void fonts_set_language(const char *name) {
- 	bool japanese_now = name && strcmp(name, FONTS_JAPANESE_LANGUAGE) == 0;
- 	if (japanese_now == japanese_ui) {
-diff --git a/sonix-player/src/gui/fonts/fonts.h b/sonix-player/src/gui/fonts/fonts.h
-index c81b300..62944a6 100755
---- a/sonix-player/src/gui/fonts/fonts.h
-+++ b/sonix-player/src/gui/fonts/fonts.h
-@@ -70,6 +70,19 @@ bool fonts_init(void);
- // Whether the small sizes are drawn larger (see fonts.c).
- bool fonts_large_text(void);
- 
-+// A font of the user's own (Settings -> Appearance -> Font), drawn in place of
-+// the stock face, with the stock face behind it for the letters it lacks.
-+// fonts_stage_custom() copies the files and can run on any thread; the chosen
-+// font is only put in force by fonts_commit_custom(), on the UI thread, which
-+// also remembers `name` and returns false, changing nothing, when the file is
-+// not a font FreeType can open. `bold_src` may be NULL: the regular face then
-+// stands in at the bold sizes. fonts_clear_custom() goes back to the stock face.
-+bool fonts_stage_custom(const char *regular_src, const char *bold_src);
-+bool fonts_commit_custom(const char *name);
-+void fonts_clear_custom(void);
-+// The name of the font in force, or "" for the stock one.
-+const char *fonts_custom_name(void);
-+
- // Switches the size on the running interface: the objects above are drawn at
- // the other size from the next frame, and every page is measured and laid out
- // again. Does not touch the config. False, changing nothing, when the faces
 diff --git a/sonix-player/src/gui/library/browser.c b/sonix-player/src/gui/library/browser.c
 index 0d34dd4..c786d73 100755
 --- a/sonix-player/src/gui/library/browser.c
@@ -3146,6 +2656,178 @@ index 0d34dd4..c786d73 100755
  	}
  }
  
+diff --git a/sonix-player/src/gui/library/medialist.c b/sonix-player/src/gui/library/medialist.c
+index 561a42e..b388b3f 100644
+--- a/sonix-player/src/gui/library/medialist.c
++++ b/sonix-player/src/gui/library/medialist.c
+@@ -359,6 +359,9 @@ typedef struct {
+ 	// The red bin in the bottom corner, on the lists of tracks while
+ 	// "Allow deleting tracks" is on (see sel_delete_cb).
+ 	lv_obj_t *sel_delete_btn;
++	// A playlist with one row chosen: move it up or down a place (bottom left).
++	lv_obj_t *sel_up_btn;
++	lv_obj_t *sel_down_btn;
+ 	unsigned corner_shown;
+ 	int corner_slots;
+ } panel_t;
+@@ -1241,6 +1244,20 @@ static void show_if(lv_obj_t *obj, bool show) {
+ 
+ static void window_update(panel_t *p);
+ 
++// The arrows are up only while exactly one row of a playlist is chosen.
++static void move_arrows_update(panel_t *p) {
++	if (!p->sel_up_btn || !p->sel_down_btn) {
++		return;
++	}
++	bool on = p->selecting && p->kind == LIBRARY_LIST_PLAYLIST && p->playlist[0] && p->sel_count == 1;
++	show_if(p->sel_up_btn, on);
++	show_if(p->sel_down_btn, on);
++	if (on) {
++		lv_obj_move_foreground(p->sel_up_btn);
++		lv_obj_move_foreground(p->sel_down_btn);
++	}
++}
++
+ // Selection mode's buttons, four on every list: the queue first, close last,
+ // and in between what fits the list. A playlist trades "add to a playlist" for
+ // "take out of this one", the favourites trade the star for its removal.
+@@ -1259,8 +1276,10 @@ static void sel_buttons_show(panel_t *p, bool on) {
+ 		lv_obj_move_foreground(p->sel_delete_btn);
+ 		// Room under the last row while the bin is up, so that row can be
+ 		// scrolled clear of it.
+-		lv_obj_set_style_pad_bottom(p->list, bin ? p->cfg->padding + DELETE_FAB_SIZE + 12 : 0, 0);
+-		if (!bin) {
++		// A playlist needs the same room for its move arrows.
++		bool room = bin || (on && playlist);
++		lv_obj_set_style_pad_bottom(p->list, room ? p->cfg->padding + DELETE_FAB_SIZE + 12 : 0, 0);
++		if (!room) {
+ 			// The room gone, a list scrolled into it goes back to its end.
+ 			int limit = body_height(p) - lv_obj_get_height(p->list);
+ 			limit = limit > 0 ? limit : 0;
+@@ -1270,6 +1289,7 @@ static void sel_buttons_show(panel_t *p, bool on) {
+ 			}
+ 		}
+ 	}
++	move_arrows_update(p);
+ }
+ 
+ static void head_bar_update(panel_t *p);
+@@ -1292,6 +1312,12 @@ static void selection_stop(panel_t *p) {
+ 	settingsrow_title_corner_slots(p->title_label, p->cfg, p->corner_slots);
+ 	rows_update_selection(p);
+ 	head_bar_update(p);
++
++	// Each move was written as it was made; this only says so on the way out.
++	if (p->reorder_moved) {
++		p->reorder_moved = false;
++		toast_success("medialist_playlist_order_saved");
++	}
+ }
+ 
+ static void selection_start(panel_t *p) {
+@@ -1300,6 +1326,7 @@ static void selection_start(panel_t *p) {
+ 	}
+ 	play_menu_hide();
+ 	p->selecting = true;
++	p->reorder_moved = false;
+ 
+ 	p->corner_shown = 0;
+ 	int n = 0;
+@@ -1359,6 +1386,7 @@ static void selection_toggle(panel_t *p, row_t *row, int index) {
+ 	if (row) {
+ 		row_update_selection(p, row, name, path);
+ 	}
++	move_arrows_update(p);
+ }
+ 
+ static row_t *row_of_button(panel_t *p, lv_obj_t *button) {
+@@ -1405,6 +1433,75 @@ static void row_long_pressed_cb(lv_event_t *e) {
+ 
+ static void sel_close_cb(lv_event_t *e) { selection_stop(lv_event_get_user_data(e)); }
+ 
++// Moves the one chosen playlist entry a place up (-1) or down (+1), keeps it
++// chosen and keeps it in view.
++static void sel_move(panel_t *p, int step) {
++	if (!p->selecting || p->sel_count != 1 || !p->playlist[0]) {
++		return;
++	}
++	int from = p->sel[0].index;
++	int to = from + step;
++	if (from < 0 || from >= p->count || to < 0 || to >= p->count) {
++		return; // already at that end
++	}
++
++	char buf[16];
++	snprintf(buf, sizeof(buf), "#%d", to);
++	char *key = strdup(buf);
++	if (!key) {
++		return;
++	}
++	if (!library_playlist_move(p->playlist, from, to)) {
++		free(key);
++		toast_error("medialist_reorder_failed");
++		return;
++	}
++	free(p->sel[0].key);
++	p->sel[0].key = key;
++	p->sel[0].index = to;
++	p->reorder_moved = true;
++
++	int view = lv_obj_get_height(p->list) - (int)p->cfg->padding - DELETE_FAB_SIZE - 12;
++	int scroll = lv_obj_get_scroll_y(p->list);
++	if (row_y(p, to) < scroll) {
++		lv_obj_scroll_to_y(p->list, row_y(p, to), LV_ANIM_OFF);
++	} else if (row_y(p, to) + ROW_PITCH > scroll + view) {
++		lv_obj_scroll_to_y(p->list, row_y(p, to) + ROW_PITCH - view, LV_ANIM_OFF);
++	}
++
++	for (int i = 0; i < ROW_POOL; i++) {
++		p->rows[i].index = -1;
++	}
++	window_update(p);
++	rows_update_selection(p);
++}
++
++static void sel_up_cb(lv_event_t *e) { sel_move(lv_event_get_user_data(e), -1); }
++
++static void sel_down_cb(lv_event_t *e) { sel_move(lv_event_get_user_data(e), 1); }
++
++// One of the two round arrow buttons in the bottom left corner.
++static lv_obj_t *move_button(panel_t *p, const gui_config_t *cfg, const lv_image_dsc_t *glyph, lv_event_cb_t cb,
++							 int x) {
++	lv_obj_t *btn = lv_btn_create(p->screen);
++	lv_obj_set_size(btn, DELETE_FAB_SIZE, DELETE_FAB_SIZE);
++	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0);
++	lv_obj_add_style(btn, &theme_style_accent_bg, 0);
++	lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
++	lv_obj_set_style_border_width(btn, 0, 0);
++	lv_obj_set_style_shadow_width(btn, 0, 0);
++	lv_obj_set_style_pad_all(btn, 0, 0);
++	lv_obj_align(btn, LV_ALIGN_BOTTOM_LEFT, x, -(int)cfg->padding - 6);
++	lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, p);
++	lv_obj_t *image = lv_image_create(btn);
++	lv_image_set_src(image, glyph);
++	lv_obj_set_style_image_recolor(image, lv_color_white(), 0);
++	lv_obj_set_style_image_recolor_opa(image, LV_OPA_COVER, 0);
++	lv_obj_center(image);
++	lv_obj_set_hidden(btn, true);
++	return btn;
++}
++
+ static int sel_by_index(const void *a, const void *b) {
+ 	const struct sel_item *x = a, *y = b;
+ 	return (x->index > y->index) - (x->index < y->index);
+@@ -3806,6 +3903,10 @@ static void build_panel(panel_t *p, gui_config_t *cfg, bool is_tracks, int slot_
+ 		lv_obj_set_style_image_recolor_opa(bin, LV_OPA_COVER, 0);
+ 		lv_obj_center(bin);
+ 		lv_obj_set_hidden(p->sel_delete_btn, true);
++
++		int left = (int)cfg->padding + 6;
++		p->sel_up_btn = move_button(p, cfg, &icon_chevron_up, sel_up_cb, left);
++		p->sel_down_btn = move_button(p, cfg, &icon_chevron_down, sel_down_cb, left + DELETE_FAB_SIZE + 16);
+ 	}
+ 	lv_obj_set_hidden(p->sel_queue_btn, true);
+ 	lv_obj_set_hidden(p->sel_fav_btn, true);
 diff --git a/sonix-player/src/gui/library/playlistpage.c b/sonix-player/src/gui/library/playlistpage.c
 index 6c4c300..e229df7 100755
 --- a/sonix-player/src/gui/library/playlistpage.c
@@ -3353,10 +3035,10 @@ index 90bf938..4306989 100755
  
  	lv_obj_t *next_btn = lv_btn_create(player_controls_buttons);
 diff --git a/sonix-player/src/gui/settings/appearance.c b/sonix-player/src/gui/settings/appearance.c
-index c38dd38..25943ff 100755
+index c38dd38..d8bf2bb 100755
 --- a/sonix-player/src/gui/settings/appearance.c
 +++ b/sonix-player/src/gui/settings/appearance.c
-@@ -1,12 +1,17 @@
+@@ -1,12 +1,16 @@
  #include "appearance.h"
  
  #include <stdint.h>
@@ -3369,12 +3051,11 @@ index c38dd38..25943ff 100755
  #include "src/gui/fonts/fonts.h"
  #include "src/gui/nowplaying/player.h"
  #include "src/gui/settings/bootlogopage.h"
-+#include "src/gui/settings/fontpage.h"
 +#include "src/gui/settings/wallpaperpage.h"
  #include "src/gui/shell/corners.h"
  #include "src/gui/shell/settingsrow.h"
  #include "src/gui/shell/switcher.h"
-@@ -17,11 +22,29 @@
+@@ -17,11 +21,29 @@
  
  lv_obj_t *appearance_screen;
  
@@ -3407,7 +3088,7 @@ index c38dd38..25943ff 100755
  static lv_obj_t *battery_percent_toggle;
  static lv_obj_t *statusbar_always_toggle;
  static lv_obj_t *rounded_corners_toggle;
-@@ -49,11 +72,131 @@ static void rounded_corners_cb(lv_event_t *e) {
+@@ -49,11 +71,131 @@ static void rounded_corners_cb(lv_event_t *e) {
  	corners_set_enabled(lv_obj_has_state(rounded_corners_toggle, LV_STATE_CHECKED));
  }
  
@@ -3539,7 +3220,7 @@ index c38dd38..25943ff 100755
  }
  
  static void refresh_text_size_pills(void) {
-@@ -80,51 +223,144 @@ static void text_size_cb(lv_event_t *e) {
+@@ -80,51 +222,144 @@ static void text_size_cb(lv_event_t *e) {
  // Paints the pair: the active choice is the filled accent button, the other a
  // quiet neutral, like libadwaita's suggested-action beside a regular button.
  static void refresh_buttons(void) {
@@ -3718,7 +3399,7 @@ index c38dd38..25943ff 100755
  }
  
  // Paints the clock-position pills the same way: accent on the active one.
-@@ -169,20 +405,71 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
+@@ -169,20 +404,71 @@ static lv_obj_t *make_clock_choice(lv_obj_t *parent, const char *text, int pos)
  	return btn;
  }
  
@@ -3795,7 +3476,7 @@ index c38dd38..25943ff 100755
  
  	lv_obj_t *label = lv_label_create(btn);
  	lv_label_set_text(label, tr(text));
-@@ -221,11 +508,20 @@ void appearance_init(gui_config_t *cfg) {
+@@ -221,11 +507,20 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_pad_all(row, 0, 0);
  	lv_obj_set_style_pad_gap(row, 14, 0);
  	lv_obj_set_scrollable(row, false);
@@ -3819,7 +3500,7 @@ index c38dd38..25943ff 100755
  
  	// A second card: where the clock sits in the status bar.
  	lv_obj_t *clock_card = lv_obj_create(container);
-@@ -265,7 +561,7 @@ void appearance_init(gui_config_t *cfg) {
+@@ -265,7 +560,7 @@ void appearance_init(gui_config_t *cfg) {
  	btn_clock[TOPBAR_CLOCK_RIGHT] = make_clock_choice(clock_row, "right", TOPBAR_CLOCK_RIGHT);
  	btn_clock[TOPBAR_CLOCK_HIDDEN] = make_clock_choice(clock_row, "hide", TOPBAR_CLOCK_HIDDEN);
  
@@ -3828,7 +3509,7 @@ index c38dd38..25943ff 100755
  	lv_obj_t *accent_card = lv_obj_create(container);
  	lv_obj_set_width(accent_card, lv_pct(100));
  	lv_obj_set_height(accent_card, LV_SIZE_CONTENT);
-@@ -285,19 +581,9 @@ void appearance_init(gui_config_t *cfg) {
+@@ -285,19 +580,9 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_add_style(accent_name, &theme_style_text, 0);
  	lv_obj_set_style_text_font(accent_name, &font_ui_24, 0);
  
@@ -3851,7 +3532,7 @@ index c38dd38..25943ff 100755
  
  	// Straight under the accent, because it is what the tint is made from: the
  	// same hue carried across the backgrounds, the cards and the status bar.
-@@ -313,10 +599,74 @@ void appearance_init(gui_config_t *cfg) {
+@@ -313,10 +598,73 @@ void appearance_init(gui_config_t *cfg) {
  	lv_obj_set_style_text_font(tint_note, &font_ui_22, 0);
  	lv_label_set_text(tint_note, tr("appearance_dynamic_tint_note"));
  
@@ -3921,12 +3602,11 @@ index c38dd38..25943ff 100755
  	settingsrow_add(container, "bootlogo", NULL, switch_screen_cb, bootlogopage_screen);
  
 +	// A typeface of the user's own, from the microSD, in place of the stock one.
-+	settingsrow_add(container, "custom_font", NULL, switch_screen_cb, fontpage_screen);
 +
  	// How big the small text on every page is: the secondary lines, notes,
  	// clocks and counters. See fonts.c for which sizes grow and by how much.
  	lv_obj_t *text_size_pills;
-@@ -354,10 +704,13 @@ void appearance_init(gui_config_t *cfg) {
+@@ -354,10 +702,13 @@ void appearance_init(gui_config_t *cfg) {
  
  	refresh_buttons();
  	refresh_clock_buttons();
@@ -3942,283 +3622,6 @@ index c38dd38..25943ff 100755
 +	theme_register_refresh(refresh_accent_slider);
 +	theme_register_refresh(sync_controls);
  }
-diff --git a/sonix-player/src/gui/settings/fontpage.c b/sonix-player/src/gui/settings/fontpage.c
-new file mode 100644
-index 0000000..3ff2f0b
---- /dev/null
-+++ b/sonix-player/src/gui/settings/fontpage.c
-@@ -0,0 +1,249 @@
-+#include "fontpage.h"
-+
-+#include "src/gui/fonts/fonts.h"
-+#include "src/gui/shell/icons.h"
-+#include "src/gui/shell/settingsrow.h"
-+#include "src/gui/shell/switcher.h"
-+#include "src/gui/shell/theme.h"
-+#include "src/gui/shell/toast.h"
-+#include "src/system/core/config.h"
-+#include "src/system/core/lang.h"
-+#include "src/system/core/utils.h"
-+
-+#include <dirent.h>
-+#include <limits.h>
-+#include <pthread.h>
-+#include <stdint.h>
-+#include <stdio.h>
-+#include <stdlib.h>
-+#include <string.h>
-+#include <strings.h>
-+#include <unistd.h>
-+
-+lv_obj_t *fontpage_screen;
-+
-+// The folder on the microSD the fonts are listed from.
-+#define FOLDER_NAME "Fonts"
-+
-+// Rows built once at startup and reused; fonts past this many are not listed.
-+#define MAX_FONTS 48
-+#define NAME_MAX_LEN 256
-+
-+// The same green the language page marks its choice with.
-+#define CHECK_GREEN lv_color_make(46, 194, 126)
-+
-+static const char *card_root;
-+
-+static lv_obj_t *default_check;
-+static lv_obj_t *rows[MAX_FONTS];
-+static lv_obj_t *checks[MAX_FONTS];
-+static char names[MAX_FONTS][NAME_MAX_LEN];
-+static int count;
-+static lv_obj_t *empty_label;
-+
-+// True while a font is being copied; other picks wait.
-+static bool busy;
-+
-+typedef struct {
-+	char path[PATH_MAX];
-+	char bold_path[PATH_MAX]; // empty when there is no bold file
-+	char name[NAME_MAX_LEN];
-+	bool ok;
-+} job_t;
-+
-+static bool is_font_file(const char *name) {
-+	return name[0] != '.' && (has_extension(name, ".ttf") || has_extension(name, ".otf"));
-+}
-+
-+// "Name-Bold.ttf" and its likes are the bold weight of "Name.ttf", not fonts of
-+// their own to choose.
-+static bool is_bold_companion(const char *name) {
-+	char stem[NAME_MAX_LEN];
-+	snprintf(stem, sizeof(stem), "%s", name);
-+	char *dot = strrchr(stem, '.');
-+	if (dot) {
-+		*dot = '\0';
-+	}
-+	size_t len = strlen(stem);
-+	return len > 5 && strcasecmp(stem + len - 4, "bold") == 0 && (stem[len - 5] == '-' || stem[len - 5] == '_' || stem[len - 5] == ' ');
-+}
-+
-+static bool folder_path(char *out, size_t size) {
-+	return card_root && card_root[0] && (size_t)snprintf(out, size, "%s/%s", card_root, FOLDER_NAME) < size;
-+}
-+
-+static int compare_names(const void *a, const void *b) { return strcasecmp((const char *)a, (const char *)b); }
-+
-+static void scan(void) {
-+	count = 0;
-+	char dir[PATH_MAX];
-+	DIR *d = folder_path(dir, sizeof(dir)) ? opendir(dir) : NULL;
-+	if (!d) {
-+		return;
-+	}
-+	struct dirent *e;
-+	while (count < MAX_FONTS && (e = readdir(d)) != NULL) {
-+		if (is_font_file(e->d_name) && !is_bold_companion(e->d_name) && strlen(e->d_name) < NAME_MAX_LEN) {
-+			snprintf(names[count], NAME_MAX_LEN, "%s", e->d_name);
-+			count++;
-+		}
-+	}
-+	closedir(d);
-+	qsort(names, (size_t)count, NAME_MAX_LEN, compare_names);
-+}
-+
-+// The bold file that goes with `name` in `dir`, if there is one.
-+static bool find_bold(const char *dir, const char *name, char *out, size_t size) {
-+	char stem[NAME_MAX_LEN];
-+	snprintf(stem, sizeof(stem), "%s", name);
-+	char *dot = strrchr(stem, '.');
-+	if (dot) {
-+		*dot = '\0';
-+	}
-+	static const char *const SEPARATORS[] = {"-", "_", " "};
-+	static const char *const WEIGHTS[] = {"Bold", "bold", "BOLD"};
-+	static const char *const EXTENSIONS[] = {".ttf", ".otf"};
-+	for (size_t s = 0; s < 3; s++) {
-+		for (size_t w = 0; w < 3; w++) {
-+			for (size_t x = 0; x < 2; x++) {
-+				if ((size_t)snprintf(out, size, "%s/%s%s%s%s", dir, stem, SEPARATORS[s], WEIGHTS[w], EXTENSIONS[x]) < size &&
-+					access(out, R_OK) == 0) {
-+					return true;
-+				}
-+			}
-+		}
-+	}
-+	out[0] = '\0';
-+	return false;
-+}
-+
-+static void paint_checks(void) {
-+	const char *chosen = fonts_custom_name();
-+	bool custom = chosen[0] != '\0';
-+	lv_obj_set_hidden(default_check, custom);
-+	for (int i = 0; i < count; i++) {
-+		lv_obj_set_hidden(checks[i], !custom || strcmp(names[i], chosen) != 0);
-+	}
-+}
-+
-+static void refresh(void) {
-+	scan();
-+	for (int i = 0; i < MAX_FONTS; i++) {
-+		if (i < count) {
-+			lv_label_set_text(settingsrow_name_label(rows[i]), names[i]);
-+		}
-+		lv_obj_set_hidden(rows[i], i >= count);
-+	}
-+	lv_obj_set_hidden(empty_label, count > 0);
-+	paint_checks();
-+}
-+
-+static void job_done(void *user) {
-+	job_t *job = user;
-+	busy = false;
-+	toast_busy_end();
-+	if (job->ok && fonts_commit_custom(job->name)) {
-+		toast_success("custom_font_changed");
-+	} else {
-+		toast_error("custom_font_failed");
-+	}
-+	paint_checks();
-+	free(job);
-+}
-+
-+static void *job_main(void *arg) {
-+	job_t *job = arg;
-+	thread_be_low_priority("font");
-+	job->ok = fonts_stage_custom(job->path, job->bold_path[0] ? job->bold_path : NULL);
-+	// The page stays busy until the answer arrives, so it has to arrive.
-+	while (!gui_post(job_done, job)) {
-+		usleep(50 * 1000);
-+	}
-+	return NULL;
-+}
-+
-+static void pick_cb(lv_event_t *e) {
-+	int index = (int)(intptr_t)lv_event_get_user_data(e);
-+	if (busy || switcher_back_drag_active() || index < 0 || index >= count) {
-+		return;
-+	}
-+
-+	job_t *job = calloc(1, sizeof(*job));
-+	char dir[PATH_MAX];
-+	if (!job || !folder_path(dir, sizeof(dir)) ||
-+		(size_t)snprintf(job->path, sizeof(job->path), "%s/%s", dir, names[index]) >= sizeof(job->path)) {
-+		free(job);
-+		toast_error("custom_font_failed");
-+		return;
-+	}
-+	snprintf(job->name, sizeof(job->name), "%s", names[index]);
-+	find_bold(dir, names[index], job->bold_path, sizeof(job->bold_path));
-+
-+	pthread_t thread;
-+	if (pthread_create(&thread, NULL, job_main, job) != 0) {
-+		free(job);
-+		toast_error("custom_font_failed");
-+		return;
-+	}
-+	pthread_detach(thread);
-+	busy = true;
-+	toast_busy("custom_font_working");
-+}
-+
-+static void default_cb(lv_event_t *e) {
-+	(void)e;
-+	if (busy || switcher_back_drag_active() || !fonts_custom_name()[0]) {
-+		return;
-+	}
-+	fonts_clear_custom();
-+	paint_checks();
-+}
-+
-+static lv_obj_t *add_check(lv_obj_t *row) {
-+	lv_obj_t *mark = lv_image_create(row);
-+	lv_image_set_src(mark, &icon_check);
-+	lv_obj_set_style_image_recolor(mark, CHECK_GREEN, 0);
-+	lv_obj_set_style_image_recolor_opa(mark, LV_OPA_COVER, 0);
-+	lv_obj_align(mark, LV_ALIGN_RIGHT_MID, 0, 0);
-+	lv_obj_set_hidden(mark, true);
-+	return mark;
-+}
-+
-+static lv_obj_t *add_note(lv_obj_t *parent, const char *tag) {
-+	lv_obj_t *note = lv_label_create(parent);
-+	lv_label_set_long_mode(note, LV_LABEL_LONG_WRAP);
-+	lv_obj_set_width(note, lv_pct(100));
-+	lv_obj_add_style(note, &theme_style_text_dim, 0);
-+	lv_obj_set_style_text_font(note, &font_ui_22, 0);
-+	lv_label_set_text(note, tr(tag));
-+	return note;
-+}
-+
-+static void loaded_cb(lv_event_t *e) {
-+	(void)e;
-+	refresh();
-+}
-+
-+void fontpage_init(gui_config_t *cfg) {
-+	card_root = cfg->sd_root_path;
-+
-+	fontpage_screen = lv_obj_create(NULL);
-+	lv_obj_add_style(fontpage_screen, &theme_style_screen, 0);
-+
-+	lv_obj_t *container = settingsrow_page(fontpage_screen, cfg, "custom_font");
-+
-+	lv_obj_t *default_row = settingsrow_action(container, "custom_font_default", default_cb, NULL);
-+	default_check = add_check(default_row);
-+	add_note(container, "custom_font_note");
-+
-+	for (int i = 0; i < MAX_FONTS; i++) {
-+		rows[i] = settingsrow_action(container, "", pick_cb, (void *)(intptr_t)i);
-+		checks[i] = add_check(rows[i]);
-+		settingsrow_name_lines(rows[i], 1);
-+		lv_obj_set_hidden(rows[i], true);
-+	}
-+	empty_label = add_note(container, "custom_font_empty");
-+
-+	lv_obj_add_event_cb(fontpage_screen, loaded_cb, LV_EVENT_SCREEN_LOADED, NULL);
-+	switcher_attach_back_gesture(fontpage_screen);
-+}
-diff --git a/sonix-player/src/gui/settings/fontpage.h b/sonix-player/src/gui/settings/fontpage.h
-new file mode 100644
-index 0000000..f3d8f9a
---- /dev/null
-+++ b/sonix-player/src/gui/settings/fontpage.h
-@@ -0,0 +1,16 @@
-+#ifndef FONTPAGE_H
-+#define FONTPAGE_H
-+
-+#include "src/gui/shell/gui.h"
-+
-+#include "lvgl/lvgl.h"
-+
-+// Settings > Appearance > Font: the .ttf and .otf files in the Fonts folder of the
-+// microSD, one of which draws the interface in place of the stock face (see
-+// fonts.h). A "<name>-Bold" file beside it gives the bold weight.
-+
-+extern lv_obj_t *fontpage_screen;
-+
-+void fontpage_init(gui_config_t *cfg);
-+
-+#endif /* FONTPAGE_H */
 diff --git a/sonix-player/src/gui/settings/musicsettings.c b/sonix-player/src/gui/settings/musicsettings.c
 index 7289816..2c05e31 100755
 --- a/sonix-player/src/gui/settings/musicsettings.c
@@ -5017,7 +4420,7 @@ index 532b984..c7f4846 100755
  	lv_obj_set_style_shadow_width(tile, 0, 0);
  	lv_obj_set_style_pad_all(tile, 8, 0);
 diff --git a/sonix-player/src/gui/shell/gui.c b/sonix-player/src/gui/shell/gui.c
-index 644fae2..813562e 100644
+index 644fae2..9e8de34 100644
 --- a/sonix-player/src/gui/shell/gui.c
 +++ b/sonix-player/src/gui/shell/gui.c
 @@ -9,6 +9,7 @@
@@ -5028,25 +4431,23 @@ index 644fae2..813562e 100644
  #include "src/gui/nowplaying/coverflow.h"
  #include "src/gui/settings/ccsettings.h"
  #include "src/gui/nowplaying/chapters.h"
-@@ -21,6 +22,8 @@
+@@ -21,6 +22,7 @@
  #include "src/gui/shell/confirm.h"
  #include "src/gui/shell/corners.h"
  #include "src/gui/settings/bootlogopage.h"
-+#include "src/gui/settings/fontpage.h"
 +#include "src/gui/settings/wallpaperpage.h"
  #include "src/gui/settings/kblayoutpage.h"
  #include "src/gui/settings/screensaver.h"
  #include "src/gui/library/audiobookextras.h"
-@@ -712,6 +715,8 @@ void gui_init(gui_config_t *cfg) {
+@@ -712,6 +714,7 @@ void gui_init(gui_config_t *cfg) {
  	// after devoptions: the system entry opens the page that can unlock it
  	systempage_init(cfg);
  	bootlogopage_init(cfg); // before appearance: its row carries the screen
 +	wallpaperpage_init(cfg); // likewise
-+	fontpage_init(cfg);		 // likewise
  	appearance_init(cfg);
  	language_init(cfg);
  	libraryscan_init(cfg);
-@@ -869,4 +874,13 @@ void gui_init(gui_config_t *cfg) {
+@@ -869,4 +872,13 @@ void gui_init(gui_config_t *cfg) {
  	}
  
  	switch_screen(main_menu_screen);
@@ -84208,36 +83609,38 @@ index 1beaa2d..e0bf72d 100755
 +
  #endif // THEME_H
 diff --git a/sonix-player/src/gui/shell/topbar.c b/sonix-player/src/gui/shell/topbar.c
-index eeb7d68..9f617bb 100755
+index eeb7d68..5f1daeb 100755
 --- a/sonix-player/src/gui/shell/topbar.c
 +++ b/sonix-player/src/gui/shell/topbar.c
-@@ -55,6 +55,17 @@
- // Below this the fill turns red instead of green.
- #define BATTERY_LOW_PERCENT 15
+@@ -52,8 +52,17 @@
+ // therefore omitted: the bolt says what is happening and the percentage beside
+ // it says how far along.
  
-+// From this level down, and not on the charger, the battery goes red and blinks:
-+// once in every half minute at 10 per cent, twice at 8, four times at 6, eight
-+// at 4. A blink is a hard off and on, because a fade means redrawing the icon
-+// many times a second, and that is the last thing to ask of a battery that is
-+// nearly flat.
+-// Below this the fill turns red instead of green.
+-#define BATTERY_LOW_PERCENT 15
++// From this level down, and not on the charger, the battery is red. At
++// FLASH_PERCENT it starts to blink, four times a minute, then eight times from
++// FAST_PERCENT, and from HIDDEN_PERCENT the icon is gone altogether.
 +#define BATTERY_ALARM_PERCENT 10
-+#define BATTERY_FLASH_EVERY_MS 30000
-+#define BATTERY_FLASH_STEP_MS 220
-+#define BATTERY_FLASH_FIRST_MS 1500
++#define BATTERY_FLASH_PERCENT 7
++#define BATTERY_FAST_PERCENT 5
++#define BATTERY_HIDDEN_PERCENT 3
++#define BATTERY_FLASH_SLOW_MS 15000
++#define BATTERY_FLASH_FAST_MS 7500
++#define BATTERY_FLASH_OFF_MS 500
 +#define BATTERY_ALARM_RED lv_color_make(220, 60, 50)
-+
+ 
  // Where the volume glyph changes: silent, quiet, loud.
  #define VOLUME_LOW_PERCENT 1
- #define VOLUME_HIGH_PERCENT 55
-@@ -116,6 +127,7 @@ static lv_timer_t *jack_timer;
+@@ -116,6 +125,7 @@ static lv_timer_t *jack_timer;
  // moved, and new colours are not a new reading.
  static int last_battery_percent = -2;
  static int last_battery_charging = -1;
-+static bool battery_alarm;	   // red and blinking
++static bool battery_alarm; // red
  
  // A page painted in a colour of its own -- an album in its sleeve's -- has the
  // bar in that colour too, a shade darker as the theme's own bar is, with the
-@@ -142,6 +154,9 @@ static lv_style_t tint_icon_style;
+@@ -142,6 +152,9 @@ static lv_style_t tint_icon_style;
  static bool over_art;
  
  static lv_color_t shell_color(bool known) {
@@ -84247,27 +83650,17 @@ index eeb7d68..9f617bb 100755
  	if (over_art) {
  		return known ? lv_color_white() : lv_color_make(200, 200, 200);
  	}
-@@ -170,9 +185,79 @@ static int parse_percent(const char *text) {
+@@ -170,9 +183,50 @@ static int parse_percent(const char *text) {
  	return value;
  }
  
 +// ---- The low battery's blinking
 +static lv_timer_t *flash_timer;
-+static int flash_percent;	   // the level the next burst is counted for
-+static int flash_toggles_left; // steps left in the burst under way, two to a blink
++static int flash_percent;
 +static bool flash_off;
 +
-+static int flash_blinks_for(int percent) {
-+	if (percent <= 4) {
-+		return 8;
-+	}
-+	if (percent <= 6) {
-+		return 4;
-+	}
-+	if (percent <= 8) {
-+		return 2;
-+	}
-+	return 1;
++static int flash_every_ms(void) {
++	return flash_percent <= BATTERY_FAST_PERCENT ? BATTERY_FLASH_FAST_MS : BATTERY_FLASH_SLOW_MS;
 +}
 +
 +static void flash_show(bool visible) {
@@ -84275,48 +83668,29 @@ index eeb7d68..9f617bb 100755
 +	lv_obj_set_style_opa(bat_widget, visible ? LV_OPA_COVER : LV_OPA_TRANSP, 0);
 +}
 +
++// One hard off and on; no fade, to spare a nearly flat battery.
 +static void flash_timer_cb(lv_timer_t *timer) {
-+	if (!battery_alarm) {
-+		flash_show(true);
-+		lv_timer_pause(timer);
-+		return;
-+	}
-+	if (flash_toggles_left == 0) {
-+		// A burst starts: the icon goes out, comes back, goes out again, ...
-+		flash_toggles_left = flash_blinks_for(flash_percent) * 2;
-+		lv_timer_set_period(timer, BATTERY_FLASH_STEP_MS);
-+	}
-+	flash_show(flash_off); // out when it is showing, back when it is out
-+	flash_toggles_left--;
-+	if (flash_toggles_left == 0) {
-+		// An even number of steps, so it ends showing. The next burst is half a
-+		// minute after this one began.
-+		int burst_ms = flash_blinks_for(flash_percent) * 2 * BATTERY_FLASH_STEP_MS;
-+		lv_timer_set_period(timer, BATTERY_FLASH_EVERY_MS - burst_ms);
-+	}
++	flash_show(flash_off);
++	lv_timer_set_period(timer, flash_off ? BATTERY_FLASH_OFF_MS : flash_every_ms() - BATTERY_FLASH_OFF_MS);
 +}
 +
-+// Whether the battery is in its alarm: red, and blinking until the charger is
-+// in or the level climbs back over the limit.
++// Red, blinking or gone, by the level. The charger puts an end to all three.
 +static void battery_alarm_update(int percent, bool charging) {
-+	bool alarm = percent >= 0 && percent <= BATTERY_ALARM_PERCENT && !charging;
++	bool low = percent >= 0 && !charging;
++	bool hidden = low && percent <= BATTERY_HIDDEN_PERCENT;
++	bool flashing = low && !hidden && percent <= BATTERY_FLASH_PERCENT;
++
++	battery_alarm = low && percent <= BATTERY_ALARM_PERCENT;
 +	flash_percent = percent;
-+	if (alarm == battery_alarm) {
-+		return; // only the level changed: the next burst is counted for it
-+	}
-+	battery_alarm = alarm;
-+	if (!flash_timer) {
-+		flash_timer = lv_timer_create(flash_timer_cb, BATTERY_FLASH_FIRST_MS, NULL);
-+		lv_timer_pause(flash_timer);
-+	}
-+	flash_toggles_left = 0;
-+	flash_show(true);
-+	if (alarm) {
-+		lv_timer_set_period(flash_timer, BATTERY_FLASH_FIRST_MS);
-+		lv_timer_reset(flash_timer);
-+		lv_timer_resume(flash_timer);
-+	} else {
-+		lv_timer_pause(flash_timer);
++	lv_obj_set_hidden(bat_widget, hidden);
++
++	if (flashing && !flash_timer) {
++		flash_show(true);
++		flash_timer = lv_timer_create(flash_timer_cb, flash_every_ms() - BATTERY_FLASH_OFF_MS, NULL);
++	} else if (!flashing && flash_timer) {
++		lv_timer_delete(flash_timer);
++		flash_timer = NULL;
++		flash_show(true);
 +	}
 +}
 +
@@ -84327,12 +83701,12 @@ index eeb7d68..9f617bb 100755
  	lv_image_set_src(bat_shell, charging ? &icon_battery_charging_body : &icon_battery);
  
  	if (charging) {
-@@ -207,7 +292,7 @@ static void update_battery_indicator(int percent, bool charging) {
+@@ -207,7 +261,7 @@ static void update_battery_indicator(int percent, bool charging) {
  	lv_obj_set_pos(bat_fill, cavity_x, cavity_y);
  	lv_obj_set_size(bat_fill, width, cavity_h);
  
 -	lv_color_t color = (percent <= BATTERY_LOW_PERCENT) ? lv_color_make(220, 60, 50) : lv_color_make(60, 190, 90);
-+	lv_color_t color = (percent <= BATTERY_LOW_PERCENT) ? BATTERY_ALARM_RED : lv_color_make(60, 190, 90);
++	lv_color_t color = (percent <= BATTERY_ALARM_PERCENT) ? BATTERY_ALARM_RED : lv_color_make(60, 190, 90);
  	lv_obj_set_style_bg_color(bat_fill, color, 0);
  }
  
@@ -85750,175 +85124,3 @@ index 07f169e..1ea18e6 100644
      # File types, in the file manager and on the web page: one glyph per
      # family, at the size of the folder beside them.
      ("files-music.svg", "files_music", 32),
-diff --git a/sonix-player/src/gui/library/medialist.c b/sonix-player/src/gui/library/medialist.c
-index 561a42e..b388b3f 100644
---- a/sonix-player/src/gui/library/medialist.c
-+++ b/sonix-player/src/gui/library/medialist.c
-@@ -359,6 +359,9 @@ typedef struct {
- 	// The red bin in the bottom corner, on the lists of tracks while
- 	// "Allow deleting tracks" is on (see sel_delete_cb).
- 	lv_obj_t *sel_delete_btn;
-+	// A playlist with one row chosen: move it up or down a place (bottom left).
-+	lv_obj_t *sel_up_btn;
-+	lv_obj_t *sel_down_btn;
- 	unsigned corner_shown;
- 	int corner_slots;
- } panel_t;
-@@ -1241,6 +1244,20 @@ static void show_if(lv_obj_t *obj, bool show) {
- 
- static void window_update(panel_t *p);
- 
-+// The arrows are up only while exactly one row of a playlist is chosen.
-+static void move_arrows_update(panel_t *p) {
-+	if (!p->sel_up_btn || !p->sel_down_btn) {
-+		return;
-+	}
-+	bool on = p->selecting && p->kind == LIBRARY_LIST_PLAYLIST && p->playlist[0] && p->sel_count == 1;
-+	show_if(p->sel_up_btn, on);
-+	show_if(p->sel_down_btn, on);
-+	if (on) {
-+		lv_obj_move_foreground(p->sel_up_btn);
-+		lv_obj_move_foreground(p->sel_down_btn);
-+	}
-+}
-+
- // Selection mode's buttons, four on every list: the queue first, close last,
- // and in between what fits the list. A playlist trades "add to a playlist" for
- // "take out of this one", the favourites trade the star for its removal.
-@@ -1259,8 +1276,10 @@ static void sel_buttons_show(panel_t *p, bool on) {
- 		lv_obj_move_foreground(p->sel_delete_btn);
- 		// Room under the last row while the bin is up, so that row can be
- 		// scrolled clear of it.
--		lv_obj_set_style_pad_bottom(p->list, bin ? p->cfg->padding + DELETE_FAB_SIZE + 12 : 0, 0);
--		if (!bin) {
-+		// A playlist needs the same room for its move arrows.
-+		bool room = bin || (on && playlist);
-+		lv_obj_set_style_pad_bottom(p->list, room ? p->cfg->padding + DELETE_FAB_SIZE + 12 : 0, 0);
-+		if (!room) {
- 			// The room gone, a list scrolled into it goes back to its end.
- 			int limit = body_height(p) - lv_obj_get_height(p->list);
- 			limit = limit > 0 ? limit : 0;
-@@ -1270,6 +1289,7 @@ static void sel_buttons_show(panel_t *p, bool on) {
- 			}
- 		}
- 	}
-+	move_arrows_update(p);
- }
- 
- static void head_bar_update(panel_t *p);
-@@ -1292,6 +1312,12 @@ static void selection_stop(panel_t *p) {
- 	settingsrow_title_corner_slots(p->title_label, p->cfg, p->corner_slots);
- 	rows_update_selection(p);
- 	head_bar_update(p);
-+
-+	// Each move was written as it was made; this only says so on the way out.
-+	if (p->reorder_moved) {
-+		p->reorder_moved = false;
-+		toast_success("medialist_playlist_order_saved");
-+	}
- }
- 
- static void selection_start(panel_t *p) {
-@@ -1300,6 +1326,7 @@ static void selection_start(panel_t *p) {
- 	}
- 	play_menu_hide();
- 	p->selecting = true;
-+	p->reorder_moved = false;
- 
- 	p->corner_shown = 0;
- 	int n = 0;
-@@ -1359,6 +1386,7 @@ static void selection_toggle(panel_t *p, row_t *row, int index) {
- 	if (row) {
- 		row_update_selection(p, row, name, path);
- 	}
-+	move_arrows_update(p);
- }
- 
- static row_t *row_of_button(panel_t *p, lv_obj_t *button) {
-@@ -1405,6 +1433,75 @@ static void row_long_pressed_cb(lv_event_t *e) {
- 
- static void sel_close_cb(lv_event_t *e) { selection_stop(lv_event_get_user_data(e)); }
- 
-+// Moves the one chosen playlist entry a place up (-1) or down (+1), keeps it
-+// chosen and keeps it in view.
-+static void sel_move(panel_t *p, int step) {
-+	if (!p->selecting || p->sel_count != 1 || !p->playlist[0]) {
-+		return;
-+	}
-+	int from = p->sel[0].index;
-+	int to = from + step;
-+	if (from < 0 || from >= p->count || to < 0 || to >= p->count) {
-+		return; // already at that end
-+	}
-+
-+	char buf[16];
-+	snprintf(buf, sizeof(buf), "#%d", to);
-+	char *key = strdup(buf);
-+	if (!key) {
-+		return;
-+	}
-+	if (!library_playlist_move(p->playlist, from, to)) {
-+		free(key);
-+		toast_error("medialist_reorder_failed");
-+		return;
-+	}
-+	free(p->sel[0].key);
-+	p->sel[0].key = key;
-+	p->sel[0].index = to;
-+	p->reorder_moved = true;
-+
-+	int view = lv_obj_get_height(p->list) - (int)p->cfg->padding - DELETE_FAB_SIZE - 12;
-+	int scroll = lv_obj_get_scroll_y(p->list);
-+	if (row_y(p, to) < scroll) {
-+		lv_obj_scroll_to_y(p->list, row_y(p, to), LV_ANIM_OFF);
-+	} else if (row_y(p, to) + ROW_PITCH > scroll + view) {
-+		lv_obj_scroll_to_y(p->list, row_y(p, to) + ROW_PITCH - view, LV_ANIM_OFF);
-+	}
-+
-+	for (int i = 0; i < ROW_POOL; i++) {
-+		p->rows[i].index = -1;
-+	}
-+	window_update(p);
-+	rows_update_selection(p);
-+}
-+
-+static void sel_up_cb(lv_event_t *e) { sel_move(lv_event_get_user_data(e), -1); }
-+
-+static void sel_down_cb(lv_event_t *e) { sel_move(lv_event_get_user_data(e), 1); }
-+
-+// One of the two round arrow buttons in the bottom left corner.
-+static lv_obj_t *move_button(panel_t *p, const gui_config_t *cfg, const lv_image_dsc_t *glyph, lv_event_cb_t cb,
-+							 int x) {
-+	lv_obj_t *btn = lv_btn_create(p->screen);
-+	lv_obj_set_size(btn, DELETE_FAB_SIZE, DELETE_FAB_SIZE);
-+	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0);
-+	lv_obj_add_style(btn, &theme_style_accent_bg, 0);
-+	lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
-+	lv_obj_set_style_border_width(btn, 0, 0);
-+	lv_obj_set_style_shadow_width(btn, 0, 0);
-+	lv_obj_set_style_pad_all(btn, 0, 0);
-+	lv_obj_align(btn, LV_ALIGN_BOTTOM_LEFT, x, -(int)cfg->padding - 6);
-+	lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, p);
-+	lv_obj_t *image = lv_image_create(btn);
-+	lv_image_set_src(image, glyph);
-+	lv_obj_set_style_image_recolor(image, lv_color_white(), 0);
-+	lv_obj_set_style_image_recolor_opa(image, LV_OPA_COVER, 0);
-+	lv_obj_center(image);
-+	lv_obj_set_hidden(btn, true);
-+	return btn;
-+}
-+
- static int sel_by_index(const void *a, const void *b) {
- 	const struct sel_item *x = a, *y = b;
- 	return (x->index > y->index) - (x->index < y->index);
-@@ -3806,6 +3903,10 @@ static void build_panel(panel_t *p, gui_config_t *cfg, bool is_tracks, int slot_
- 		lv_obj_set_style_image_recolor_opa(bin, LV_OPA_COVER, 0);
- 		lv_obj_center(bin);
- 		lv_obj_set_hidden(p->sel_delete_btn, true);
-+
-+		int left = (int)cfg->padding + 6;
-+		p->sel_up_btn = move_button(p, cfg, &icon_chevron_up, sel_up_cb, left);
-+		p->sel_down_btn = move_button(p, cfg, &icon_chevron_down, sel_down_cb, left + DELETE_FAB_SIZE + 16);
- 	}
- 	lv_obj_set_hidden(p->sel_queue_btn, true);
- 	lv_obj_set_hidden(p->sel_fav_btn, true);
