@@ -84337,7 +84337,7 @@ index eeb7d68..9f617bb 100755
  }
  
 diff --git a/sonix-player/src/main.c b/sonix-player/src/main.c
-index 42bff82..be03757 100755
+index 42bff82..a685a69 100755
 --- a/sonix-player/src/main.c
 +++ b/sonix-player/src/main.c
 @@ -26,6 +26,7 @@
@@ -84348,61 +84348,46 @@ index 42bff82..be03757 100755
  #include "src/system/audio/usbaudio.h"
  #include "src/system/audio/audio.h"
  #include "src/system/library/audiobookdb.h"
-@@ -1829,6 +1830,28 @@ static void limit_realtime_share(void) {
+@@ -33,6 +34,7 @@
+ #include "src/system/bluetooth/btlog.h"
+ #include "src/system/bluetooth/btplayer.h"
+ #include "src/system/device/clock.h"
++#include "src/system/device/axpcharge.h"
+ #include "src/system/device/chargescreen.h"
+ #include "src/system/device/factoryreset.h"
+ #include "src/system/core/config.h"
+@@ -1829,6 +1831,20 @@ static void limit_realtime_share(void) {
  }
  #endif
  
-+// Pinning the code in RAM, which nothing on the first screen waits for. TLS is
-+// not loaded at start-up at all: tls.c does that the first time it is needed.
-+#define LATE_START_DELAY_MS 1500
-+
-+static void *late_start_thread(void *arg) {
-+	(void)arg;
-+	usleep(LATE_START_DELAY_MS * 1000);
-+#ifndef HOST_BUILD
-+	lock_code_pages();
-+#endif
-+	return NULL;
-+}
-+
-+static void late_start(void) {
-+	pthread_t thread;
-+	if (pthread_create(&thread, NULL, late_start_thread, NULL) == 0) {
-+		pthread_detach(thread);
-+	} else {
-+		late_start_thread(NULL);
++// The AXP2101 decides how long the key has to be held to switch the player on:
++// REG27h[1:0], 0 = 128 ms, 1 = 512 ms, 2 = 1 s, 3 = 2 s. The chip keeps it
++// while the battery feeds it, so it counts for every later start. R1 only: on
++// the R3 Pro II a released key tells a cable start apart (chargescreen.c).
++static void quick_power_on(void) {
++	uint8_t value;
++	if (!axpcharge_applies() || !axpcharge_reg_read(0x27, &value)) {
++		return;
++	}
++	if ((value & 0x03u) != 0 && axpcharge_reg_write(0x27, (uint8_t)(value & ~0x03u))) {
++		printf("power: on-key time set to 128 ms (register 0x27 was 0x%02x)\n", value);
 +	}
 +}
 +
  int main(int argc, char **argv) {
  	// Before anything at all -- before the signal guards, before the allocator
  	// is tuned, before a display is opened. thttpd runs this same binary as the
-@@ -1860,13 +1883,10 @@ int main(int argc, char **argv) {
- 	// and anything printed before the log is holding output goes to whatever
- 	// the launcher left on stdout, which on this device is nothing.
- 	//
--	// Nothing between here and there maps executable pages, so the set this
--	// walks is the same one it would find a few lines earlier.
-+	// The code is pinned in RAM later, see late_start().
- #ifndef HOST_BUILD
- 	set_oom_priority("-500");
- 
--	lock_code_pages();
--
- 	// Before the first real-time thread starts.
- 	limit_realtime_share();
+@@ -1895,6 +1911,9 @@ int main(int argc, char **argv) {
  #endif
-@@ -2194,9 +2214,6 @@ int main(int argc, char **argv) {
- 	// rather than to the local database.
- 	library_forget_under(qobuzcache_dir());
- 	library_forget_under(tidalcache_dir());
--	if (!tls_available()) {
--		fprintf(stderr, "tls: unavailable; https radio stations cannot be opened\n");
--	}
+ 	config_init(config_file);
  
- 	// The radios, before the interface: both read their switch out of the
- 	// config here, and the Wireless pages are built from those switches, so a
-@@ -2216,6 +2233,7 @@ int main(int argc, char **argv) {
++	// One short press of the power key starts the player from off.
++	quick_power_on();
++
+ 	// A start by the cable is the charging screen alone, until the power key is
+ 	// held: before anything else opens the display, the keys or the audio.
+ 	chargescreen_run_if_wanted();
+@@ -2216,6 +2235,7 @@ int main(int argc, char **argv) {
  	// audiobook and podcast pages read their switch and their wheels while
  	// they are built, and read before this they all say off, 0 minutes.
  	sleeptimer_init();
@@ -84410,14 +84395,6 @@ index 42bff82..be03757 100755
  
  	gui_init(&gui_cfg);
  
-@@ -2385,6 +2403,7 @@ int main(int argc, char **argv) {
- 	// not opened) poll() on a negative fd is exactly a timed sleep, and the
- 	// bridge timer polls fast in that case.
- 	watchdog_start();
-+	late_start();
- 
- 	printf("Entering main event loop...\n");
- 	while (running) {
 diff --git a/sonix-player/src/system/audio/audio.c b/sonix-player/src/system/audio/audio.c
 index ba96422..7e7e9dd 100644
 --- a/sonix-player/src/system/audio/audio.c
@@ -85773,3 +85750,175 @@ index 07f169e..1ea18e6 100644
      # File types, in the file manager and on the web page: one glyph per
      # family, at the size of the folder beside them.
      ("files-music.svg", "files_music", 32),
+diff --git a/sonix-player/src/gui/library/medialist.c b/sonix-player/src/gui/library/medialist.c
+index 561a42e..b388b3f 100644
+--- a/sonix-player/src/gui/library/medialist.c
++++ b/sonix-player/src/gui/library/medialist.c
+@@ -359,6 +359,9 @@ typedef struct {
+ 	// The red bin in the bottom corner, on the lists of tracks while
+ 	// "Allow deleting tracks" is on (see sel_delete_cb).
+ 	lv_obj_t *sel_delete_btn;
++	// A playlist with one row chosen: move it up or down a place (bottom left).
++	lv_obj_t *sel_up_btn;
++	lv_obj_t *sel_down_btn;
+ 	unsigned corner_shown;
+ 	int corner_slots;
+ } panel_t;
+@@ -1241,6 +1244,20 @@ static void show_if(lv_obj_t *obj, bool show) {
+ 
+ static void window_update(panel_t *p);
+ 
++// The arrows are up only while exactly one row of a playlist is chosen.
++static void move_arrows_update(panel_t *p) {
++	if (!p->sel_up_btn || !p->sel_down_btn) {
++		return;
++	}
++	bool on = p->selecting && p->kind == LIBRARY_LIST_PLAYLIST && p->playlist[0] && p->sel_count == 1;
++	show_if(p->sel_up_btn, on);
++	show_if(p->sel_down_btn, on);
++	if (on) {
++		lv_obj_move_foreground(p->sel_up_btn);
++		lv_obj_move_foreground(p->sel_down_btn);
++	}
++}
++
+ // Selection mode's buttons, four on every list: the queue first, close last,
+ // and in between what fits the list. A playlist trades "add to a playlist" for
+ // "take out of this one", the favourites trade the star for its removal.
+@@ -1259,8 +1276,10 @@ static void sel_buttons_show(panel_t *p, bool on) {
+ 		lv_obj_move_foreground(p->sel_delete_btn);
+ 		// Room under the last row while the bin is up, so that row can be
+ 		// scrolled clear of it.
+-		lv_obj_set_style_pad_bottom(p->list, bin ? p->cfg->padding + DELETE_FAB_SIZE + 12 : 0, 0);
+-		if (!bin) {
++		// A playlist needs the same room for its move arrows.
++		bool room = bin || (on && playlist);
++		lv_obj_set_style_pad_bottom(p->list, room ? p->cfg->padding + DELETE_FAB_SIZE + 12 : 0, 0);
++		if (!room) {
+ 			// The room gone, a list scrolled into it goes back to its end.
+ 			int limit = body_height(p) - lv_obj_get_height(p->list);
+ 			limit = limit > 0 ? limit : 0;
+@@ -1270,6 +1289,7 @@ static void sel_buttons_show(panel_t *p, bool on) {
+ 			}
+ 		}
+ 	}
++	move_arrows_update(p);
+ }
+ 
+ static void head_bar_update(panel_t *p);
+@@ -1292,6 +1312,12 @@ static void selection_stop(panel_t *p) {
+ 	settingsrow_title_corner_slots(p->title_label, p->cfg, p->corner_slots);
+ 	rows_update_selection(p);
+ 	head_bar_update(p);
++
++	// Each move was written as it was made; this only says so on the way out.
++	if (p->reorder_moved) {
++		p->reorder_moved = false;
++		toast_success("medialist_playlist_order_saved");
++	}
+ }
+ 
+ static void selection_start(panel_t *p) {
+@@ -1300,6 +1326,7 @@ static void selection_start(panel_t *p) {
+ 	}
+ 	play_menu_hide();
+ 	p->selecting = true;
++	p->reorder_moved = false;
+ 
+ 	p->corner_shown = 0;
+ 	int n = 0;
+@@ -1359,6 +1386,7 @@ static void selection_toggle(panel_t *p, row_t *row, int index) {
+ 	if (row) {
+ 		row_update_selection(p, row, name, path);
+ 	}
++	move_arrows_update(p);
+ }
+ 
+ static row_t *row_of_button(panel_t *p, lv_obj_t *button) {
+@@ -1405,6 +1433,75 @@ static void row_long_pressed_cb(lv_event_t *e) {
+ 
+ static void sel_close_cb(lv_event_t *e) { selection_stop(lv_event_get_user_data(e)); }
+ 
++// Moves the one chosen playlist entry a place up (-1) or down (+1), keeps it
++// chosen and keeps it in view.
++static void sel_move(panel_t *p, int step) {
++	if (!p->selecting || p->sel_count != 1 || !p->playlist[0]) {
++		return;
++	}
++	int from = p->sel[0].index;
++	int to = from + step;
++	if (from < 0 || from >= p->count || to < 0 || to >= p->count) {
++		return; // already at that end
++	}
++
++	char buf[16];
++	snprintf(buf, sizeof(buf), "#%d", to);
++	char *key = strdup(buf);
++	if (!key) {
++		return;
++	}
++	if (!library_playlist_move(p->playlist, from, to)) {
++		free(key);
++		toast_error("medialist_reorder_failed");
++		return;
++	}
++	free(p->sel[0].key);
++	p->sel[0].key = key;
++	p->sel[0].index = to;
++	p->reorder_moved = true;
++
++	int view = lv_obj_get_height(p->list) - (int)p->cfg->padding - DELETE_FAB_SIZE - 12;
++	int scroll = lv_obj_get_scroll_y(p->list);
++	if (row_y(p, to) < scroll) {
++		lv_obj_scroll_to_y(p->list, row_y(p, to), LV_ANIM_OFF);
++	} else if (row_y(p, to) + ROW_PITCH > scroll + view) {
++		lv_obj_scroll_to_y(p->list, row_y(p, to) + ROW_PITCH - view, LV_ANIM_OFF);
++	}
++
++	for (int i = 0; i < ROW_POOL; i++) {
++		p->rows[i].index = -1;
++	}
++	window_update(p);
++	rows_update_selection(p);
++}
++
++static void sel_up_cb(lv_event_t *e) { sel_move(lv_event_get_user_data(e), -1); }
++
++static void sel_down_cb(lv_event_t *e) { sel_move(lv_event_get_user_data(e), 1); }
++
++// One of the two round arrow buttons in the bottom left corner.
++static lv_obj_t *move_button(panel_t *p, const gui_config_t *cfg, const lv_image_dsc_t *glyph, lv_event_cb_t cb,
++							 int x) {
++	lv_obj_t *btn = lv_btn_create(p->screen);
++	lv_obj_set_size(btn, DELETE_FAB_SIZE, DELETE_FAB_SIZE);
++	lv_obj_set_style_radius(btn, LV_RADIUS_CIRCLE, 0);
++	lv_obj_add_style(btn, &theme_style_accent_bg, 0);
++	lv_obj_set_style_bg_opa(btn, LV_OPA_COVER, 0);
++	lv_obj_set_style_border_width(btn, 0, 0);
++	lv_obj_set_style_shadow_width(btn, 0, 0);
++	lv_obj_set_style_pad_all(btn, 0, 0);
++	lv_obj_align(btn, LV_ALIGN_BOTTOM_LEFT, x, -(int)cfg->padding - 6);
++	lv_obj_add_event_cb(btn, cb, LV_EVENT_CLICKED, p);
++	lv_obj_t *image = lv_image_create(btn);
++	lv_image_set_src(image, glyph);
++	lv_obj_set_style_image_recolor(image, lv_color_white(), 0);
++	lv_obj_set_style_image_recolor_opa(image, LV_OPA_COVER, 0);
++	lv_obj_center(image);
++	lv_obj_set_hidden(btn, true);
++	return btn;
++}
++
+ static int sel_by_index(const void *a, const void *b) {
+ 	const struct sel_item *x = a, *y = b;
+ 	return (x->index > y->index) - (x->index < y->index);
+@@ -3806,6 +3903,10 @@ static void build_panel(panel_t *p, gui_config_t *cfg, bool is_tracks, int slot_
+ 		lv_obj_set_style_image_recolor_opa(bin, LV_OPA_COVER, 0);
+ 		lv_obj_center(bin);
+ 		lv_obj_set_hidden(p->sel_delete_btn, true);
++
++		int left = (int)cfg->padding + 6;
++		p->sel_up_btn = move_button(p, cfg, &icon_chevron_up, sel_up_cb, left);
++		p->sel_down_btn = move_button(p, cfg, &icon_chevron_down, sel_down_cb, left + DELETE_FAB_SIZE + 16);
+ 	}
+ 	lv_obj_set_hidden(p->sel_queue_btn, true);
+ 	lv_obj_set_hidden(p->sel_fav_btn, true);
