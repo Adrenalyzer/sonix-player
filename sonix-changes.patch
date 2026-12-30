@@ -1,5 +1,5 @@
 diff --git a/FEATURES.md b/FEATURES.md
-index cfd8f8e..b1269d7 100644
+index cfd8f8e..9a93f70 100644
 --- a/FEATURES.md
 +++ b/FEATURES.md
 @@ -54,6 +54,7 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
@@ -10,17 +10,18 @@ index cfd8f8e..b1269d7 100644
  
  ## Now Playing
  
-@@ -77,7 +78,8 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
+@@ -77,7 +78,9 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
    > PEQ presets are `.txt` files in the `PEQ` folder of the card, in the Equalizer APO format.
  - **AutoEq** - type the name of your headphones and the player downloads their correction over Wi-Fi.
  - **MSEB** - the same sound tuning as the stock HiBy player, with 10 sliders (Temperature, Extended bass, Bass texture, Note thickness, Vocals, Female overtones, Male vocal, Female vocal, Instruments, Air).
 -- **Soundfield** - make the stereo image narrower (down to mono) or wider.
 +- **Soundfield** - make the stereo image narrower (down to mono) or wider, a hundredth at a time. It is part of MSEB: it is on when MSEB is on, sits at the top of the MSEB page, and is saved in MSEB's presets.
 +- **Virtual surround** - a light take on speakers in a room for headphones: off, low, medium or high. It is part of MSEB and saved in its presets.
++- **Warmth, Punch and Vocal focus** - off, low, medium or high each, part of MSEB like Virtual surround.
  - **Crossfeed** - mixes a bit of each channel into the other, like speakers do.
  - **Channel balance** and **Mono audio**.
  - The EQ, PEQ and MSEB also work on radio and streaming.
-@@ -165,14 +167,13 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
+@@ -165,14 +168,13 @@ This is everything Sonix Player can do today, on both the **R1** and the **R3 Pr
  
  ## Control centre and status bar
  
@@ -38,7 +39,7 @@ index cfd8f8e..b1269d7 100644
  - **In-line remote** - on wired headphones: one click play/pause, two clicks next, three clicks previous. USB-C headphones with buttons work too.
  - **Lock the buttons** with the screen off: volume down + power. The power button and the remote always work.
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
-index 82395c2..b3fb3e3 100644
+index 82395c2..b6dd311 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -129,7 +130,7 @@ index 82395c2..b3fb3e3 100644
  musicsettings_replay_gain = ReplayGain
  track = 曲目
  track_when_shuffled = 乱序播放时使用单曲增益
-@@ -342,6 +397,11 @@ equaliser = 均衡器
+@@ -342,6 +397,14 @@ equaliser = 均衡器
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = 声场
@@ -138,10 +139,13 @@ index 82395c2..b3fb3e3 100644
 +virtual_surround_low = 低
 +virtual_surround_medium = 中
 +virtual_surround_high = 高
++musicsettings_warmth = 暖度
++musicsettings_punch = 冲击力
++musicsettings_vocal_focus = 人声聚焦
  musicsettings_crossfeed = 交叉馈送
  fade = 淡入淡出
  musicsettings_mono_audio = 单声道音频
-@@ -972,6 +1032,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +1035,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -149,13 +153,13 @@ index 82395c2..b3fb3e3 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1422,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
-index a2548bd..e96c33b 100644
+index a2548bd..5ee4b01 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -246,7 +250,7 @@ index a2548bd..e96c33b 100644
  musicsettings_replay_gain = Replay gain
  track = Titel
  track_when_shuffled = Titellautstärke beim Mischen
-@@ -342,6 +397,11 @@ equaliser = Equalizer
+@@ -342,6 +397,14 @@ equaliser = Equalizer
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -255,10 +259,13 @@ index a2548bd..e96c33b 100644
 +virtual_surround_low = Niedrig
 +virtual_surround_medium = Mittel
 +virtual_surround_high = Hoch
++musicsettings_warmth = Wärme
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Stimmfokus
  musicsettings_crossfeed = Crossfeed
  fade = Überblendung
  musicsettings_mono_audio = Mono-Audio
-@@ -972,6 +1032,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +1035,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -266,13 +273,13 @@ index a2548bd..e96c33b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1425,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
-index 3dc3870..69f114c 100644
+index 3dc3870..4e91f54 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,28 @@ right = Right
@@ -363,7 +370,7 @@ index 3dc3870..69f114c 100644
  musicsettings_replay_gain = Replay gain
  track = Track
  track_when_shuffled = Track when shuffled
-@@ -342,6 +397,11 @@ equaliser = Equaliser
+@@ -342,6 +397,14 @@ equaliser = Equaliser
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -372,10 +379,13 @@ index 3dc3870..69f114c 100644
 +virtual_surround_low = Low
 +virtual_surround_medium = Medium
 +virtual_surround_high = High
++musicsettings_warmth = Warmth
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Vocal focus
  musicsettings_crossfeed = Crossfeed
  fade = Fade
  musicsettings_mono_audio = Mono audio
-@@ -972,6 +1032,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +1035,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -383,13 +393,13 @@ index 3dc3870..69f114c 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
-index d5ed2d9..be2aa2b 100644
+index d5ed2d9..142c6bb 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,28 @@ right = Derecha
@@ -480,7 +490,7 @@ index d5ed2d9..be2aa2b 100644
  musicsettings_replay_gain = Replay gain
  track = Pista
  track_when_shuffled = Unificación de volumen de pistas en modo aleatori
-@@ -342,6 +397,11 @@ equaliser = Ecualizador
+@@ -342,6 +397,14 @@ equaliser = Ecualizador
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -489,10 +499,13 @@ index d5ed2d9..be2aa2b 100644
 +virtual_surround_low = Bajo
 +virtual_surround_medium = Medio
 +virtual_surround_high = Alto
++musicsettings_warmth = Calidez
++musicsettings_punch = Pegada
++musicsettings_vocal_focus = Realce de voz
  musicsettings_crossfeed = Crossfeed
  fade = Fundido
  musicsettings_mono_audio = Audio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +1035,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -500,13 +513,13 @@ index d5ed2d9..be2aa2b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
-index 47402bc..4d2b1e6 100644
+index 47402bc..0eed219 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,28 @@ right = Droite
@@ -597,7 +610,7 @@ index 47402bc..4d2b1e6 100644
  musicsettings_replay_gain = Replay gain
  track = Piste
  track_when_shuffled = Gain par piste en lecture aléatoire
-@@ -342,6 +397,11 @@ equaliser = Égaliseur
+@@ -342,6 +397,14 @@ equaliser = Égaliseur
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -606,10 +619,13 @@ index 47402bc..4d2b1e6 100644
 +virtual_surround_low = Faible
 +virtual_surround_medium = Moyen
 +virtual_surround_high = Fort
++musicsettings_warmth = Chaleur
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Mise en avant de la voix
  musicsettings_crossfeed = Crossfeed
  fade = Fondu
  musicsettings_mono_audio = Audio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +1035,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -617,13 +633,13 @@ index 47402bc..4d2b1e6 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
-index 6ffc941..4907ce1 100644
+index 6ffc941..c8896d6 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,28 @@ right = Destra
@@ -714,7 +730,7 @@ index 6ffc941..4907ce1 100644
  musicsettings_replay_gain = Replay gain
  track = Traccia
  track_when_shuffled = Guadagno traccia se casuale
-@@ -342,6 +397,11 @@ equaliser = Equalizzatore
+@@ -342,6 +397,14 @@ equaliser = Equalizzatore
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -723,10 +739,13 @@ index 6ffc941..4907ce1 100644
 +virtual_surround_low = Basso
 +virtual_surround_medium = Medio
 +virtual_surround_high = Alto
++musicsettings_warmth = Calore
++musicsettings_punch = Impatto
++musicsettings_vocal_focus = Risalto voce
  musicsettings_crossfeed = Crossfeed
  fade = Dissolvenza
  musicsettings_mono_audio = Audio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +1035,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -734,13 +753,13 @@ index 6ffc941..4907ce1 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
-index 9261005..248c555 100644
+index 9261005..d0fdbec 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -831,7 +850,7 @@ index 9261005..248c555 100644
  musicsettings_replay_gain = リプレイゲイン
  track = 曲
  track_when_shuffled = シャッフル時は曲
-@@ -342,6 +397,11 @@ equaliser = イコライザー
+@@ -342,6 +397,14 @@ equaliser = イコライザー
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = 音場
@@ -840,10 +859,13 @@ index 9261005..248c555 100644
 +virtual_surround_low = 弱
 +virtual_surround_medium = 中
 +virtual_surround_high = 強
++musicsettings_warmth = 温かみ
++musicsettings_punch = パンチ
++musicsettings_vocal_focus = ボーカル強調
  musicsettings_crossfeed = クロスフィード
  fade = フェード
  musicsettings_mono_audio = モノラル音声
-@@ -972,6 +1032,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +1035,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -851,13 +873,13 @@ index 9261005..248c555 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1422,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1425,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
-index 3d34378..d451632 100644
+index 3d34378..9664824 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -948,7 +970,7 @@ index 3d34378..d451632 100644
  musicsettings_replay_gain = Replay Gain
  track = Track
  track_when_shuffled = Track bij willekeurig afspelen
-@@ -342,6 +397,11 @@ equaliser = Equalizer
+@@ -342,6 +397,14 @@ equaliser = Equalizer
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Geluidsveld
@@ -957,10 +979,13 @@ index 3d34378..d451632 100644
 +virtual_surround_low = Laag
 +virtual_surround_medium = Middel
 +virtual_surround_high = Hoog
++musicsettings_warmth = Warmte
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Stemfocus
  musicsettings_crossfeed = Crossfeed
  fade = Fade
  musicsettings_mono_audio = Mono-audio
-@@ -972,6 +1032,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +1035,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -968,13 +993,13 @@ index 3d34378..d451632 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
-index 72f0671..3acc9b0 100644
+index 72f0671..bca22c7 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,28 @@ right = Prawo
@@ -1065,7 +1090,7 @@ index 72f0671..3acc9b0 100644
  musicsettings_replay_gain = ReplayGain
  track = Utwór
  track_when_shuffled = Utwór przy losowym
-@@ -342,6 +397,11 @@ equaliser = Korektor
+@@ -342,6 +397,14 @@ equaliser = Korektor
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -1074,10 +1099,13 @@ index 72f0671..3acc9b0 100644
 +virtual_surround_low = Niski
 +virtual_surround_medium = Średni
 +virtual_surround_high = Wysoki
++musicsettings_warmth = Ciepło
++musicsettings_punch = Uderzenie
++musicsettings_vocal_focus = Uwydatnienie wokalu
  musicsettings_crossfeed = Crossfeed
  fade = Przenikanie
  musicsettings_mono_audio = Dźwięk mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +1035,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -1085,13 +1113,13 @@ index 72f0671..3acc9b0 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index ee7c34f..4b4a2e8 100644
+index ee7c34f..52e6003 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,28 @@ right = Direita
@@ -1182,7 +1210,7 @@ index ee7c34f..4b4a2e8 100644
  musicsettings_replay_gain = ReplayGain
  track = Faixa
  track_when_shuffled = Faixa ao aleatorizar
-@@ -342,6 +397,11 @@ equaliser = Equalizador
+@@ -342,6 +397,14 @@ equaliser = Equalizador
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Campo sonoro
@@ -1191,10 +1219,13 @@ index ee7c34f..4b4a2e8 100644
 +virtual_surround_low = Baixo
 +virtual_surround_medium = Médio
 +virtual_surround_high = Alto
++musicsettings_warmth = Calor
++musicsettings_punch = Impacto
++musicsettings_vocal_focus = Foco vocal
  musicsettings_crossfeed = Crossfeed
  fade = Esvanecimento
  musicsettings_mono_audio = Áudio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +1035,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -1202,13 +1233,13 @@ index ee7c34f..4b4a2e8 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
-index d6a454d..f9a7d81 100644
+index d6a454d..27dc97d 100644
 --- a/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R1/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
@@ -1303,7 +1334,7 @@ index d6a454d..f9a7d81 100644
  musicsettings_replay_gain = Replay Gain
  track = Трек
  track_when_shuffled = Усиление трека при случайном воспр.
-@@ -342,6 +397,11 @@ equaliser = Эквалайзер
+@@ -342,6 +397,14 @@ equaliser = Эквалайзер
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Звуковое поле
@@ -1312,10 +1343,13 @@ index d6a454d..f9a7d81 100644
 +virtual_surround_low = Низкий
 +virtual_surround_medium = Средний
 +virtual_surround_high = Высокий
++musicsettings_warmth = Теплота
++musicsettings_punch = Панч
++musicsettings_vocal_focus = Акцент на вокал
  musicsettings_crossfeed = Кроссфид
  fade = Затухание
  musicsettings_mono_audio = Моно-звук
-@@ -972,6 +1032,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +1035,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -1323,13 +1357,13 @@ index d6a454d..f9a7d81 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 7946970..bd8a82a 100644
+index 7946970..e90b71f 100644
 --- "a/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R1/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,28 @@ right = Vpravo
@@ -1420,7 +1454,7 @@ index 7946970..bd8a82a 100644
  musicsettings_replay_gain = Replay Gain
  track = Skladba
  track_when_shuffled = Skladba při náhodném pořadí
-@@ -342,6 +397,11 @@ equaliser = Ekvalizér
+@@ -342,6 +397,14 @@ equaliser = Ekvalizér
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Zvukové pole
@@ -1429,10 +1463,13 @@ index 7946970..bd8a82a 100644
 +virtual_surround_low = Nízký
 +virtual_surround_medium = Střední
 +virtual_surround_high = Vysoký
++musicsettings_warmth = Teplo
++musicsettings_punch = Důraz
++musicsettings_vocal_focus = Zvýraznění hlasu
  musicsettings_crossfeed = Crossfeed
  fade = Prolínání
  musicsettings_mono_audio = Mono zvuk
-@@ -972,6 +1032,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +1035,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -1440,13 +1477,13 @@ index 7946970..bd8a82a 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
 +quickpanel_power_off = Vypnout
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
-index 50fd6f0..3d3d055 100644
+index 50fd6f0..9d22813 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Chinese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -1537,7 +1574,7 @@ index 50fd6f0..3d3d055 100644
  musicsettings_replay_gain = ReplayGain
  track = 曲目
  track_when_shuffled = 乱序播放时使用单曲增益
-@@ -342,6 +397,11 @@ equaliser = 均衡器
+@@ -342,6 +397,14 @@ equaliser = 均衡器
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = 声场
@@ -1546,10 +1583,13 @@ index 50fd6f0..3d3d055 100644
 +virtual_surround_low = 低
 +virtual_surround_medium = 中
 +virtual_surround_high = 高
++musicsettings_warmth = 暖度
++musicsettings_punch = 冲击力
++musicsettings_vocal_focus = 人声聚焦
  musicsettings_crossfeed = 交叉馈送
  fade = 淡入淡出
  musicsettings_mono_audio = 单声道音频
-@@ -972,6 +1032,7 @@ keymap_previous_track = 上一曲
+@@ -972,6 +1035,7 @@ keymap_previous_track = 上一曲
  keymap_next_track = 下一曲
  keymap_volume_up = 音量加
  keymap_volume_down = 音量减
@@ -1557,13 +1597,13 @@ index 50fd6f0..3d3d055 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = 播客目录没有响应。
-@@ -1361,3 +1422,4 @@ setupwifi_title = 连接 Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = 连接 Wi-Fi
  setupwifi_note = 连接后，播放器可以自动设置日期和时间。
  setupwifi_skip = 跳过
  setupwifi_connecting = 正在连接 %s...
 +quickpanel_power_off = 关机
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
-index 469035d..5038edb 100644
+index 469035d..cd52552 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Deutsch.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -1654,7 +1694,7 @@ index 469035d..5038edb 100644
  musicsettings_replay_gain = Replay gain
  track = Titel
  track_when_shuffled = Titellautstärke beim Mischen
-@@ -342,6 +397,11 @@ equaliser = Equalizer
+@@ -342,6 +397,14 @@ equaliser = Equalizer
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -1663,10 +1703,13 @@ index 469035d..5038edb 100644
 +virtual_surround_low = Niedrig
 +virtual_surround_medium = Mittel
 +virtual_surround_high = Hoch
++musicsettings_warmth = Wärme
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Stimmfokus
  musicsettings_crossfeed = Crossfeed
  fade = Überblendung
  musicsettings_mono_audio = Mono-Audio
-@@ -972,6 +1032,7 @@ keymap_previous_track = Vorheriger Titel
+@@ -972,6 +1035,7 @@ keymap_previous_track = Vorheriger Titel
  keymap_next_track = Nächster Titel
  keymap_volume_up = Lauter
  keymap_volume_down = Leiser
@@ -1674,13 +1717,13 @@ index 469035d..5038edb 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Das Podcast-Verzeichnis antwortet nicht.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Mit WLAN verbinden
+@@ -1361,3 +1425,4 @@ setupwifi_title = Mit WLAN verbinden
  setupwifi_note = Verbunden kann der Player Datum und Uhrzeit selbst einstellen.
  setupwifi_skip = Überspringen
  setupwifi_connecting = Verbinde mit %s...
 +quickpanel_power_off = Ausschalten
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
-index 32636ac..cdb4646 100644
+index 32636ac..48eaf6a 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/English.ini
 @@ -24,9 +24,28 @@ right = Right
@@ -1771,7 +1814,7 @@ index 32636ac..cdb4646 100644
  musicsettings_replay_gain = Replay gain
  track = Track
  track_when_shuffled = Track when shuffled
-@@ -342,6 +397,11 @@ equaliser = Equaliser
+@@ -342,6 +397,14 @@ equaliser = Equaliser
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -1780,10 +1823,13 @@ index 32636ac..cdb4646 100644
 +virtual_surround_low = Low
 +virtual_surround_medium = Medium
 +virtual_surround_high = High
++musicsettings_warmth = Warmth
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Vocal focus
  musicsettings_crossfeed = Crossfeed
  fade = Fade
  musicsettings_mono_audio = Mono audio
-@@ -972,6 +1032,7 @@ keymap_previous_track = Previous track
+@@ -972,6 +1035,7 @@ keymap_previous_track = Previous track
  keymap_next_track = Next track
  keymap_volume_up = Volume up
  keymap_volume_down = Volume down
@@ -1791,13 +1837,13 @@ index 32636ac..cdb4646 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = The podcast directory is not answering.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Connect to Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Connect to Wi-Fi
  setupwifi_note = Once connected, the player can set the date and time by itself.
  setupwifi_skip = Skip
  setupwifi_connecting = Connecting to %s...
 +quickpanel_power_off = Power off
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
-index e42f294..b7cd5d5 100644
+index e42f294..b6e2636 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Espa\303\261ol.ini"
 @@ -24,9 +24,28 @@ right = Derecha
@@ -1888,7 +1934,7 @@ index e42f294..b7cd5d5 100644
  musicsettings_replay_gain = Replay gain
  track = Pista
  track_when_shuffled = Unificación de volumen de pistas en modo aleatori
-@@ -342,6 +397,11 @@ equaliser = Ecualizador
+@@ -342,6 +397,14 @@ equaliser = Ecualizador
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -1897,10 +1943,13 @@ index e42f294..b7cd5d5 100644
 +virtual_surround_low = Bajo
 +virtual_surround_medium = Medio
 +virtual_surround_high = Alto
++musicsettings_warmth = Calidez
++musicsettings_punch = Pegada
++musicsettings_vocal_focus = Realce de voz
  musicsettings_crossfeed = Crossfeed
  fade = Fundido
  musicsettings_mono_audio = Audio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Pista anterior
+@@ -972,6 +1035,7 @@ keymap_previous_track = Pista anterior
  keymap_next_track = Pista siguiente
  keymap_volume_up = Subir el volumen
  keymap_volume_down = Bajar el volumen
@@ -1908,13 +1957,13 @@ index e42f294..b7cd5d5 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = El catálogo de podcasts no responde.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Conéctate al Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Conéctate al Wi-Fi
  setupwifi_note = Una vez conectado, el reproductor puede ajustar la fecha y la hora por sí solo.
  setupwifi_skip = Omitir
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Apagar
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
-index fd06ab6..5ac1127 100644
+index fd06ab6..c080d36 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Fran\303\247ais.ini"
 @@ -24,9 +24,28 @@ right = Droite
@@ -2005,7 +2054,7 @@ index fd06ab6..5ac1127 100644
  musicsettings_replay_gain = Replay gain
  track = Piste
  track_when_shuffled = Gain par piste en lecture aléatoire
-@@ -342,6 +397,11 @@ equaliser = Égaliseur
+@@ -342,6 +397,14 @@ equaliser = Égaliseur
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -2014,10 +2063,13 @@ index fd06ab6..5ac1127 100644
 +virtual_surround_low = Faible
 +virtual_surround_medium = Moyen
 +virtual_surround_high = Fort
++musicsettings_warmth = Chaleur
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Mise en avant de la voix
  musicsettings_crossfeed = Crossfeed
  fade = Fondu
  musicsettings_mono_audio = Audio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Piste précédente
+@@ -972,6 +1035,7 @@ keymap_previous_track = Piste précédente
  keymap_next_track = Piste suivante
  keymap_volume_up = Monter le volume
  keymap_volume_down = Baisser le volume
@@ -2025,13 +2077,13 @@ index fd06ab6..5ac1127 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = L'annuaire des podcasts ne répond pas.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Connexion au Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Connexion au Wi-Fi
  setupwifi_note = Une fois connecté, le lecteur peut régler la date et l'heure tout seul.
  setupwifi_skip = Passer
  setupwifi_connecting = Connexion à %s...
 +quickpanel_power_off = Éteindre
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
-index 2d79a0a..80a330b 100644
+index 2d79a0a..d810f52 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Italiano.ini
 @@ -24,9 +24,28 @@ right = Destra
@@ -2122,7 +2174,7 @@ index 2d79a0a..80a330b 100644
  musicsettings_replay_gain = Replay gain
  track = Traccia
  track_when_shuffled = Guadagno traccia se casuale
-@@ -342,6 +397,11 @@ equaliser = Equalizzatore
+@@ -342,6 +397,14 @@ equaliser = Equalizzatore
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -2131,10 +2183,13 @@ index 2d79a0a..80a330b 100644
 +virtual_surround_low = Basso
 +virtual_surround_medium = Medio
 +virtual_surround_high = Alto
++musicsettings_warmth = Calore
++musicsettings_punch = Impatto
++musicsettings_vocal_focus = Risalto voce
  musicsettings_crossfeed = Crossfeed
  fade = Dissolvenza
  musicsettings_mono_audio = Audio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Brano precedente
+@@ -972,6 +1035,7 @@ keymap_previous_track = Brano precedente
  keymap_next_track = Brano successivo
  keymap_volume_up = Alza il volume
  keymap_volume_down = Abbassa il volume
@@ -2142,13 +2197,13 @@ index 2d79a0a..80a330b 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Il catalogo dei podcast non risponde.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Connettiti al Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Connettiti al Wi-Fi
  setupwifi_note = Una volta connesso, il lettore può impostare data e ora da solo.
  setupwifi_skip = Salta
  setupwifi_connecting = Connessione a %s...
 +quickpanel_power_off = Spegni
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
-index b2f5662..7d33250 100644
+index b2f5662..de11b5b 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Japanese.ini
 @@ -24,9 +24,28 @@ right = 右
@@ -2239,7 +2294,7 @@ index b2f5662..7d33250 100644
  musicsettings_replay_gain = リプレイゲイン
  track = 曲
  track_when_shuffled = シャッフル時は曲
-@@ -342,6 +397,11 @@ equaliser = イコライザー
+@@ -342,6 +397,14 @@ equaliser = イコライザー
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = 音場
@@ -2248,10 +2303,13 @@ index b2f5662..7d33250 100644
 +virtual_surround_low = 弱
 +virtual_surround_medium = 中
 +virtual_surround_high = 強
++musicsettings_warmth = 温かみ
++musicsettings_punch = パンチ
++musicsettings_vocal_focus = ボーカル強調
  musicsettings_crossfeed = クロスフィード
  fade = フェード
  musicsettings_mono_audio = モノラル音声
-@@ -972,6 +1032,7 @@ keymap_previous_track = 前の曲へ
+@@ -972,6 +1035,7 @@ keymap_previous_track = 前の曲へ
  keymap_next_track = 次の曲へ
  keymap_volume_up = 音量＋
  keymap_volume_down = 音量－
@@ -2259,13 +2317,13 @@ index b2f5662..7d33250 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = サーバーが応答していません
-@@ -1361,3 +1422,4 @@ setupwifi_title = Wi-Fiに接続
+@@ -1361,3 +1425,4 @@ setupwifi_title = Wi-Fiに接続
  setupwifi_note = 接続すると、日付と時刻が自動で設定されます。
  setupwifi_skip = スキップ
  setupwifi_connecting = %sに接続中…
 +quickpanel_power_off = 電源オフ
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
-index b08b489..310f6e8 100644
+index b08b489..07e1a01 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Nederlands.ini
 @@ -24,9 +24,28 @@ right = Rechts
@@ -2356,7 +2414,7 @@ index b08b489..310f6e8 100644
  musicsettings_replay_gain = Replay Gain
  track = Track
  track_when_shuffled = Track bij willekeurig afspelen
-@@ -342,6 +397,11 @@ equaliser = Equalizer
+@@ -342,6 +397,14 @@ equaliser = Equalizer
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Geluidsveld
@@ -2365,10 +2423,13 @@ index b08b489..310f6e8 100644
 +virtual_surround_low = Laag
 +virtual_surround_medium = Middel
 +virtual_surround_high = Hoog
++musicsettings_warmth = Warmte
++musicsettings_punch = Punch
++musicsettings_vocal_focus = Stemfocus
  musicsettings_crossfeed = Crossfeed
  fade = Fade
  musicsettings_mono_audio = Mono-audio
-@@ -972,6 +1032,7 @@ keymap_previous_track = Vorige track
+@@ -972,6 +1035,7 @@ keymap_previous_track = Vorige track
  keymap_next_track = Volgende track
  keymap_volume_up = Volume omhoog
  keymap_volume_down = Volume omlaag
@@ -2376,13 +2437,13 @@ index b08b489..310f6e8 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = De podcastmap antwoordt niet.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Verbinden met wifi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Verbinden met wifi
  setupwifi_note = Eenmaal verbonden kan de speler datum en tijd zelf instellen.
  setupwifi_skip = Overslaan
  setupwifi_connecting = Verbinden met %s...
 +quickpanel_power_off = Uitschakelen
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
-index 9768b6e..e39b337 100644
+index 9768b6e..b79db7f 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Polski.ini
 @@ -24,9 +24,28 @@ right = Prawo
@@ -2473,7 +2534,7 @@ index 9768b6e..e39b337 100644
  musicsettings_replay_gain = ReplayGain
  track = Utwór
  track_when_shuffled = Utwór przy losowym
-@@ -342,6 +397,11 @@ equaliser = Korektor
+@@ -342,6 +397,14 @@ equaliser = Korektor
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Soundfield
@@ -2482,10 +2543,13 @@ index 9768b6e..e39b337 100644
 +virtual_surround_low = Niski
 +virtual_surround_medium = Średni
 +virtual_surround_high = Wysoki
++musicsettings_warmth = Ciepło
++musicsettings_punch = Uderzenie
++musicsettings_vocal_focus = Uwydatnienie wokalu
  musicsettings_crossfeed = Crossfeed
  fade = Przenikanie
  musicsettings_mono_audio = Dźwięk mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Poprzedni utwór
+@@ -972,6 +1035,7 @@ keymap_previous_track = Poprzedni utwór
  keymap_next_track = Następny utwór
  keymap_volume_up = Głośniej
  keymap_volume_down = Ciszej
@@ -2493,13 +2557,13 @@ index 9768b6e..e39b337 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Katalog podcastów nie odpowiada.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Połącz z Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Połącz z Wi-Fi
  setupwifi_note = Po połączeniu odtwarzacz sam ustawi datę i godzinę.
  setupwifi_skip = Pomiń
  setupwifi_connecting = Łączenie z %s...
 +quickpanel_power_off = Wyłącz
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"
-index b7afe1e..e19c8ee 100644
+index b7afe1e..001ac3e 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Portugu\303\252s BR.ini"	
 @@ -24,9 +24,28 @@ right = Direita
@@ -2590,7 +2654,7 @@ index b7afe1e..e19c8ee 100644
  musicsettings_replay_gain = ReplayGain
  track = Faixa
  track_when_shuffled = Faixa ao aleatorizar
-@@ -342,6 +397,11 @@ equaliser = Equalizador
+@@ -342,6 +397,14 @@ equaliser = Equalizador
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Campo sonoro
@@ -2599,10 +2663,13 @@ index b7afe1e..e19c8ee 100644
 +virtual_surround_low = Baixo
 +virtual_surround_medium = Médio
 +virtual_surround_high = Alto
++musicsettings_warmth = Calor
++musicsettings_punch = Impacto
++musicsettings_vocal_focus = Foco vocal
  musicsettings_crossfeed = Crossfeed
  fade = Esvanecimento
  musicsettings_mono_audio = Áudio mono
-@@ -972,6 +1032,7 @@ keymap_previous_track = Faixa anterior
+@@ -972,6 +1035,7 @@ keymap_previous_track = Faixa anterior
  keymap_next_track = Próxima faixa
  keymap_volume_up = Aumentar volume
  keymap_volume_down = Diminuir volume
@@ -2610,13 +2677,13 @@ index b7afe1e..e19c8ee 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = O diretório de podcasts não está respondendo.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Conecte-se ao Wi-Fi
  setupwifi_note = Conectado, o player pode definir a data e a hora sozinho.
  setupwifi_skip = Pular
  setupwifi_connecting = Conectando a %s...
 +quickpanel_power_off = Desligar
 diff --git a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
-index d12591e..2fa64e9 100644
+index d12591e..d3f2e44 100644
 --- a/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 +++ b/sonix-packer/assets/R3PII/usr/resource/sonix/language/Russian.ini
 @@ -20,6 +20,24 @@ appearance_clock_position = Положение часов
@@ -2711,7 +2778,7 @@ index d12591e..2fa64e9 100644
  musicsettings_replay_gain = Replay Gain
  track = Трек
  track_when_shuffled = Усиление трека при случайном воспр.
-@@ -342,6 +397,11 @@ equaliser = Эквалайзер
+@@ -342,6 +397,14 @@ equaliser = Эквалайзер
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Звуковое поле
@@ -2720,10 +2787,13 @@ index d12591e..2fa64e9 100644
 +virtual_surround_low = Низкий
 +virtual_surround_medium = Средний
 +virtual_surround_high = Высокий
++musicsettings_warmth = Теплота
++musicsettings_punch = Панч
++musicsettings_vocal_focus = Акцент на вокал
  musicsettings_crossfeed = Кроссфид
  fade = Затухание
  musicsettings_mono_audio = Моно-звук
-@@ -972,6 +1032,7 @@ keymap_previous_track = Предыдущий трек
+@@ -972,6 +1035,7 @@ keymap_previous_track = Предыдущий трек
  keymap_next_track = Следующий трек
  keymap_volume_up = Громкость +
  keymap_volume_down = Громкость −
@@ -2731,13 +2801,13 @@ index d12591e..2fa64e9 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Каталог подкастов не отвечает.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Подключение к Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Подключение к Wi-Fi
  setupwifi_note = После подключения плеер сам установит дату и время.
  setupwifi_skip = Пропустить
  setupwifi_connecting = Подключение к %s...
 +quickpanel_power_off = Выключить
 diff --git "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini" "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
-index 09c3fb9..7ddd1c8 100644
+index 09c3fb9..edd7ccc 100644
 --- "a/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 +++ "b/sonix-packer/assets/R3PII/usr/resource/sonix/language/\304\214e\305\241tina.ini"
 @@ -24,9 +24,28 @@ right = Vpravo
@@ -2828,7 +2898,7 @@ index 09c3fb9..7ddd1c8 100644
  musicsettings_replay_gain = Replay Gain
  track = Skladba
  track_when_shuffled = Skladba při náhodném pořadí
-@@ -342,6 +397,11 @@ equaliser = Ekvalizér
+@@ -342,6 +397,14 @@ equaliser = Ekvalizér
  peq = PEQ
  mseb = MSEB
  musicsettings_soundfield = Zvukové pole
@@ -2837,10 +2907,13 @@ index 09c3fb9..7ddd1c8 100644
 +virtual_surround_low = Nízký
 +virtual_surround_medium = Střední
 +virtual_surround_high = Vysoký
++musicsettings_warmth = Teplo
++musicsettings_punch = Důraz
++musicsettings_vocal_focus = Zvýraznění hlasu
  musicsettings_crossfeed = Crossfeed
  fade = Prolínání
  musicsettings_mono_audio = Mono zvuk
-@@ -972,6 +1032,7 @@ keymap_previous_track = Předchozí skladba
+@@ -972,6 +1035,7 @@ keymap_previous_track = Předchozí skladba
  keymap_next_track = Další skladba
  keymap_volume_up = Zvýšit hlasitost
  keymap_volume_down = Snížit hlasitost
@@ -2848,7 +2921,7 @@ index 09c3fb9..7ddd1c8 100644
  
  ; --- podcast.c
  podcast_the_podcast_directory_is_not_answering = Adresář podcastů neodpovídá.
-@@ -1361,3 +1422,4 @@ setupwifi_title = Připojení k Wi-Fi
+@@ -1361,3 +1425,4 @@ setupwifi_title = Připojení k Wi-Fi
  setupwifi_note = Po připojení si přehrávač nastaví datum a čas sám.
  setupwifi_skip = Přeskočit
  setupwifi_connecting = Připojování k %s...
@@ -3912,7 +3985,7 @@ index c38dd38..d8bf2bb 100755
 +	theme_register_refresh(sync_controls);
  }
 diff --git a/sonix-player/src/gui/settings/musicsettings.c b/sonix-player/src/gui/settings/musicsettings.c
-index 7289816..d18ea24 100755
+index 7289816..45a358f 100755
 --- a/sonix-player/src/gui/settings/musicsettings.c
 +++ b/sonix-player/src/gui/settings/musicsettings.c
 @@ -26,6 +26,7 @@
@@ -3923,7 +3996,7 @@ index 7289816..d18ea24 100755
  #include "src/system/audio/audio.h"
  #include "src/system/bluetooth/bluetooth.h"
  #include "src/system/audio/eq.h"
-@@ -170,6 +171,10 @@ static lv_obj_t *mseb_screen;
+@@ -170,6 +171,12 @@ static lv_obj_t *mseb_screen;
  static lv_obj_t *mseb_enable_switch;
  static lv_obj_t *mseb_sliders[MSEB_BANDS];
  static lv_obj_t *mseb_values[MSEB_BANDS];
@@ -3931,13 +4004,25 @@ index 7289816..d18ea24 100755
 +static lv_obj_t *mseb_stage_slider, *mseb_stage_value;
 +// Virtual surround, under it: a stepped slider, off to high.
 +static lv_obj_t *mseb_surround_slider, *mseb_surround_value;
++// Warmth, punch and vocal focus, the same kind of slider, under that.
++static lv_obj_t *mseb_tone_slider[TONE_COUNT], *mseb_tone_value[TONE_COUNT];
  
  static lv_obj_t *mseb_reset_btn;
  static lv_obj_t *eq_reset_btn;
-@@ -192,6 +197,20 @@ static void reset_button_enabled(lv_obj_t *btn, bool enabled) {
+@@ -192,6 +199,30 @@ static void reset_button_enabled(lv_obj_t *btn, bool enabled) {
  }
  
  static void mseb_apply_sliders_enabled(bool enabled) {
++	for (int t = 0; t < TONE_COUNT; t++) {
++		if (!mseb_tone_slider[t]) {
++			continue;
++		}
++		if (enabled) {
++			lv_obj_remove_state(mseb_tone_slider[t], LV_STATE_DISABLED);
++		} else {
++			lv_obj_add_state(mseb_tone_slider[t], LV_STATE_DISABLED);
++		}
++	}
 +	if (mseb_surround_slider) {
 +		if (enabled) {
 +			lv_obj_remove_state(mseb_surround_slider, LV_STATE_DISABLED);
@@ -3955,7 +4040,7 @@ index 7289816..d18ea24 100755
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		if (!mseb_sliders[i]) {
  			continue;
-@@ -222,12 +241,46 @@ static void mseb_slider_cb(lv_event_t *e) {
+@@ -222,12 +253,60 @@ static void mseb_slider_cb(lv_event_t *e) {
  	lv_label_set_text_fmt(mseb_values[band], "%+d", value);
  }
  
@@ -3976,10 +4061,24 @@ index 7289816..d18ea24 100755
 +	mseb_stage_set_label(soundfield_get_width());
 +}
 +
-+static void mseb_surround_set_label(void) {
++static const char *mseb_step_name(int level) {
 +	static const char *const names[SURROUND_LEVELS] = {"virtual_surround_off", "virtual_surround_low",
 +													   "virtual_surround_medium", "virtual_surround_high"};
-+	lv_label_set_text(mseb_surround_value, tr(names[surround_get_level()]));
++	return tr(names[level]);
++}
++
++static void mseb_surround_set_label(void) {
++	lv_label_set_text(mseb_surround_value, mseb_step_name(surround_get_level()));
++}
++
++static void mseb_tone_set_label(int t) {
++	lv_label_set_text(mseb_tone_value[t], mseb_step_name(tone_get_level(t)));
++}
++
++static void mseb_tone_slider_cb(lv_event_t *e) {
++	int t = (int)(intptr_t)lv_event_get_user_data(e);
++	tone_set_level(t, (int)lv_slider_get_value(mseb_tone_slider[t]));
++	mseb_tone_set_label(t);
 +}
 +
 +static void mseb_surround_slider_cb(lv_event_t *e) {
@@ -4002,7 +4101,7 @@ index 7289816..d18ea24 100755
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		theme_apply_slider_knob(mseb_sliders[i]);
  		if (mseb_sliders[i]) {
-@@ -312,72 +365,6 @@ static void build_fade_page(gui_config_t *cfg) {
+@@ -312,72 +391,6 @@ static void build_fade_page(gui_config_t *cfg) {
  	switcher_attach_back_gesture(fade_screen);
  }
  
@@ -4075,10 +4174,16 @@ index 7289816..d18ea24 100755
  // ---------------------------------------------------------------------------
  // Crossfeed -- the engine is in eq.c, this is its page.
  //
-@@ -840,6 +827,14 @@ static void eq_open_settings_cb(lv_event_t *e) {
+@@ -840,6 +853,20 @@ static void eq_open_settings_cb(lv_event_t *e) {
  // Puts every MSEB slider where the engine's values are -- after a reset, a
  // preset, or a change of range (whose ends have just moved).
  static void refresh_mseb_sliders_values(void) {
++	for (int t = 0; t < TONE_COUNT; t++) {
++		if (mseb_tone_slider[t]) {
++			lv_slider_set_value(mseb_tone_slider[t], tone_get_level(t), LV_ANIM_OFF);
++			mseb_tone_set_label(t);
++		}
++	}
 +	if (mseb_surround_slider) {
 +		lv_slider_set_value(mseb_surround_slider, surround_get_level(), LV_ANIM_OFF);
 +		mseb_surround_set_label();
@@ -4090,7 +4195,7 @@ index 7289816..d18ea24 100755
  	int range = mseb_get_range();
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		if (!mseb_sliders[i]) {
-@@ -851,6 +846,67 @@ static void refresh_mseb_sliders_values(void) {
+@@ -851,6 +878,67 @@ static void refresh_mseb_sliders_values(void) {
  	}
  }
  
@@ -4158,7 +4263,7 @@ index 7289816..d18ea24 100755
  static void build_mseb_page(gui_config_t *cfg) {
  	mseb_screen = lv_obj_create(NULL);
  	lv_obj_t *container = settingsrow_page(mseb_screen, cfg, "mseb");
-@@ -860,70 +916,33 @@ static void build_mseb_page(gui_config_t *cfg) {
+@@ -860,70 +948,44 @@ static void build_mseb_page(gui_config_t *cfg) {
  		lv_obj_add_state(mseb_enable_switch, LV_STATE_CHECKED);
  	}
  
@@ -4176,6 +4281,17 @@ index 7289816..d18ea24 100755
 +	mseb_surround_set_label();
 +	lv_obj_add_event_cb(mseb_surround_slider, mseb_released_cb, LV_EVENT_RELEASED, NULL);
 +	lv_obj_set_style_opa(mseb_surround_slider, LV_OPA_40, LV_STATE_DISABLED);
++
++	static const char *const tone_names[TONE_COUNT] = {"musicsettings_warmth", "musicsettings_punch",
++													   "musicsettings_vocal_focus"};
++	for (int t = 0; t < TONE_COUNT; t++) {
++		settingsrow_slider(container, tone_names[t], SURROUND_LEVELS, &mseb_tone_value[t], &mseb_tone_slider[t], NULL);
++		lv_slider_set_value(mseb_tone_slider[t], tone_get_level(t), LV_ANIM_OFF);
++		mseb_tone_set_label(t);
++		lv_obj_add_event_cb(mseb_tone_slider[t], mseb_tone_slider_cb, LV_EVENT_VALUE_CHANGED, (void *)(intptr_t)t);
++		lv_obj_add_event_cb(mseb_tone_slider[t], mseb_released_cb, LV_EVENT_RELEASED, NULL);
++		lv_obj_set_style_opa(mseb_tone_slider[t], LV_OPA_40, LV_STATE_DISABLED);
++	}
 +
  	for (int i = 0; i < MSEB_BANDS; i++) {
 -		lv_obj_t *card = lv_obj_create(container);
@@ -4247,7 +4363,7 @@ index 7289816..d18ea24 100755
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		lv_obj_set_style_opa(mseb_sliders[i], LV_OPA_40, LV_STATE_DISABLED);
  	}
-@@ -976,6 +995,7 @@ static void remember_volume_cb(lv_event_t *e) {
+@@ -976,6 +1038,7 @@ static void remember_volume_cb(lv_event_t *e) {
  static lv_obj_t *eq_screen;
  static lv_obj_t *eq_enable_switch;
  static lv_obj_t *eq_sliders[EQ_BANDS];
@@ -4255,7 +4371,7 @@ index 7289816..d18ea24 100755
  
  // Puts every equalizer slider where the engine's gains are, after a reset.
  static void refresh_eq_sliders_values(void) {
-@@ -1007,10 +1027,28 @@ static void eq_enable_cb(lv_event_t *e) {
+@@ -1007,10 +1070,28 @@ static void eq_enable_cb(lv_event_t *e) {
  	reset_button_enabled(eq_reset_btn, on);
  }
  
@@ -4284,7 +4400,7 @@ index 7289816..d18ea24 100755
  	}
  }
  
-@@ -1044,6 +1082,15 @@ static void build_eq_page(gui_config_t *cfg) {
+@@ -1044,6 +1125,15 @@ static void build_eq_page(gui_config_t *cfg) {
  		lv_obj_add_state(eq_enable_switch, LV_STATE_CHECKED);
  	}
  
@@ -4300,7 +4416,7 @@ index 7289816..d18ea24 100755
  	// The band card: ten vertical sliders side by side, frequency underneath.
  	lv_obj_t *card = lv_obj_create(container);
  	lv_obj_set_width(card, lv_pct(100));
-@@ -1098,6 +1145,12 @@ static void build_eq_page(gui_config_t *cfg) {
+@@ -1098,6 +1188,12 @@ static void build_eq_page(gui_config_t *cfg) {
  		lv_label_set_text(label, text);
  		lv_obj_add_style(label, &theme_style_text_dim, 0);
  		lv_obj_set_style_text_font(label, &font_ui_18, 0);
@@ -4313,7 +4429,7 @@ index 7289816..d18ea24 100755
  	}
  
  	// A dead slider looks dead: half opacity while the EQ is off.
-@@ -1201,13 +1254,12 @@ void musicsettings_set_mseb_enabled(bool enabled) {
+@@ -1201,13 +1297,12 @@ void musicsettings_set_mseb_enabled(bool enabled) {
  // The rows whose chevron says whether what lies behind it is on. Every row
  // that can be switched off, not a selection of them: a green chevron on MSEB
  // and a grey one on an enabled fade is not a nuance, it is a lie.
@@ -4328,7 +4444,7 @@ index 7289816..d18ea24 100755
  	settingsrow_chevron_active(crossfeed_row, crossfeed_get_enabled());
  	settingsrow_chevron_active(fade_row, musicsettings_fade_enabled());
  	settingsrow_chevron_active(balance_row, balance_get_enabled());
-@@ -1799,6 +1851,72 @@ static void sleep_wheel_cb(lv_event_t *e) {
+@@ -1799,6 +1894,72 @@ static void sleep_wheel_cb(lv_event_t *e) {
  	sleeptimer_set_minutes(SLEEPTIMER_MUSIC, settingsrow_duration_minutes(&sleep_row));
  }
  
@@ -4401,7 +4517,7 @@ index 7289816..d18ea24 100755
  // The control centre switches the same timer from outside this page, so the
  // switch and the wheels are read again every time the page comes up.
  static void playback_loaded_cb(lv_event_t *e) {
-@@ -1895,6 +2013,11 @@ static void build_playback_page(gui_config_t *cfg) {
+@@ -1895,6 +2056,11 @@ static void build_playback_page(gui_config_t *cfg) {
  	// is the one under it.
  	lv_obj_add_event_cb(playback_screen, playback_loaded_cb, LV_EVENT_REFRESH, NULL);
  
@@ -4413,7 +4529,7 @@ index 7289816..d18ea24 100755
  	// One record into the next, instead of the queue simply running out.
  	settingsrow_toggle(container, "musicsettings_play_albums_back_to_back", &album_chain_switch, album_chain_cb);
  	// What "back to back" means here, since the answer is not obvious: the next
-@@ -1939,20 +2062,19 @@ void musicsettings_init(gui_config_t *cfg) {
+@@ -1939,20 +2105,19 @@ void musicsettings_init(gui_config_t *cfg) {
  	// and Last.fm, which only reports what was played. Then the sound, from the
  	// widest tool to the narrowest, and the DAC's own switches at the end.
  	artistexceptions_init(cfg, organize_touched);
@@ -4436,7 +4552,7 @@ index 7289816..d18ea24 100755
  
  	build_eq_page(cfg);
  	eq_row = settingsrow_add(container, "equaliser", NULL, switch_screen_cb, eq_screen);
-@@ -1966,12 +2088,9 @@ void musicsettings_init(gui_config_t *cfg) {
+@@ -1966,12 +2131,9 @@ void musicsettings_init(gui_config_t *cfg) {
  	build_mseb_page(cfg);
  	mseb_row = settingsrow_add(container, "mseb", NULL, switch_screen_cb, mseb_screen);
  
@@ -82017,9 +82133,18 @@ index ac72b19..1b38d71 100755
  	QP_BTN_NONE = QP_BTN_COUNT, // an empty place in the grid
  } quickpanel_button_t;
 diff --git a/sonix-player/src/gui/shell/settingsrow.c b/sonix-player/src/gui/shell/settingsrow.c
-index 4c146b4..194cac6 100755
+index 4c146b4..66a2441 100755
 --- a/sonix-player/src/gui/shell/settingsrow.c
 +++ b/sonix-player/src/gui/shell/settingsrow.c
+@@ -325,7 +325,7 @@ static lv_obj_t *make_card(lv_obj_t *parent, const char *name, lv_obj_t **value_
+ // Every stepped slider this file has built, so a theme change can repaint
+ // their knob rings: the ring colour depends on the theme, and these pages are
+ // built once at startup.
+-#define SETTINGSROW_MAX_SLIDERS 16
++#define SETTINGSROW_MAX_SLIDERS 32
+ static lv_obj_t *built_sliders[SETTINGSROW_MAX_SLIDERS];
+ static int built_slider_count;
+ 
 @@ -990,6 +990,33 @@ void settingsrow_toggle_duration(lv_obj_t *parent, const char *title, lv_event_c
  	wheel_unit(out->wheels, "min");
  }
@@ -84571,7 +84696,7 @@ index 0000000..fd29ee3
 +
 +#endif /* CUE_H */
 diff --git a/sonix-player/src/system/audio/eq.c b/sonix-player/src/system/audio/eq.c
-index d73d1fb..7025a70 100755
+index d73d1fb..fbe5490 100755
 --- a/sonix-player/src/system/audio/eq.c
 +++ b/sonix-player/src/system/audio/eq.c
 @@ -17,6 +17,31 @@
@@ -84606,7 +84731,7 @@ index d73d1fb..7025a70 100755
  // Peaking filters one octave wide read as the natural "graphic EQ" shape.
  #define EQ_BAND_Q 1.1f
  
-@@ -53,11 +78,11 @@ static char peq_preset_dir[512];
+@@ -53,11 +78,13 @@ static char peq_preset_dir[512];
  static volatile int mseb_enabled;
  static volatile unsigned settings_version = 1;
  
@@ -84619,38 +84744,49 @@ index d73d1fb..7025a70 100755
 +// to rebuild, the audio thread just reads the two numbers per buffer.
  static volatile int sf_width = SOUNDFIELD_WIDTH_DEFAULT;
 +static volatile int vs_level = SURROUND_OFF; // virtual surround, part of MSEB too
++static volatile int tone_level[TONE_COUNT];
++static const char *const TONE_KEY[TONE_COUNT] = {"warmth", "punch", "vocal_focus"};
  
  // ---------------------------------------------------------------------------
  // Channel balance -- see eq.h for where its range comes from.
-@@ -253,8 +278,8 @@ void eq_init(void) {
+@@ -253,8 +280,11 @@ void eq_init(void) {
  		}
  		band_gain_db[i] = (int)g;
  	}
 -	sf_enabled = (int)config_get_int("soundfield", "enabled", 0);
  	sf_width = clamp_width((int)config_get_int("soundfield", "width", SOUNDFIELD_WIDTH_DEFAULT));
 +	surround_set_level((int)config_get_int("surround", "level", SURROUND_OFF));
++	for (int t = 0; t < TONE_COUNT; t++) {
++		tone_set_level(t, (int)config_get_int(TONE_KEY[t], "level", SURROUND_OFF));
++	}
  
  	bal_enabled = (int)config_get_int("balance", "enabled", 0);
  	mono_enabled = config_get_int("audio", "mono", 0) ? 1 : 0;
-@@ -1068,6 +1093,8 @@ void mseb_reset(void) {
+@@ -1068,6 +1098,11 @@ void mseb_reset(void) {
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		mseb_value[i] = 0;
  	}
 +	sf_width = SOUNDFIELD_WIDTH_DEFAULT; // the soundfield is part of MSEB: back to untouched
 +	vs_level = SURROUND_OFF;
++	for (int t = 0; t < TONE_COUNT; t++) {
++		tone_level[t] = SURROUND_OFF;
++	}
  	settings_version++;
  	mseb_save();
  }
-@@ -1110,7 +1137,7 @@ bool mseb_preset_save(const char *name) {
+@@ -1110,7 +1145,10 @@ bool mseb_preset_save(const char *name) {
  		fprintf(stderr, "mseb: cannot write '%s': %s\n", path, strerror(errno));
  		return false;
  	}
 -	fprintf(f, "# MSEB preset\nrange=%d\n", mseb_range);
 +	fprintf(f, "# MSEB preset\nrange=%d\nsoundstage=%d\nsurround=%d\n", mseb_range, sf_width, vs_level);
++	for (int t = 0; t < TONE_COUNT; t++) {
++		fprintf(f, "%s=%d\n", TONE_KEY[t], tone_level[t]);
++	}
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		fprintf(f, "v%d=%d\n", i, mseb_value[i]);
  	}
-@@ -1131,11 +1158,17 @@ bool mseb_preset_load(const char *name) {
+@@ -1131,11 +1169,23 @@ bool mseb_preset_load(const char *name) {
  
  	int values[MSEB_BANDS] = {0};
  	int range = mseb_range;
@@ -84665,10 +84801,16 @@ index d73d1fb..7025a70 100755
 +			stage = value;
 +		} else if (sscanf(line, "surround=%d", &value) == 1) {
 +			surround = value;
++		} else if (sscanf(line, "warmth=%d", &value) == 1) {
++			tone_set_level(TONE_WARMTH, value);
++		} else if (sscanf(line, "punch=%d", &value) == 1) {
++			tone_set_level(TONE_PUNCH, value);
++		} else if (sscanf(line, "vocal_focus=%d", &value) == 1) {
++			tone_set_level(TONE_FOCUS, value);
  		} else if (sscanf(line, "v%d=%d", &index, &value) == 2 && index >= 0 && index < MSEB_BANDS) {
  			values[index] = value;
  		}
-@@ -1146,6 +1179,12 @@ bool mseb_preset_load(const char *name) {
+@@ -1146,6 +1196,12 @@ bool mseb_preset_load(const char *name) {
  	for (int i = 0; i < MSEB_BANDS; i++) {
  		mseb_set_value(i, values[i]);
  	}
@@ -84681,16 +84823,19 @@ index d73d1fb..7025a70 100755
  	mseb_save();
  	return true;
  }
-@@ -1192,6 +1231,8 @@ void mseb_save(void) {
+@@ -1192,6 +1248,11 @@ void mseb_save(void) {
  		snprintf(key, sizeof(key), "v%d", i);
  		config_set_int("mseb", key, mseb_value[i]);
  	}
 +	config_set_int("soundfield", "width", sf_width);
 +	config_set_int("surround", "level", vs_level);
++	for (int t = 0; t < TONE_COUNT; t++) {
++		config_set_int(TONE_KEY[t], "level", tone_level[t]);
++	}
  	config_save();
  }
  
-@@ -2053,22 +2094,149 @@ void eq_process_s32(int32_t *frames, int frame_count, int channels, int sample_r
+@@ -2053,22 +2114,278 @@ void eq_process_s32(int32_t *frames, int frame_count, int channels, int sample_r
  // the bottom bit is worse than no module at all.
  // ---------------------------------------------------------------------------
  
@@ -84730,14 +84875,17 @@ index d73d1fb..7025a70 100755
 +static const int VS_TAP_US[2][VS_TAPS] = {{7100, 11300, 16900, 23300}, {7900, 12700, 18100, 21700}};
 +static const float VS_TAP_WEIGHT[VS_TAPS] = {0.36f, 0.28f, 0.21f, 0.15f};
 +
-+// Per level: how much of the other speaker, how loud the echoes, and how much
-+// the sides are lifted to make up for what the crosstalk narrows.
-+static const float VS_CROSS[SURROUND_LEVELS] = {0.0f, 0.16f, 0.26f, 0.36f};
-+static const float VS_ROOM[SURROUND_LEVELS] = {0.0f, 0.09f, 0.16f, 0.25f};
-+static const float VS_SIDE[SURROUND_LEVELS] = {1.0f, 1.10f, 1.18f, 1.28f};
++// Per level: how much the far speaker is heard, how loud the echoes, and how
++// far the sides are lifted. Only the sides get the crosstalk: what is in the
++// centre, the voice as a rule, passes straight through.
++static const float VS_CROSS[SURROUND_LEVELS] = {0.0f, 0.16f, 0.24f, 0.32f};
++static const float VS_ROOM[SURROUND_LEVELS] = {0.0f, 0.12f, 0.24f, 0.40f};
++static const float VS_SIDE[SURROUND_LEVELS] = {1.0f, 1.15f, 1.32f, 1.55f};
++// How much of the centre the echoes are fed. A full share would comb the voice.
++#define VS_CENTRE_SEND 0.25f
 +
 +static float vs_line[2][VS_LINE];
-+static float vs_shadow[2]; // low pass of the crosstalk: the head is in the way
++static float vs_shadow[1]; // low pass of the crosstalk: the head is in the way
 +static float vs_wall[2];   // low pass of the echoes: walls soak up treble
 +static float vs_coef_shadow, vs_coef_wall;
 +static int vs_pos, vs_rate, vs_cross_at, vs_tap_at[2][VS_TAPS];
@@ -84754,11 +84902,99 @@ index d73d1fb..7025a70 100755
 +
 +int surround_get_level(void) { return vs_level; }
 +
++void tone_set_level(int which, int level) {
++	if (which >= 0 && which < TONE_COUNT) {
++		tone_level[which] = level < 0 ? 0 : (level >= SURROUND_LEVELS ? SURROUND_LEVELS - 1 : level);
++	}
++}
++
++int tone_get_level(int which) { return which >= 0 && which < TONE_COUNT ? tone_level[which] : SURROUND_OFF; }
++
++// Warmth: a squared term for the even harmonic and a cubed one that rounds the
++// peaks. Gentle enough that the curve never turns back on itself within +-1.
++static const float WARM_EVEN[SURROUND_LEVELS] = {0.0f, 0.05f, 0.10f, 0.18f};
++static const float WARM_ODD[SURROUND_LEVELS] = {0.0f, 0.05f, 0.10f, 0.16f};
++// Punch: the most a hit is lifted, and the level taken off to make room for it.
++static const float PUNCH_LIFT[SURROUND_LEVELS] = {0.0f, 0.25f, 0.45f, 0.70f};
++static const float PUNCH_TRIM[SURROUND_LEVELS] = {1.0f, 0.944f, 0.891f, 0.841f};
++// Vocal focus: how much of the centre's voice range is added back.
++static const float FOCUS_ADD[SURROUND_LEVELS] = {0.0f, 0.13f, 0.26f, 0.40f};
++
++static float focus_low, focus_high; // the two low passes the voice band sits between
++static float warm_in[2], warm_out[2]; // DC blocker after the squared term
++static float punch_fast, punch_slow;
++static float coef_focus_low, coef_focus_high, coef_dc, coef_attack, coef_slow, coef_release;
++
++static float one_pole(float hz, int rate) {
++	float a = 6.2831853f * hz / (float)rate;
++	return a / (1.0f + a);
++}
++
++static void tone_prepare(int rate) {
++	focus_low = focus_high = punch_fast = punch_slow = 0.0f;
++	warm_in[0] = warm_in[1] = warm_out[0] = warm_out[1] = 0.0f;
++	coef_focus_low = one_pole(300.0f, rate);
++	coef_focus_high = one_pole(3500.0f, rate);
++	coef_dc = 1.0f - one_pole(10.0f, rate);
++	coef_attack = 1.0f / (1.0f + 0.001f * (float)rate);  // 1 ms
++	coef_slow = 1.0f / (1.0f + 0.030f * (float)rate);    // 30 ms
++	coef_release = 1.0f / (1.0f + 0.080f * (float)rate); // 80 ms
++}
++
++// Samples here are +-1 for full scale.
++static inline void tone_frame(float *l, float *r, int warmth, int punch, int focus) {
++	float s[2] = {*l, *r};
++	if (focus) {
++		float mid = (s[0] + s[1]) * 0.5f;
++		focus_low += coef_focus_low * (mid - focus_low);
++		focus_high += coef_focus_high * (mid - focus_high);
++		float voice = FOCUS_ADD[focus] * (focus_high - focus_low);
++		float trim = 1.0f / (1.0f + FOCUS_ADD[focus] * 0.3f);
++		s[0] = (s[0] + voice) * trim;
++		s[1] = (s[1] + voice) * trim;
++	}
++	if (warmth) {
++		for (int ch = 0; ch < 2; ch++) {
++			float x = s[ch] > 1.0f ? 1.0f : (s[ch] < -1.0f ? -1.0f : s[ch]);
++			float y = x + WARM_EVEN[warmth] * x * x - WARM_ODD[warmth] * x * x * x;
++			warm_out[ch] = y - warm_in[ch] + coef_dc * warm_out[ch];
++			warm_in[ch] = y;
++			s[ch] = warm_out[ch];
++		}
++	}
++	if (punch) {
++		// A quick follower runs ahead of a slow one only while a hit is
++		// starting. One gain for both sides, so nothing moves about.
++		float a = s[0] < 0.0f ? -s[0] : s[0];
++		float b = s[1] < 0.0f ? -s[1] : s[1];
++		float in = a > b ? a : b;
++		punch_fast += (in > punch_fast ? coef_attack : coef_release) * (in - punch_fast);
++		punch_slow += (in > punch_slow ? coef_slow : coef_release) * (in - punch_slow);
++		float rise = punch_fast > punch_slow ? (punch_fast - punch_slow) / (punch_fast + 0.001f) : 0.0f;
++		float gain = (1.0f + PUNCH_LIFT[punch] * rise) * PUNCH_TRIM[punch];
++		s[0] *= gain;
++		s[1] *= gain;
++	}
++	*l = s[0];
++	*r = s[1];
++}
++
++// Rounds off what would otherwise clip: untouched up to 0.9 of full scale.
++static inline float soft_limit(float x) {
++	float m = x < 0.0f ? -x : x;
++	if (m <= 0.9f) {
++		return x;
++	}
++	float over = (m - 0.9f) * 10.0f;
++	m = 0.9f + 0.1f * over / (1.0f + over);
++	return x < 0.0f ? -m : m;
++}
++
 +static void vs_prepare(int rate) {
 +	vs_rate = rate;
 +	vs_pos = 0;
 +	memset(vs_line, 0, sizeof(vs_line));
-+	vs_shadow[0] = vs_shadow[1] = vs_wall[0] = vs_wall[1] = 0.0f;
++	vs_shadow[0] = vs_wall[0] = vs_wall[1] = 0.0f;
 +	// One pole low passes at about 1.5 kHz and 4 kHz.
 +	float a = 6.2831853f * 1500.0f / (float)rate;
 +	float b = 6.2831853f * 4000.0f / (float)rate;
@@ -84773,35 +85009,25 @@ index d73d1fb..7025a70 100755
 +	}
 +}
 +
-+// The level to run at, or off. Being off forgets the rate, so that switching
-+// back on starts from silence and not from an old echo. Track changes leave the
-+// lines alone, which keeps a gapless join seamless.
-+static int vs_start(const void *frames, int frame_count, int channels, int rate) {
-+	int level = vs_level;
-+	if (!mseb_enabled || level == SURROUND_OFF || channels != 2 || rate <= 0 || frame_count <= 0 || !frames) {
-+		vs_rate = 0;
-+		return SURROUND_OFF;
-+	}
-+	if (rate != vs_rate) {
-+		vs_prepare(rate);
-+	}
-+	return level;
-+}
-+
 +static inline void vs_frame(float *l, float *r, int level) {
 +	float mid = (*l + *r) * 0.5f;
 +	float side = (*l - *r) * 0.5f * VS_SIDE[level];
-+	float in[2] = {mid + side, mid - side};
++	float send[2] = {mid * VS_CENTRE_SEND + side, mid * VS_CENTRE_SEND - side};
 +	float out[2];
 +
-+	vs_line[0][vs_pos] = in[0];
-+	vs_line[1][vs_pos] = in[1];
-+	// Mono bass comes out close to the level it went in, without clipping.
-+	float scale = 1.0f / (1.0f + VS_CROSS[level] * 0.7f + VS_ROOM[level] * 0.4f);
++	vs_line[0][vs_pos] = send[0];
++	vs_line[1][vs_pos] = send[1];
++	// A little headroom for what the echoes add on top.
++	float scale = 1.0f / (1.0f + VS_ROOM[level] * 0.2f);
++
++	// The sides as the two ears get them: less what crosses over late and dull.
++	// vs_shadow[0] is that low pass, fed the difference of the two lines.
++	int at = (vs_pos - vs_cross_at) & VS_MASK;
++	vs_shadow[0] += vs_coef_shadow * ((vs_line[0][at] - vs_line[1][at]) * 0.5f - vs_shadow[0]);
++	float heard = side - VS_CROSS[level] * vs_shadow[0];
 +
 +	for (int ch = 0; ch < 2; ch++) {
 +		const float *other = vs_line[ch ^ 1];
-+		vs_shadow[ch] += vs_coef_shadow * (other[(vs_pos - vs_cross_at) & VS_MASK] - vs_shadow[ch]);
 +		float echo = 0.0f;
 +		for (int t = 0; t < VS_TAPS; t++) {
 +			// Echoes come from the two walls in turn.
@@ -84809,21 +85035,67 @@ index d73d1fb..7025a70 100755
 +			echo += VS_TAP_WEIGHT[t] * from[(vs_pos - vs_tap_at[ch][t]) & VS_MASK];
 +		}
 +		vs_wall[ch] += vs_coef_wall * (echo - vs_wall[ch]);
-+		out[ch] = (in[ch] + VS_CROSS[level] * vs_shadow[ch] + VS_ROOM[level] * vs_wall[ch]) * scale;
++		out[ch] = (mid + (ch ? -heard : heard) + VS_ROOM[level] * vs_wall[ch]) * scale;
 +	}
 +	vs_pos = (vs_pos + 1) & VS_MASK;
 +	*l = out[0];
 +	*r = out[1];
 +}
 +
++// What to run this buffer, false if nothing. Being off forgets the rate, so
++// that switching back on starts from silence and not from an old echo. Track
++// changes leave the state alone, which keeps a gapless join seamless.
++typedef struct {
++	int surround, warmth, punch, focus;
++} fx_t;
++
++static bool fx_start(fx_t *fx, const void *frames, int frame_count, int channels, int rate) {
++	fx->surround = vs_level;
++	fx->warmth = tone_level[TONE_WARMTH];
++	fx->punch = tone_level[TONE_PUNCH];
++	fx->focus = tone_level[TONE_FOCUS];
++	bool any = fx->surround || fx->warmth || fx->punch || fx->focus;
++	if (!mseb_enabled || !any || channels != 2 || rate <= 0 || frame_count <= 0 || !frames) {
++		vs_rate = 0;
++		return false;
++	}
++	if (rate != vs_rate) {
++		vs_prepare(rate);
++		tone_prepare(rate);
++	}
++	return true;
++}
++
++// One frame through all of them, +-1 in and out.
++static inline void fx_frame(float *l, float *r, const fx_t *fx) {
++	bool tone = fx->warmth || fx->punch || fx->focus;
++	if (tone) {
++		tone_frame(l, r, fx->warmth, fx->punch, fx->focus);
++	}
++	// The delay lines are fed even while surround is off, so that turning it on
++	// does not replay an old echo.
++	float vl = *l, vr = *r;
++	vs_frame(&vl, &vr, fx->surround);
++	if (fx->surround) {
++		*l = vl;
++		*r = vr;
++	}
++	if (tone) {
++		*l = soft_limit(*l);
++		*r = soft_limit(*r);
++	}
++}
++
 +void surround_process(short *frames, int frame_count, int channels, int sample_rate) {
-+	int level = vs_start(frames, frame_count, channels, sample_rate);
-+	if (level == SURROUND_OFF) {
++	fx_t fx;
++	if (!fx_start(&fx, frames, frame_count, channels, sample_rate)) {
 +		return;
 +	}
 +	for (int n = 0; n < frame_count; n++) {
-+		float l = frames[n * 2], r = frames[n * 2 + 1];
-+		vs_frame(&l, &r, level);
++		float l = frames[n * 2] * (1.0f / 32768.0f), r = frames[n * 2 + 1] * (1.0f / 32768.0f);
++		fx_frame(&l, &r, &fx);
++		l *= 32768.0f;
++		r *= 32768.0f;
 +		l = l > 32767.0f ? 32767.0f : (l < -32768.0f ? -32768.0f : l);
 +		r = r > 32767.0f ? 32767.0f : (r < -32768.0f ? -32768.0f : r);
 +		frames[n * 2] = (short)l;
@@ -84832,14 +85104,16 @@ index d73d1fb..7025a70 100755
 +}
 +
 +void surround_process_s32(int32_t *frames, int frame_count, int channels, int sample_rate) {
-+	int level = vs_start(frames, frame_count, channels, sample_rate);
-+	if (level == SURROUND_OFF) {
++	fx_t fx;
++	if (!fx_start(&fx, frames, frame_count, channels, sample_rate)) {
 +		return;
 +	}
 +	// 2147483520 is the largest float that still fits an int32.
 +	for (int n = 0; n < frame_count; n++) {
-+		float l = (float)frames[n * 2], r = (float)frames[n * 2 + 1];
-+		vs_frame(&l, &r, level);
++		float l = (float)frames[n * 2] * (1.0f / 2147483648.0f), r = (float)frames[n * 2 + 1] * (1.0f / 2147483648.0f);
++		fx_frame(&l, &r, &fx);
++		l *= 2147483648.0f;
++		r *= 2147483648.0f;
 +		l = l > 2147483520.0f ? 2147483520.0f : (l < -2147483520.0f ? -2147483520.0f : l);
 +		r = r > 2147483520.0f ? 2147483520.0f : (r < -2147483520.0f ? -2147483520.0f : r);
 +		frames[n * 2] = (int32_t)l;
@@ -84850,7 +85124,7 @@ index d73d1fb..7025a70 100755
  void balance_set_enabled(bool enabled) {
  	bal_enabled = enabled ? 1 : 0;
  	config_set_int("balance", "enabled", bal_enabled);
-@@ -2148,8 +2316,9 @@ void mono_process_s32(int32_t *frames, int frame_count, int channels) {
+@@ -2148,8 +2465,9 @@ void mono_process_s32(int32_t *frames, int frame_count, int channels) {
  void soundfield_process(short *frames, int frame_count, int channels) {
  	int w = sf_width;
  	// Stereo only, exactly as the original: there is no width to speak of in a
@@ -84862,7 +85136,7 @@ index d73d1fb..7025a70 100755
  		return;
  	}
  
-@@ -2180,7 +2349,7 @@ void soundfield_process(short *frames, int frame_count, int channels) {
+@@ -2180,7 +2498,7 @@ void soundfield_process(short *frames, int frame_count, int channels) {
  
  void soundfield_process_s32(int32_t *frames, int frame_count, int channels) {
  	int w = sf_width;
@@ -84872,7 +85146,7 @@ index d73d1fb..7025a70 100755
  	}
  
 diff --git a/sonix-player/src/system/audio/eq.h b/sonix-player/src/system/audio/eq.h
-index 49148b8..3da5ac1 100755
+index 49148b8..de8c809 100755
 --- a/sonix-player/src/system/audio/eq.h
 +++ b/sonix-player/src/system/audio/eq.h
 @@ -50,6 +50,13 @@ int eq_preset_for_each(eq_preset_name_cb_t cb, void *user);
@@ -84898,7 +85172,7 @@ index 49148b8..3da5ac1 100755
  
  // The slider travel: 20 (the stock player's own), 40 or 100. Saved, and it
  // clamps whatever no longer fits when it narrows.
-@@ -242,19 +249,38 @@ int mseb_preset_for_each(mseb_preset_cb_t cb, void *user);
+@@ -242,19 +249,45 @@ int mseb_preset_for_each(mseb_preset_cb_t cb, void *user);
  // way to the samples.
  #define SOUNDFIELD_WIDTH_MIN 0
  #define SOUNDFIELD_WIDTH_MAX 200
@@ -84936,7 +85210,14 @@ index 49148b8..3da5ac1 100755
 +void surround_set_level(int level); // clamped; NOT saved (see mseb_save)
 +int surround_get_level(void);
 +
-+// In place on interleaved stereo PCM, audio thread only.
++// Its three companions, on the same four steps and kept the same way: warmth
++// adds gentle harmonics, punch lifts the start of each hit, and vocal focus
++// brings up the voice range in the centre of the mix.
++enum { TONE_WARMTH, TONE_PUNCH, TONE_FOCUS, TONE_COUNT };
++void tone_set_level(int which, int level); // clamped; NOT saved
++int tone_get_level(int which);
++
++// All four at once, in place on interleaved stereo PCM, audio thread only.
 +void surround_process(short *frames, int frame_count, int channels, int sample_rate);
 +void surround_process_s32(int32_t *frames, int frame_count, int channels, int sample_rate);
 +
