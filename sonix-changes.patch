@@ -84696,7 +84696,7 @@ index 0000000..fd29ee3
 +
 +#endif /* CUE_H */
 diff --git a/sonix-player/src/system/audio/eq.c b/sonix-player/src/system/audio/eq.c
-index d73d1fb..fbe5490 100755
+index d73d1fb..95325c2 100755
 --- a/sonix-player/src/system/audio/eq.c
 +++ b/sonix-player/src/system/audio/eq.c
 @@ -17,6 +17,31 @@
@@ -84835,7 +84835,7 @@ index d73d1fb..fbe5490 100755
  	config_save();
  }
  
-@@ -2053,22 +2114,278 @@ void eq_process_s32(int32_t *frames, int frame_count, int channels, int sample_r
+@@ -2053,22 +2114,295 @@ void eq_process_s32(int32_t *frames, int frame_count, int channels, int sample_r
  // the bottom bit is worse than no module at all.
  // ---------------------------------------------------------------------------
  
@@ -84910,10 +84910,14 @@ index d73d1fb..fbe5490 100755
 +
 +int tone_get_level(int which) { return which >= 0 && which < TONE_COUNT ? tone_level[which] : SURROUND_OFF; }
 +
-+// Warmth: a squared term for the even harmonic and a cubed one that rounds the
-+// peaks. Gentle enough that the curve never turns back on itself within +-1.
-+static const float WARM_EVEN[SURROUND_LEVELS] = {0.0f, 0.05f, 0.10f, 0.18f};
-+static const float WARM_ODD[SURROUND_LEVELS] = {0.0f, 0.05f, 0.10f, 0.16f};
++// Warmth: a squared term for the even harmonic and a cubed one for the odd,
++// both worked out from what is above the deep bass only. Bent bass turns to
++// fuzz, the more so when it has been boosted.
++static const float WARM_EVEN[SURROUND_LEVELS] = {0.0f, 0.025f, 0.045f, 0.07f};
++static const float WARM_ODD[SURROUND_LEVELS] = {0.0f, 0.02f, 0.04f, 0.06f};
++#define WARM_FROM_HZ 200.0f
++// Taken off first when punch is on as well, since the two add up at the peaks.
++static const float WARM_PUNCH_ROOM[SURROUND_LEVELS] = {1.0f, 0.944f, 0.891f, 0.841f};
 +// Punch: the most a hit is lifted, and the level taken off to make room for it.
 +static const float PUNCH_LIFT[SURROUND_LEVELS] = {0.0f, 0.25f, 0.45f, 0.70f};
 +static const float PUNCH_TRIM[SURROUND_LEVELS] = {1.0f, 0.944f, 0.891f, 0.841f};
@@ -84921,9 +84925,10 @@ index d73d1fb..fbe5490 100755
 +static const float FOCUS_ADD[SURROUND_LEVELS] = {0.0f, 0.13f, 0.26f, 0.40f};
 +
 +static float focus_low, focus_high; // the two low passes the voice band sits between
-+static float warm_in[2], warm_out[2]; // DC blocker after the squared term
++static float warm_low[2][2];          // two low passes, taken away to leave the rest
++static float warm_in[2], warm_out[2]; // DC blocker on the added harmonics
 +static float punch_fast, punch_slow;
-+static float coef_focus_low, coef_focus_high, coef_dc, coef_attack, coef_slow, coef_release;
++static float coef_focus_low, coef_focus_high, coef_warm, coef_dc, coef_attack, coef_slow, coef_release;
 +
 +static float one_pole(float hz, int rate) {
 +	float a = 6.2831853f * hz / (float)rate;
@@ -84933,6 +84938,8 @@ index d73d1fb..fbe5490 100755
 +static void tone_prepare(int rate) {
 +	focus_low = focus_high = punch_fast = punch_slow = 0.0f;
 +	warm_in[0] = warm_in[1] = warm_out[0] = warm_out[1] = 0.0f;
++	memset(warm_low, 0, sizeof(warm_low));
++	coef_warm = one_pole(WARM_FROM_HZ, rate);
 +	coef_focus_low = one_pole(300.0f, rate);
 +	coef_focus_high = one_pole(3500.0f, rate);
 +	coef_dc = 1.0f - one_pole(10.0f, rate);
@@ -84955,11 +84962,21 @@ index d73d1fb..fbe5490 100755
 +	}
 +	if (warmth) {
 +		for (int ch = 0; ch < 2; ch++) {
-+			float x = s[ch] > 1.0f ? 1.0f : (s[ch] < -1.0f ? -1.0f : s[ch]);
-+			float y = x + WARM_EVEN[warmth] * x * x - WARM_ODD[warmth] * x * x * x;
-+			warm_out[ch] = y - warm_in[ch] + coef_dc * warm_out[ch];
-+			warm_in[ch] = y;
-+			s[ch] = warm_out[ch];
++			if (punch) {
++				s[ch] *= WARM_PUNCH_ROOM[warmth];
++			}
++			// High pass twice over, then keep only what the curve adds to it:
++			// the music itself goes by untouched, bass and all.
++			float h = s[ch];
++			for (int p = 0; p < 2; p++) {
++				warm_low[ch][p] += coef_warm * (h - warm_low[ch][p]);
++				h -= warm_low[ch][p];
++			}
++			h = h > 1.0f ? 1.0f : (h < -1.0f ? -1.0f : h);
++			float add = WARM_EVEN[warmth] * h * h - WARM_ODD[warmth] * h * h * h;
++			warm_out[ch] = add - warm_in[ch] + coef_dc * warm_out[ch];
++			warm_in[ch] = add;
++			s[ch] += warm_out[ch];
 +		}
 +	}
 +	if (punch) {
@@ -85124,7 +85141,7 @@ index d73d1fb..fbe5490 100755
  void balance_set_enabled(bool enabled) {
  	bal_enabled = enabled ? 1 : 0;
  	config_set_int("balance", "enabled", bal_enabled);
-@@ -2148,8 +2465,9 @@ void mono_process_s32(int32_t *frames, int frame_count, int channels) {
+@@ -2148,8 +2482,9 @@ void mono_process_s32(int32_t *frames, int frame_count, int channels) {
  void soundfield_process(short *frames, int frame_count, int channels) {
  	int w = sf_width;
  	// Stereo only, exactly as the original: there is no width to speak of in a
@@ -85136,7 +85153,7 @@ index d73d1fb..fbe5490 100755
  		return;
  	}
  
-@@ -2180,7 +2498,7 @@ void soundfield_process(short *frames, int frame_count, int channels) {
+@@ -2180,7 +2515,7 @@ void soundfield_process(short *frames, int frame_count, int channels) {
  
  void soundfield_process_s32(int32_t *frames, int frame_count, int channels) {
  	int w = sf_width;
